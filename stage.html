@@ -72,6 +72,7 @@
       text-shadow: 0 0 10px rgba(253, 224, 71, 0.35);
       pointer-events: none;
       user-select: none;
+      will-change: transform;
       animation-name: stageSnowfall;
       animation-timing-function: linear;
       animation-iteration-count: infinite;
@@ -214,6 +215,167 @@
     .stage-avatar-halo {
       animation: stageHaloSpin 12s linear infinite;
     }
+
+    /* GPU-friendly translucent stage panel (avoids heavy backdrop-blur over 60fps canvas) */
+    .stage-glass-card {
+      background: linear-gradient(155deg, rgba(28, 9, 22, 0.88) 0%, rgba(15, 26, 23, 0.86) 100%);
+    }
+
+    /* GPU-friendly radial spotlights (replaces heavy blur-2xl layers) */
+    .stage-spot-beam-left {
+      background: radial-gradient(ellipse 58% 85% at 18% 100%, rgba(252, 211, 77, 0.28) 0%, rgba(251, 191, 36, 0.11) 46%, transparent 74%);
+      will-change: transform, opacity;
+    }
+    .stage-spot-beam-right {
+      background: radial-gradient(ellipse 58% 85% at 82% 100%, rgba(251, 113, 133, 0.28) 0%, rgba(252, 211, 77, 0.11) 46%, transparent 74%);
+      will-change: transform, opacity;
+    }
+
+    /* Auto-hide cursor & non-critical corner HUD when projector mouse is idle */
+    body.stage-idle,
+    body.stage-idle * {
+      cursor: none !important;
+    }
+    body.stage-idle #stageTopControls {
+      opacity: 0 !important;
+      pointer-events: none;
+    }
+    #stageConnPill {
+      transition: opacity 0.35s ease;
+    }
+    body.stage-idle #stageConnPill:not([data-conn-state="warn"]):not([data-conn-state="error"]) {
+      opacity: 0;
+    }
+
+    /* Dramatic 3-2-1 Countdown Slam + Shockwave Ring (GPU transform/opacity only) */
+    @keyframes stageCountdownSlam {
+      0% { opacity: 0; transform: scale(2.05); }
+      32% { opacity: 1; transform: scale(0.94); }
+      56% { opacity: 1; transform: scale(1.04); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+    .stage-countdown-slam {
+      animation: stageCountdownSlam 0.56s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      will-change: transform, opacity;
+    }
+    @keyframes stageCountdownRing {
+      0% { opacity: 0.92; transform: translate(-50%, -50%) scale(0.35); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(2.35); }
+    }
+    .stage-countdown-ring {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: min(52vw, 340px);
+      height: min(52vw, 340px);
+      border-radius: 9999px;
+      border: 4px solid rgba(253, 224, 71, 0.85);
+      box-shadow: 0 0 36px rgba(251, 191, 36, 0.55);
+      pointer-events: none;
+      animation: stageCountdownRing 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      will-change: transform, opacity;
+    }
+
+    /* Fluid typography & height-safe scaling for 1280x720 / 1366x768 projectors through 4K LED walls */
+    #stageWinnerPrize {
+      font-size: clamp(1.45rem, min(4.2vw, 5.2vh), 3.4rem);
+    }
+    #stageWinnerPrize.stage-title-long {
+      font-size: clamp(1.25rem, min(3.3vw, 4.1vh), 2.55rem);
+    }
+    #stageWinnerPrize.stage-title-xlong {
+      font-size: clamp(1.1rem, min(2.7vw, 3.4vh), 2.05rem);
+    }
+    #stageWinnerEmpName {
+      font-size: clamp(1.75rem, min(5.0vw, 6.4vh), 4.1rem);
+    }
+    #stageWinnerEmpName.stage-title-long {
+      font-size: clamp(1.45rem, min(3.9vw, 5.0vh), 3.1rem);
+    }
+    #stageWinnerEmpName.stage-title-xlong {
+      font-size: clamp(1.25rem, min(3.2vw, 4.1vh), 2.45rem);
+    }
+    #stageNextPrizeName {
+      font-size: clamp(1.35rem, min(3.8vw, 4.8vh), 2.85rem);
+    }
+    #stageRollingPrizeName {
+      font-size: clamp(1.45rem, min(4.1vw, 5.0vh), 3.2rem);
+    }
+    #stageRollingNameText {
+      font-size: clamp(1.75rem, min(5.0vw, 6.2vh), 3.9rem);
+    }
+
+    .stage-grid-scroll {
+      max-height: min(62vh, 520px);
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(251, 191, 36, 0.55) rgba(255, 255, 255, 0.08);
+    }
+
+    @media (max-height: 820px) {
+      main.stage-main-viewport {
+        padding-top: 0.9rem;
+        padding-bottom: 1.1rem;
+      }
+      #stageStandbyView {
+        gap: 0.9rem;
+      }
+      #stageStandbyView > * + * {
+        margin-top: 0 !important;
+      }
+      #stageStandbyLogo {
+        height: 5.25rem;
+      }
+      #stageWinnerCard {
+        padding-top: 1.15rem;
+        padding-bottom: 1.15rem;
+      }
+      #stageWinnerCard > * + * {
+        margin-top: 0.65rem !important;
+      }
+      #stageWinnerAvatarWrap {
+        padding-top: 1.1rem;
+      }
+      #stageWinnerAvatarHalo {
+        width: 9.75rem;
+        height: 9.75rem;
+      }
+      #stageWinnerAvatar {
+        width: 8.25rem;
+        height: 8.25rem;
+      }
+      #stageWinnerNav {
+        margin-top: 0.65rem;
+      }
+    }
+
+    @media (max-height: 700px) {
+      #stageStandbyLogo {
+        height: 4.25rem;
+      }
+      #stageWinnerCard {
+        padding-top: 0.85rem;
+        padding-bottom: 0.85rem;
+      }
+      #stageWinnerCard > * + * {
+        margin-top: 0.45rem !important;
+      }
+      #stageWinnerAvatarWrap {
+        padding-top: 0.9rem;
+      }
+      #stageWinnerAvatarHalo {
+        width: 8.25rem;
+        height: 8.25rem;
+      }
+      #stageWinnerAvatar {
+        width: 7rem;
+        height: 7rem;
+      }
+      #stageWinnerCrown {
+        width: 3rem;
+        height: 2.15rem;
+      }
+    }
   </style>
 </head>
 <body class="relative w-full h-full select-none flex flex-col justify-between">
@@ -302,7 +464,7 @@
   >
     <button
       type="button"
-      onclick="playStageAnnouncementSound()"
+      onclick="testStageAnnouncementSound()"
       class="px-3.5 py-2 rounded-full bg-black/75 hover:bg-black/90 border border-rose-300/45 text-rose-100 font-bold text-xs shadow-lg transition flex items-center gap-1.5 cursor-pointer"
       title="ทดสอบเสียงประกาศผล (เฮ + ตบมือ + พลุ + Fanfare)"
     >
@@ -345,6 +507,15 @@
 
     <button
       type="button"
+      onclick="toggleStageShortcutHelp()"
+      class="w-9 h-9 rounded-full bg-black/75 hover:bg-black/90 border border-white/25 text-amber-200 flex items-center justify-center shadow-lg transition cursor-pointer"
+      title="คีย์ลัดควบคุมหน้าจอ (H หรือ ?)"
+    >
+      <i class="fa-regular fa-keyboard text-xs"></i>
+    </button>
+
+    <button
+      type="button"
       onclick="toggleStageFullscreen()"
       class="w-9 h-9 rounded-full bg-black/75 hover:bg-black/90 border border-white/25 text-white flex items-center justify-center shadow-lg transition cursor-pointer"
       title="เปิด / ปิด เต็มจอ (F)"
@@ -353,8 +524,16 @@
     </button>
   </div>
 
+  <!-- Minimal Stage Toast Notification -->
+  <div
+    id="stageToast"
+    class="hidden fixed top-4 left-1/2 -translate-x-1/2 z-[48] px-4 py-2 rounded-full bg-black/85 border border-amber-300/55 text-amber-100 text-xs sm:text-sm font-bold shadow-xl pointer-events-none"
+  >
+    -
+  </div>
+
   <!-- Main Stage Viewport -->
-  <main class="relative z-[15] flex-1 flex items-center justify-center p-5 sm:p-8 overflow-hidden">
+  <main class="stage-main-viewport relative z-[15] flex-1 flex items-center justify-center p-5 sm:p-8 overflow-hidden">
 
     <!-- ================= 1. STANDBY VIEW (หน้ารอจับรางวัล) ================= -->
     <section
@@ -409,13 +588,13 @@
       <!-- Upcoming Prize Illuminated Card (Hidden when prizeLabel is empty) -->
       <div
         id="stageNextPrizeBox"
-        class="hidden w-full max-w-2xl rounded-3xl bg-black/45 backdrop-blur-xl border-2 border-amber-300/60 px-6 py-5 shadow-[0_18px_55px_rgba(0,0,0,0.55)] space-y-1.5"
+        class="hidden w-full max-w-2xl lg:max-w-3xl rounded-3xl stage-glass-card border-2 border-amber-300/60 px-6 py-4 sm:py-5 shadow-[0_18px_55px_rgba(0,0,0,0.55)] space-y-1.5"
       >
         <p class="text-xs sm:text-sm font-bold text-amber-300 uppercase tracking-wider flex items-center justify-center gap-1.5">
           <span>🎁</span>
           <span>รางวัลถัดไปที่กำลังจะจับ</span>
         </p>
-        <p id="stageNextPrizeName" class="text-2xl sm:text-4xl font-extrabold text-white drop-shadow leading-normal">
+        <p id="stageNextPrizeName" class="text-2xl sm:text-4xl font-extrabold text-white drop-shadow leading-normal break-words">
           -
         </p>
       </div>
@@ -439,23 +618,23 @@
     <!-- ================= 2. ROLLING VIEW (กำลังหมุนสุ่มรายชื่อ) ================= -->
     <section
       id="stageRollingView"
-      class="hidden relative w-full max-w-3xl flex flex-col items-center text-center space-y-6"
+      class="hidden relative w-full max-w-3xl lg:max-w-4xl flex flex-col items-center text-center space-y-6"
     >
-      <!-- Sweeping Stage Spotlights behind Rolling Box -->
-      <div class="fixed bottom-0 left-0 w-72 h-[90vh] bg-gradient-to-t from-amber-300/20 via-amber-200/10 to-transparent blur-2xl pointer-events-none stage-spotlight-left -z-10" aria-hidden="true"></div>
-      <div class="fixed bottom-0 right-0 w-72 h-[90vh] bg-gradient-to-t from-rose-400/20 via-amber-200/10 to-transparent blur-2xl pointer-events-none stage-spotlight-right -z-10" aria-hidden="true"></div>
+      <!-- Sweeping GPU Radial Spotlights behind Rolling Box -->
+      <div class="fixed bottom-0 left-0 w-96 h-[90vh] pointer-events-none stage-spotlight-left stage-spot-beam-left -z-10" aria-hidden="true"></div>
+      <div class="fixed bottom-0 right-0 w-96 h-[90vh] pointer-events-none stage-spotlight-right stage-spot-beam-right -z-10" aria-hidden="true"></div>
 
       <div class="space-y-2">
         <span class="inline-flex items-center gap-2 px-5 py-1.5 rounded-full bg-rose-500/35 border border-rose-300/70 text-rose-100 text-sm sm:text-base font-extrabold shadow-lg animate-pulse">
           <span>🎰</span>
           <span>กำลังสุ่มหาผู้โชคดี...</span>
         </span>
-        <h2 id="stageRollingPrizeName" class="text-2xl sm:text-4xl lg:text-5xl font-extrabold stage-gold-text drop-shadow-md leading-normal px-2">
+        <h2 id="stageRollingPrizeName" class="text-2xl sm:text-4xl lg:text-5xl font-extrabold stage-gold-text drop-shadow-md leading-normal break-words px-2">
           Lucky Draw
         </h2>
       </div>
 
-      <div class="w-full rounded-[2rem] bg-black/60 backdrop-blur-xl border-2 border-amber-300/85 p-7 sm:p-12 stage-rolling-pulse stage-marquee-box">
+      <div class="w-full rounded-[2rem] stage-glass-card border-2 border-amber-300/85 p-7 sm:p-12 stage-rolling-pulse stage-marquee-box">
         <p class="text-xs sm:text-sm font-bold text-amber-300/95 uppercase tracking-widest mb-3">
           ✨ ลุ้นระทึกผู้โชคดี ✨
         </p>
@@ -471,13 +650,13 @@
     <!-- ================= 3. WINNER VIEW (Big Winner Reveal เต็มจอ) ================= -->
     <section
       id="stageWinnerView"
-      class="hidden relative w-full max-w-4xl flex flex-col items-center justify-center"
+      class="hidden relative w-full max-w-5xl 2xl:max-w-6xl flex flex-col items-center justify-center"
     >
       <div class="stage-sunburst" aria-hidden="true"></div>
 
       <div
         id="stageWinnerCard"
-        class="relative w-full max-w-3xl rounded-[2.25rem] bg-black/50 backdrop-blur-xl border-2 border-amber-300/75 shadow-[0_24px_85px_rgba(0,0,0,0.72)] px-6 py-7 sm:px-10 sm:py-9 text-center space-y-5 stage-card-pop"
+        class="relative w-full max-w-3xl lg:max-w-4xl 2xl:max-w-5xl rounded-[2.25rem] stage-glass-card border-2 border-amber-300/75 shadow-[0_24px_85px_rgba(0,0,0,0.72)] px-6 py-6 sm:px-10 sm:py-8 text-center space-y-4 sm:space-y-5 stage-card-pop"
       >
         <!-- Festive Golden Filigree Corners -->
         <svg viewBox="0 0 48 48" class="w-9 h-9 absolute top-3.5 left-3.5 text-amber-300/75 pointer-events-none" aria-hidden="true">
@@ -509,16 +688,16 @@
         </div>
 
         <!-- Prize Title -->
-        <h2 id="stageWinnerPrize" class="text-2xl sm:text-4xl lg:text-5xl font-extrabold stage-gold-text drop-shadow-md leading-normal px-2">
+        <h2 id="stageWinnerPrize" class="text-2xl sm:text-4xl lg:text-5xl font-extrabold stage-gold-text drop-shadow-md leading-normal break-words px-2">
           -
         </h2>
 
         <!-- Giant Circular Avatar with Golden Halo & 4K Vector Crown SVG -->
-        <div class="relative inline-flex items-center justify-center pt-7">
+        <div id="stageWinnerAvatarWrap" class="relative inline-flex items-center justify-center pt-7">
           <!-- Spinning Golden Dashed Halo -->
-          <div class="stage-avatar-halo absolute w-44 h-44 sm:w-56 sm:h-56 rounded-full border-2 border-dashed border-amber-300/60 pointer-events-none"></div>
+          <div id="stageWinnerAvatarHalo" class="stage-avatar-halo absolute w-44 h-44 sm:w-56 sm:h-56 rounded-full border-2 border-dashed border-amber-300/60 pointer-events-none"></div>
           <!-- 4K Vector Golden Crown SVG -->
-          <svg viewBox="0 0 80 54" class="stage-crown-float w-14 h-10 sm:w-16 sm:h-12 absolute -top-2 z-20 drop-shadow-[0_6px_14px_rgba(251,191,36,0.85)] pointer-events-none" aria-hidden="true">
+          <svg id="stageWinnerCrown" viewBox="0 0 80 54" class="stage-crown-float w-14 h-10 sm:w-16 sm:h-12 absolute -top-2 z-20 drop-shadow-[0_6px_14px_rgba(251,191,36,0.85)] pointer-events-none" aria-hidden="true">
             <defs>
               <linearGradient id="stageCrownGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                 <stop offset="0%" stop-color="#fef08a"/>
@@ -540,12 +719,12 @@
             src=""
             alt="Winner Avatar"
             referrerpolicy="no-referrer"
-            class="relative z-10 w-36 h-36 sm:w-48 sm:h-48 rounded-full object-cover border-4 border-amber-300 shadow-[0_0_50px_rgba(251,191,36,0.68)] bg-rose-100"
+            class="relative z-10 w-36 h-36 sm:w-48 sm:h-48 rounded-full object-cover border-4 border-amber-300 shadow-[0_0_50px_rgba(251,191,36,0.68)] bg-rose-100 transition-opacity duration-200"
           />
         </div>
 
         <!-- Winner Info -->
-        <div class="space-y-2.5">
+        <div class="space-y-2">
           <div class="flex flex-wrap items-center justify-center gap-2">
             <span id="stageWinnerEmpId" class="font-display px-5 py-1 rounded-full bg-gradient-to-r from-rose-500 to-pink-500 border-2 border-white/75 text-white font-bold text-base sm:text-2xl shadow-lg">
               -
@@ -555,11 +734,11 @@
             </span>
           </div>
 
-          <h3 id="stageWinnerEmpName" class="text-3xl sm:text-5xl lg:text-6xl font-black text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.65)] leading-normal">
+          <h3 id="stageWinnerEmpName" class="text-3xl sm:text-5xl lg:text-6xl font-black text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.65)] leading-normal break-words px-2">
             -
           </h3>
 
-          <div class="flex flex-wrap items-center justify-center gap-2.5 pt-1">
+          <div class="flex flex-wrap items-center justify-center gap-2.5 pt-0.5">
             <span id="stageWinnerDept" class="px-4 py-1.5 rounded-full bg-white/10 border border-white/25 text-rose-100 font-semibold text-xs sm:text-base">
               แผนก: -
             </span>
@@ -568,7 +747,7 @@
             </span>
           </div>
 
-          <div class="pt-1">
+          <div class="pt-0.5">
             <span id="stageWinnerStatus" class="inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-emerald-500/20 border border-emerald-300/50 text-emerald-200 text-xs font-bold">
               ✅ ผู้โชคดีประจำรางวัลนี้
             </span>
@@ -576,8 +755,30 @@
         </div>
       </div>
 
-      <!-- Local Optional Multi-Winner Arrows (shown when winners.length > 1) -->
-      <div id="stageWinnerNav" class="hidden relative z-20 mt-4 items-center gap-3 bg-black/75 px-4 py-2 rounded-full border border-white/20 shadow-xl">
+      <!-- Multi-Winner Grid View (Toggle with G when winners.length > 1) -->
+      <div
+        id="stageWinnerGridCard"
+        class="hidden relative w-full max-w-5xl 2xl:max-w-6xl rounded-[2rem] stage-glass-card border-2 border-amber-300/75 shadow-[0_24px_85px_rgba(0,0,0,0.72)] px-5 py-5 sm:px-8 sm:py-6 text-center space-y-4 stage-card-pop"
+      >
+        <div class="flex flex-wrap items-center justify-center gap-2">
+          <span class="inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-amber-400/20 border border-amber-300/55 text-amber-200 text-xs sm:text-sm font-extrabold tracking-wide">
+            <span>🏆</span>
+            <span>รายชื่อผู้โชคดีรอบนี้ทั้งหมด</span>
+          </span>
+          <span id="stageWinnerGridCount" class="px-3.5 py-1 rounded-full bg-rose-500/85 border border-white/50 text-white text-xs font-extrabold shadow">
+            0 คน
+          </span>
+        </div>
+
+        <h2 id="stageWinnerGridPrize" class="text-xl sm:text-3xl font-extrabold stage-gold-text drop-shadow-md leading-normal break-words px-2">
+          -
+        </h2>
+
+        <div id="stageWinnerGridList" class="stage-grid-scroll grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-left pr-1"></div>
+      </div>
+
+      <!-- Local Optional Multi-Winner Arrows & Grid Toggle (shown when winners.length > 1) -->
+      <div id="stageWinnerNav" class="hidden relative z-20 mt-4 flex-wrap items-center justify-center gap-2 sm:gap-3 bg-black/80 px-4 py-2 rounded-full border border-white/20 shadow-xl">
         <button
           type="button"
           onclick="stepLocalWinner(-1)"
@@ -595,26 +796,70 @@
           <span>ถัดไป</span>
           <i class="fa-solid fa-chevron-right"></i>
         </button>
+        <button
+          type="button"
+          id="stageViewModeBtn"
+          onclick="toggleStageWinnerViewMode()"
+          class="px-3.5 py-1.5 rounded-full bg-emerald-500/25 hover:bg-emerald-500/40 border border-emerald-300/50 text-emerald-100 font-bold text-xs flex items-center gap-1.5 transition cursor-pointer"
+          title="สลับดูรายคน หรือ ตารางรวมทุกคนในรอบนี้ (G)"
+        >
+          <i id="stageViewModeIcon" class="fa-solid fa-table-cells-large"></i>
+          <span id="stageViewModeText">ตารางรวม (G)</span>
+        </button>
       </div>
     </section>
 
     <!-- ================= 4. GRAND PRIZE DRAMATIC COUNTDOWN OVERLAY ================= -->
     <div
       id="stageCountdownOverlay"
-      class="fixed inset-0 z-[42] hidden flex-col items-center justify-center bg-black/85 text-center p-6"
+      class="fixed inset-0 z-[42] hidden flex-col items-center justify-center bg-black/90 text-center p-6 overflow-hidden"
     >
-      <span class="inline-flex items-center gap-2 px-5 py-1.5 rounded-full bg-rose-500/35 border border-amber-300/70 text-amber-200 text-sm sm:text-base font-extrabold tracking-wider mb-3 shadow-lg">
+      <div id="stageCountdownRingWrap" class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true"></div>
+      <span class="relative z-10 inline-flex items-center gap-2 px-5 py-1.5 rounded-full bg-rose-500/35 border border-amber-300/70 text-amber-200 text-sm sm:text-base font-extrabold tracking-wider mb-3 shadow-lg">
         <span>🔥</span>
         <span>รางวัลใหญ่กำลังจะเปิดเผย!</span>
       </span>
-      <p id="stageCountdownPrize" class="text-2xl sm:text-4xl font-extrabold text-white drop-shadow mb-4 max-w-3xl leading-normal">-</p>
+      <p id="stageCountdownPrize" class="relative z-10 text-2xl sm:text-4xl font-extrabold text-white drop-shadow mb-4 max-w-3xl leading-normal break-words">-</p>
       <div
         id="stageCountdownNumber"
-        class="font-display text-[8rem] sm:text-[11rem] font-black leading-none stage-gold-text drop-shadow-[0_0_45px_rgba(251,191,36,0.75)] select-none"
+        class="relative z-10 font-display text-[8rem] sm:text-[11rem] font-black leading-none stage-gold-text drop-shadow-[0_0_45px_rgba(251,191,36,0.75)] select-none"
       >
         3
       </div>
-      <p class="text-sm sm:text-lg text-rose-100/90 font-semibold mt-4">เตรียมตัวลุ้นผู้โชคดีได้เลย ✨</p>
+      <p class="relative z-10 text-sm sm:text-lg text-rose-100/90 font-semibold mt-4">เตรียมตัวลุ้นผู้โชคดีได้เลย ✨</p>
+      <p class="relative z-10 text-xs text-white/55 mt-2">กด Space หรือ Esc เพื่อเปิดผลทันที</p>
+    </div>
+
+    <!-- ================= 5. KEYBOARD SHORTCUT HELP OVERLAY (H / ?) ================= -->
+    <div
+      id="stageShortcutModal"
+      onclick="if (event.target === this) toggleStageShortcutHelp(false)"
+      class="hidden fixed inset-0 z-[49] items-center justify-center bg-black/80 p-4"
+    >
+      <div class="w-full max-w-md rounded-3xl stage-glass-card border-2 border-amber-300/65 p-6 shadow-2xl space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-lg font-extrabold text-amber-200 flex items-center gap-2">
+            <i class="fa-regular fa-keyboard"></i>
+            <span>คีย์ลัดควบคุมหน้าจอเวที</span>
+          </h3>
+          <button
+            type="button"
+            onclick="toggleStageShortcutHelp(false)"
+            class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center cursor-pointer"
+          >
+            <i class="fa-solid fa-xmark text-sm"></i>
+          </button>
+        </div>
+        <div class="space-y-2 text-xs sm:text-sm text-rose-100">
+          <div class="flex items-center justify-between py-1.5 border-b border-white/10"><span>เปิด / ปิด เต็มจอ</span><kbd class="px-2.5 py-0.5 rounded-lg bg-white/15 border border-white/25 font-bold text-amber-200">F</kbd></div>
+          <div class="flex items-center justify-between py-1.5 border-b border-white/10"><span>เปิด / ปิด เสียงทั้งหมด</span><kbd class="px-2.5 py-0.5 rounded-lg bg-white/15 border border-white/25 font-bold text-amber-200">M</kbd></div>
+          <div class="flex items-center justify-between py-1.5 border-b border-white/10"><span>เปิด / ปิด เพลงคริสต์มาสหน้ารอผล</span><kbd class="px-2.5 py-0.5 rounded-lg bg-white/15 border border-white/25 font-bold text-amber-200">B</kbd></div>
+          <div class="flex items-center justify-between py-1.5 border-b border-white/10"><span>ฉลองซ้ำ (ยิงพลุ + เสียงเฮ) / ข้าม 3-2-1</span><kbd class="px-2.5 py-0.5 rounded-lg bg-white/15 border border-white/25 font-bold text-amber-200">Space</kbd></div>
+          <div class="flex items-center justify-between py-1.5 border-b border-white/10"><span>เลื่อนดูผู้โชคดีก่อนหน้า / ถัดไป</span><kbd class="px-2.5 py-0.5 rounded-lg bg-white/15 border border-white/25 font-bold text-amber-200">← / →</kbd></div>
+          <div class="flex items-center justify-between py-1.5 border-b border-white/10"><span>สลับมุมมอง รายคน / ตารางรวม</span><kbd class="px-2.5 py-0.5 rounded-lg bg-white/15 border border-white/25 font-bold text-amber-200">G</kbd></div>
+          <div class="flex items-center justify-between py-1.5"><span>เปิด / ปิด หน้าต่างคีย์ลัดนี้</span><kbd class="px-2.5 py-0.5 rounded-lg bg-white/15 border border-white/25 font-bold text-amber-200">H / ?</kbd></div>
+        </div>
+      </div>
     </div>
 
   </main>
@@ -623,6 +868,7 @@
   <div class="fixed bottom-3.5 left-4 z-[45] flex items-center gap-2">
     <div
       id="stageConnPill"
+      data-conn-state="init"
       class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-black/75 border border-white/15 text-[11px] font-semibold text-rose-100/85 shadow"
     >
       <span id="stageConnDot" class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
@@ -654,12 +900,21 @@
       winners: [],
       activeIndex: 0,
       celebrateNonce: 0,
+      revealNonce: 0,
+      dramaticCountdown: false,
       stats: null,
       updatedAt: 0
     };
     let lastAppliedServerSeq = 0;
     const lastClientSeqMap = new Map();
     let lastCelebratedKey = '';
+    let lastCountdownRevealKey = '';
+    let stageWinnerViewMode = 'single'; // 'single' | 'grid'
+    let stageAvatarLoadSeq = 0;
+    const stageAvatarPreloadCache = new Map();
+    const stageGlowSprites = {};
+    let stageAudioMaster = null;
+    let stageCountdownRevealCallback = null;
     let rollingDisplayTimer = null;
     let rollingStepIdx = 0;
 
@@ -674,9 +929,148 @@
     // Poll & WakeLock & Auto-hide
     let stagePollTimer = null;
     let isStagePolling = false;
+    let lastLocalSyncAt = 0;
+    let stageConsecutivePollErrors = 0;
     let stageWakeLock = null;
     let controlsIdleTimer = null;
+    let stageToastTimer = null;
     const stageChannel = ('BroadcastChannel' in window) ? new BroadcastChannel(STAGE_CHANNEL_NAME) : null;
+
+    function escapeStageHtml(str) {
+      return String(str == null ? '' : str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function showStageToast(message, durationMs = 2000) {
+      const toast = document.getElementById('stageToast');
+      if (!toast) return;
+      toast.innerText = String(message || '');
+      toast.classList.remove('hidden');
+      if (stageToastTimer) clearTimeout(stageToastTimer);
+      stageToastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, durationMs);
+    }
+
+    function toggleStageShortcutHelp(forceState) {
+      const modal = document.getElementById('stageShortcutModal');
+      if (!modal) return;
+      const isOpen = !modal.classList.contains('hidden');
+      const nextOpen = (typeof forceState === 'boolean') ? forceState : !isOpen;
+      if (nextOpen) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        resetControlsIdle();
+      } else {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function getStageGlowSprite(color) {
+      if (stageGlowSprites[color]) return stageGlowSprites[color];
+      const size = 36;
+      const half = size / 2;
+      const off = document.createElement('canvas');
+      off.width = size;
+      off.height = size;
+      const oCtx = off.getContext('2d');
+      if (oCtx) {
+        const grad = oCtx.createRadialGradient(half, half, 0, half, half, half);
+        grad.addColorStop(0, '#ffffff');
+        grad.addColorStop(0.28, color);
+        grad.addColorStop(0.65, color + '55');
+        grad.addColorStop(1, 'rgba(0,0,0,0)');
+        oCtx.fillStyle = grad;
+        oCtx.fillRect(0, 0, size, size);
+      }
+      stageGlowSprites[color] = off;
+      return off;
+    }
+
+    function preloadStageWinnerAvatars(winners) {
+      if (!Array.isArray(winners)) return;
+      winners.forEach(w => {
+        const url = w && w.pictureUrl ? String(w.pictureUrl).trim() : '';
+        if (!url || !/^https?:\/\//i.test(url) || stageAvatarPreloadCache.has(url)) return;
+        const img = new Image();
+        img.referrerPolicy = 'no-referrer';
+        img.src = url;
+        stageAvatarPreloadCache.set(url, img);
+      });
+      if (stageAvatarPreloadCache.size > 120) {
+        const firstKey = stageAvatarPreloadCache.keys().next().value;
+        if (firstKey) stageAvatarPreloadCache.delete(firstKey);
+      }
+    }
+
+    function applyStageWinnerAvatar(avatarEl, winner) {
+      if (!avatarEl || !winner) return;
+      const seq = ++stageAvatarLoadSeq;
+      const fallbackUri = createWinnerFallbackAvatarUri(String(winner.empId || '') + String(winner.empName || ''));
+      const url = (winner.pictureUrl && /^https?:\/\//i.test(winner.pictureUrl)) ? String(winner.pictureUrl).trim() : '';
+
+      if (!url) {
+        avatarEl.onerror = null;
+        avatarEl.src = fallbackUri;
+        avatarEl.style.opacity = '1';
+        return;
+      }
+
+      const cached = stageAvatarPreloadCache.get(url);
+      if (cached && cached.complete && cached.naturalWidth > 0) {
+        avatarEl.onerror = () => {
+          if (avatarEl.src !== fallbackUri) avatarEl.src = fallbackUri;
+        };
+        avatarEl.src = url;
+        avatarEl.style.opacity = '1';
+        return;
+      }
+
+      // ป้องกันรูปผู้โชคดีคนเก่าค้างแวบหนึ่ง (Stale Avatar Flash) ระหว่างโหลดรูปคนใหม่
+      avatarEl.onerror = null;
+      avatarEl.src = fallbackUri;
+      avatarEl.style.opacity = '0.92';
+
+      const loader = cached || new Image();
+      loader.referrerPolicy = 'no-referrer';
+      const onLoaded = () => {
+        if (seq !== stageAvatarLoadSeq) return;
+        avatarEl.onerror = () => {
+          if (avatarEl.src !== fallbackUri) avatarEl.src = fallbackUri;
+        };
+        avatarEl.src = url;
+        avatarEl.style.opacity = '1';
+      };
+      const onError = () => {
+        if (seq !== stageAvatarLoadSeq) return;
+        avatarEl.src = fallbackUri;
+        avatarEl.style.opacity = '1';
+      };
+      loader.addEventListener('load', onLoaded, { once: true });
+      loader.addEventListener('error', onError, { once: true });
+      if (!cached) {
+        loader.src = url;
+        stageAvatarPreloadCache.set(url, loader);
+      }
+    }
+
+    function fitStageWinnerTypography(prizeEl, empNameEl, prizeText, empNameText) {
+      if (prizeEl) {
+        const len = String(prizeText || '').trim().length;
+        prizeEl.classList.toggle('stage-title-long', len > 24 && len <= 40);
+        prizeEl.classList.toggle('stage-title-xlong', len > 40);
+      }
+      if (empNameEl) {
+        const len = String(empNameText || '').trim().length;
+        empNameEl.classList.toggle('stage-title-long', len > 20 && len <= 32);
+        empNameEl.classList.toggle('stage-title-xlong', len > 32);
+      }
+    }
 
     function handleStageLogoError(imgEl) {
       if (!imgEl.dataset.triedCdn) {
@@ -1054,6 +1448,7 @@
     }
 
     function toggleStageBgm() {
+      ensureStageAudioUnlockedFromGesture();
       stageBgmEnabled = !stageBgmEnabled;
       const btn = document.getElementById('stageBgmBtn');
       const text = document.getElementById('stageBgmText');
@@ -1067,18 +1462,73 @@
 
       if (!stageBgmEnabled) {
         stopStageBgm(false);
+        showStageToast('🎵 ปิดเพลงคริสต์มาสหน้ารอผลแล้ว');
       } else if (currentStageState.mode === 'standby' && stageSoundEnabled) {
         startStageBgm();
+        showStageToast('🎵 เปิดเพลงคริสต์มาสหน้ารอผลแล้ว');
       } else {
         updateBgmPlayingIndicator(false);
+        showStageToast('🎵 เปิดเพลงรอผลไว้แล้ว (จะเริ่มเล่นเมื่อกลับหน้ารอผล)');
       }
     }
 
     function getStageAudioContext() {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
       if (!AudioCtx) return null;
-      if (!stageAudioCtx) stageAudioCtx = new AudioCtx();
+      if (!stageAudioCtx) {
+        stageAudioCtx = new AudioCtx();
+        stageAudioMaster = null;
+      }
       return stageAudioCtx;
+    }
+
+    function getStageAudioDestination(ctx) {
+      if (!ctx) return null;
+      if (stageAudioMaster && stageAudioMaster.context === ctx) return stageAudioMaster;
+      try {
+        // Master DynamicsCompressor + Gain ป้องกันเสียงแตก (Clipping) บนลำโพง PA เวทีจริง
+        const compressor = ctx.createDynamicsCompressor();
+        compressor.threshold.setValueAtTime(-14, ctx.currentTime);
+        compressor.knee.setValueAtTime(18, ctx.currentTime);
+        compressor.ratio.setValueAtTime(6, ctx.currentTime);
+        compressor.attack.setValueAtTime(0.005, ctx.currentTime);
+        compressor.release.setValueAtTime(0.18, ctx.currentTime);
+
+        const masterGain = ctx.createGain();
+        masterGain.gain.setValueAtTime(0.9, ctx.currentTime);
+
+        compressor.connect(masterGain);
+        masterGain.connect(ctx.destination);
+        stageAudioMaster = compressor;
+        return stageAudioMaster;
+      } catch (e) {
+        return ctx.destination;
+      }
+    }
+
+    function ensureStageAudioUnlockedFromGesture() {
+      if (stageAudioUnlocked) return;
+      markStageAudioUnlocked();
+      primeStageAudioTracks();
+      try {
+        const ctx = getStageAudioContext();
+        if (ctx && ctx.state === 'suspended') {
+          ctx.resume().catch(() => {});
+        }
+      } catch (e) {}
+      if (currentStageState.mode === 'standby' && stageSoundEnabled && stageBgmEnabled) {
+        startStageBgm(260);
+      }
+    }
+
+    function testStageAnnouncementSound() {
+      if (!stageSoundEnabled) {
+        toggleStageSound();
+      } else {
+        ensureStageAudioUnlockedFromGesture();
+      }
+      playStageAnnouncementSound();
+      showStageToast('🔊 กำลังทดสอบเสียงประกาศผลรางวัล');
     }
 
     function unlockStageAudioAndFullscreen() {
@@ -1090,6 +1540,7 @@
       try {
         const ctx = getStageAudioContext();
         if (ctx) {
+          const dest = getStageAudioDestination(ctx);
           const playConfirmChime = () => {
             markStageAudioUnlocked();
             const now = ctx.currentTime + 0.01;
@@ -1102,7 +1553,7 @@
               gain.gain.linearRampToValueAtTime(0.11, now + idx * 0.06 + 0.02);
               gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.06 + 0.35);
               osc.connect(gain);
-              gain.connect(ctx.destination);
+              gain.connect(dest);
               osc.start(now + idx * 0.06);
               osc.stop(now + idx * 0.06 + 0.38);
             });
@@ -1132,6 +1583,7 @@
       try {
         const ctx = getStageAudioContext();
         if (!ctx) return;
+        const dest = getStageAudioDestination(ctx);
         const fire = () => {
           const now = ctx.currentTime;
           const osc = ctx.createOscillator();
@@ -1141,7 +1593,7 @@
           gain.gain.setValueAtTime(0.055, now);
           gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.055);
           osc.connect(gain);
-          gain.connect(ctx.destination);
+          gain.connect(dest);
           osc.start(now);
           osc.stop(now + 0.06);
         };
@@ -1160,6 +1612,7 @@
       try {
         const ctx = getStageAudioContext();
         if (!ctx) return;
+        const dest = getStageAudioDestination(ctx);
         const fire = () => {
           const now = ctx.currentTime;
           // Deep resonant tom thump + sparkling high chime
@@ -1168,10 +1621,10 @@
           drumOsc.type = 'sine';
           drumOsc.frequency.setValueAtTime(step === 1 ? 190 : 140, now);
           drumOsc.frequency.exponentialRampToValueAtTime(52, now + 0.24);
-          drumGain.gain.setValueAtTime(0.32, now);
+          drumGain.gain.setValueAtTime(0.30, now);
           drumGain.gain.exponentialRampToValueAtTime(0.001, now + 0.26);
           drumOsc.connect(drumGain);
-          drumGain.connect(ctx.destination);
+          drumGain.connect(dest);
           drumOsc.start(now);
           drumOsc.stop(now + 0.28);
 
@@ -1182,7 +1635,7 @@
           bellGain.gain.setValueAtTime(0.11, now);
           bellGain.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
           bellOsc.connect(bellGain);
-          bellGain.connect(ctx.destination);
+          bellGain.connect(dest);
           bellOsc.start(now);
           bellOsc.stop(now + 0.24);
         };
@@ -1197,10 +1650,21 @@
     function cancelStageDramaticCountdown() {
       stageCountdownTimers.forEach(t => clearTimeout(t));
       stageCountdownTimers = [];
+      stageCountdownRevealCallback = null;
       const overlay = document.getElementById('stageCountdownOverlay');
       if (overlay) {
         overlay.classList.add('hidden');
         overlay.classList.remove('flex');
+      }
+      const ringWrap = document.getElementById('stageCountdownRingWrap');
+      if (ringWrap) ringWrap.innerHTML = '';
+    }
+
+    function finishStageDramaticCountdownNow() {
+      const cb = stageCountdownRevealCallback;
+      cancelStageDramaticCountdown();
+      if (typeof cb === 'function' && currentStageState.mode === 'winner') {
+        cb();
       }
     }
 
@@ -1218,15 +1682,16 @@
         }, 6200);
       }
 
-      // เสียงจริง: เสียงเฮ + เสียงตบมือ + เสียงพลุ
-      playClipWithFade(stageSfxPool.cheer, { delayMs: 180, volume: 0.85, maxDurationMs: 3600, fadeMs: 650 });
-      playClipWithFade(stageSfxPool.cheerApplause, { delayMs: 260, volume: 0.80, maxDurationMs: 5800, fadeMs: 1000 });
-      playClipWithFade(stageSfxPool.applause, { delayMs: 320, volume: 0.68, maxDurationMs: 5800, fadeMs: 1000 });
-      playClipWithFade(stageSfxPool.fireworks, { delayMs: 360, volume: 0.78, maxDurationMs: 5800, fadeMs: 1100 });
+      // เสียงจริง (ปรับบาลานซ์ระดับเสียงให้แน่นคม ไม่แตกคลิปเมื่อต่อเครื่องเสียง PA)
+      playClipWithFade(stageSfxPool.cheer, { delayMs: 180, volume: 0.62, maxDurationMs: 3600, fadeMs: 650 });
+      playClipWithFade(stageSfxPool.cheerApplause, { delayMs: 260, volume: 0.58, maxDurationMs: 5800, fadeMs: 1000 });
+      playClipWithFade(stageSfxPool.applause, { delayMs: 320, volume: 0.45, maxDurationMs: 5800, fadeMs: 1000 });
+      playClipWithFade(stageSfxPool.fireworks, { delayMs: 360, volume: 0.55, maxDurationMs: 5800, fadeMs: 1100 });
 
       try {
         const ctx = getStageAudioContext();
         if (!ctx) return;
+        const dest = getStageAudioDestination(ctx);
 
         const scheduleSound = () => {
           markStageAudioUnlocked();
@@ -1242,22 +1707,22 @@
             osc.frequency.setValueAtTime(160 + i * 28, dt);
             osc.frequency.exponentialRampToValueAtTime(95, dt + 0.038);
             gain.gain.setValueAtTime(0.001, dt);
-            gain.gain.linearRampToValueAtTime(0.065 + i * 0.01, dt + 0.008);
+            gain.gain.linearRampToValueAtTime(0.06 + i * 0.009, dt + 0.008);
             gain.gain.exponentialRampToValueAtTime(0.0001, dt + 0.045);
             osc.connect(gain);
-            gain.connect(ctx.destination);
+            gain.connect(dest);
             osc.start(dt);
             osc.stop(dt + 0.05);
           }
 
           // 2. เสียงแตร Fanfare และโน้ตฉลอง (0.26s - 1.35s)
           const fanfareSeq = [
-            { f: 523.25, at: 0.26, dur: 0.14, vol: 0.11, type: 'triangle' },
-            { f: 659.25, at: 0.36, dur: 0.14, vol: 0.11, type: 'triangle' },
-            { f: 783.99, at: 0.46, dur: 0.14, vol: 0.12, type: 'triangle' },
-            { f: 1046.5, at: 0.57, dur: 0.65, vol: 0.14, type: 'triangle' },
-            { f: 1318.5, at: 0.64, dur: 0.60, vol: 0.10, type: 'sine' },
-            { f: 1567.98, at: 0.72, dur: 0.65, vol: 0.09, type: 'sine' }
+            { f: 523.25, at: 0.26, dur: 0.14, vol: 0.10, type: 'triangle' },
+            { f: 659.25, at: 0.36, dur: 0.14, vol: 0.10, type: 'triangle' },
+            { f: 783.99, at: 0.46, dur: 0.14, vol: 0.11, type: 'triangle' },
+            { f: 1046.5, at: 0.57, dur: 0.65, vol: 0.13, type: 'triangle' },
+            { f: 1318.5, at: 0.64, dur: 0.60, vol: 0.09, type: 'sine' },
+            { f: 1567.98, at: 0.72, dur: 0.65, vol: 0.08, type: 'sine' }
           ];
           fanfareSeq.forEach(n => {
             const startAt = t0 + n.at;
@@ -1269,7 +1734,7 @@
             gain.gain.linearRampToValueAtTime(n.vol, startAt + 0.02);
             gain.gain.exponentialRampToValueAtTime(0.0001, startAt + n.dur);
             osc.connect(gain);
-            gain.connect(ctx.destination);
+            gain.connect(dest);
             osc.start(startAt);
             osc.stop(startAt + n.dur + 0.04);
           });
@@ -1292,10 +1757,10 @@
             whistleOsc.frequency.setValueAtTime(520 + idx * 90, Math.max(t0, pAt - 0.14));
             whistleOsc.frequency.exponentialRampToValueAtTime(1650 + idx * 140, pAt);
             whistleGain.gain.setValueAtTime(0.001, Math.max(t0, pAt - 0.14));
-            whistleGain.gain.linearRampToValueAtTime(0.032, Math.max(t0, pAt - 0.06));
+            whistleGain.gain.linearRampToValueAtTime(0.028, Math.max(t0, pAt - 0.06));
             whistleGain.gain.exponentialRampToValueAtTime(0.0001, pAt + 0.01);
             whistleOsc.connect(whistleGain);
-            whistleGain.connect(ctx.destination);
+            whistleGain.connect(dest);
             whistleOsc.start(Math.max(t0, pAt - 0.14));
             whistleOsc.stop(pAt + 0.02);
 
@@ -1305,10 +1770,10 @@
             boomOsc.frequency.setValueAtTime(145 - idx * 12, pAt);
             boomOsc.frequency.exponentialRampToValueAtTime(36, pAt + 0.24);
             boomGain.gain.setValueAtTime(0.001, pAt);
-            boomGain.gain.linearRampToValueAtTime(0.14, pAt + 0.015);
+            boomGain.gain.linearRampToValueAtTime(0.12, pAt + 0.015);
             boomGain.gain.exponentialRampToValueAtTime(0.0001, pAt + 0.26);
             boomOsc.connect(boomGain);
-            boomGain.connect(ctx.destination);
+            boomGain.connect(dest);
             boomOsc.start(pAt);
             boomOsc.stop(pAt + 0.28);
 
@@ -1319,11 +1784,11 @@
             filter.frequency.setValueAtTime(1850 + idx * 450, pAt);
             filter.Q.setValueAtTime(0.85, pAt);
             const nGain = ctx.createGain();
-            nGain.gain.setValueAtTime(0.095, pAt);
+            nGain.gain.setValueAtTime(0.085, pAt);
             nGain.gain.exponentialRampToValueAtTime(0.0001, pAt + 0.28);
             noise.connect(filter);
             filter.connect(nGain);
-            nGain.connect(ctx.destination);
+            nGain.connect(dest);
             noise.start(pAt);
             noise.stop(pAt + 0.29);
           });
@@ -1350,10 +1815,12 @@
       if (!stageSoundEnabled) {
         stopStageBgm(true);
         stopStageCelebrationAudio();
+        showStageToast('🔇 ปิดเสียงทั้งหมดแล้ว');
       } else {
         primeStageAudioTracks();
         markStageAudioUnlocked();
         playStageTickSound(880);
+        showStageToast('🔊 เปิดเสียงทั้งหมดแล้ว');
         if (currentStageState.mode === 'standby' && stageBgmEnabled) {
           startStageBgm(150);
         }
@@ -1369,13 +1836,16 @@
       if (stageSyncMode === 'auto') {
         startStagePolling();
         pollStageStateOnce();
+        showStageToast('📡 เปลี่ยนเป็นโหมด Auto Sync (2 จอ + ข้ามเครื่อง)');
       } else {
         stopStagePolling();
         setStageConnIndicator('local', 'โหมด 2 จอเครื่องเดียว (0ms)');
+        showStageToast('⚡ เปลี่ยนเป็นโหมด Local 0ms (ไม่ยิง Cloud)');
       }
     }
 
     function toggleStageFullscreen() {
+      ensureStageAudioUnlockedFromGesture();
       const icon = document.getElementById('stageFullscreenIcon');
       if (!document.fullscreenElement) {
         document.documentElement.requestFullscreen().then(() => {
@@ -1398,12 +1868,14 @@
     });
 
     function resetControlsIdle() {
+      document.body.classList.remove('stage-idle');
       const controls = document.getElementById('stageTopControls');
-      if (!controls) return;
-      controls.style.opacity = '1';
+      if (controls) controls.style.opacity = '1';
       if (controlsIdleTimer) clearTimeout(controlsIdleTimer);
       controlsIdleTimer = setTimeout(() => {
-        controls.style.opacity = '0.15';
+        const helpModal = document.getElementById('stageShortcutModal');
+        if (helpModal && !helpModal.classList.contains('hidden')) return;
+        document.body.classList.add('stage-idle');
       }, 3500);
     }
 
@@ -1426,12 +1898,19 @@
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'visible') {
         requestStageWakeLock();
+        if (stageSyncMode === 'auto') {
+          pollStageStateOnce();
+        }
       }
     });
 
     function setStageConnIndicator(kind, label) {
+      const pill = document.getElementById('stageConnPill');
       const dot = document.getElementById('stageConnDot');
       const text = document.getElementById('stageConnText');
+      if (pill) {
+        pill.dataset.connState = kind || 'online';
+      }
       if (dot) {
         if (kind === 'local' || kind === 'online') {
           dot.className = 'w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_#34d399]';
@@ -1445,22 +1924,22 @@
     }
 
     // Continuous Fireworks & Confetti Engine
-    function resizeStageCanvases() {
+    function resizeStageCanvases(force = false) {
       const fw = document.getElementById('stageFireworksCanvas');
       const cf = document.getElementById('stageConfettiCanvas');
       const w = window.innerWidth;
       const h = window.innerHeight;
-      if (fw) {
+      if (fw && (force || !fw.classList.contains('hidden'))) {
         fw.width = w;
         fw.height = h;
       }
-      if (cf) {
+      if (cf && (force || !cf.classList.contains('hidden'))) {
         cf.width = w;
         cf.height = h;
       }
     }
 
-    window.addEventListener('resize', resizeStageCanvases);
+    window.addEventListener('resize', () => resizeStageCanvases(false));
 
     function createStageConfettiPiece(w, h, startY) {
       return {
@@ -1551,33 +2030,11 @@
 
       fwCanvas.classList.remove('hidden');
       cfCanvas.classList.remove('hidden');
-      resizeStageCanvases();
+      resizeStageCanvases(true);
 
       const w = window.innerWidth;
       const h = window.innerHeight;
       stageConfettiPieces = Array.from({ length: 85 }, () => createStageConfettiPiece(w, h));
-
-      const stageGlowSprites = {};
-      function getStageGlowSprite(color) {
-        if (stageGlowSprites[color]) return stageGlowSprites[color];
-        const size = 36;
-        const half = size / 2;
-        const off = document.createElement('canvas');
-        off.width = size;
-        off.height = size;
-        const oCtx = off.getContext('2d');
-        if (oCtx) {
-          const grad = oCtx.createRadialGradient(half, half, 0, half, half, half);
-          grad.addColorStop(0, '#ffffff');
-          grad.addColorStop(0.28, color);
-          grad.addColorStop(0.65, color + '55');
-          grad.addColorStop(1, 'rgba(0,0,0,0)');
-          oCtx.fillStyle = grad;
-          oCtx.fillRect(0, 0, size, size);
-        }
-        stageGlowSprites[color] = off;
-        return off;
-      }
 
       if (stageFireworkTimer) clearInterval(stageFireworkTimer);
       stageFireworkTimer = setInterval(() => {
@@ -1766,7 +2223,118 @@
       rollingDisplayTimer = setInterval(updateStep, 75);
     }
 
-    function renderStageFromState(state) {
+    function updateStageViewModeUi(total) {
+      const singleCard = document.getElementById('stageWinnerCard');
+      const gridCard = document.getElementById('stageWinnerGridCard');
+      const modeBtn = document.getElementById('stageViewModeBtn');
+      const modeIcon = document.getElementById('stageViewModeIcon');
+      const modeText = document.getElementById('stageViewModeText');
+
+      const useGrid = (total > 1 && stageWinnerViewMode === 'grid');
+      if (singleCard) singleCard.classList.toggle('hidden', useGrid);
+      if (gridCard) gridCard.classList.toggle('hidden', !useGrid);
+      if (modeBtn) modeBtn.classList.toggle('hidden', total <= 1);
+      if (modeIcon) {
+        modeIcon.className = useGrid ? 'fa-solid fa-user-large' : 'fa-solid fa-table-cells-large';
+      }
+      if (modeText) {
+        modeText.innerText = useGrid ? 'ทีละคน (G)' : 'ตารางรวม (G)';
+      }
+    }
+
+    function renderStageWinnerGrid(state) {
+      const listEl = document.getElementById('stageWinnerGridList');
+      const prizeEl = document.getElementById('stageWinnerGridPrize');
+      const countEl = document.getElementById('stageWinnerGridCount');
+      if (!listEl) return;
+
+      const winners = Array.isArray(state.winners) ? state.winners : [];
+      const activeIdx = Math.max(0, Math.min(parseInt(state.activeIndex, 10) || 0, Math.max(0, winners.length - 1)));
+      const uniquePrizes = Array.from(new Set(winners.map(w => String(w.rewardName || '').trim()).filter(Boolean)));
+
+      if (prizeEl) {
+        prizeEl.innerText = uniquePrizes.length === 1
+          ? uniquePrizes[0]
+          : (state.prizeLabel || `ผู้โชคดีรวม ${winners.length} รางวัล`);
+      }
+      if (countEl) {
+        countEl.innerText = `${winners.length} คน`;
+      }
+
+      const colClass = winners.length <= 2
+        ? 'grid-cols-1 sm:grid-cols-2'
+        : (winners.length <= 6 ? 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3' : 'grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4');
+      listEl.className = `stage-grid-scroll grid ${colClass} gap-3 text-left pr-1`;
+
+      listEl.innerHTML = winners.map((w, i) => {
+        const isActive = i === activeIdx;
+        const fallbackUri = createWinnerFallbackAvatarUri(String(w.empId || '') + String(w.empName || ''));
+        const pic = (w.pictureUrl && /^https?:\/\//i.test(w.pictureUrl)) ? w.pictureUrl : fallbackUri;
+        const borderCls = isActive
+          ? 'border-amber-300 bg-amber-400/15 shadow-[0_0_24px_rgba(251,191,36,0.35)]'
+          : 'border-white/20 bg-white/10 hover:bg-white/15 hover:border-amber-300/60';
+        const showRewardSub = uniquePrizes.length > 1;
+        return `
+          <button
+            type="button"
+            onclick="selectStageWinnerFromGrid(${i})"
+            class="w-full rounded-2xl border ${borderCls} p-3 flex items-center gap-3 text-left transition cursor-pointer"
+          >
+            <div class="relative shrink-0">
+              <img
+                src="${escapeStageHtml(pic)}"
+                alt="${escapeStageHtml(w.empName || 'Winner')}"
+                referrerpolicy="no-referrer"
+                onerror="this.onerror=null;this.src='${escapeStageHtml(fallbackUri)}'"
+                class="w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover border-2 border-amber-300/85 bg-rose-100"
+              />
+              <span class="absolute -top-1.5 -left-1.5 w-5 h-5 rounded-full bg-rose-500 border border-white text-white text-[10px] font-black flex items-center justify-center shadow">${i + 1}</span>
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-full bg-rose-500/80 text-white text-[10px] font-bold shrink-0">${escapeStageHtml(w.empId || '-')}</span>
+                <span class="text-xs text-emerald-200 font-bold truncate">${escapeStageHtml(w.branch || '-')}</span>
+              </div>
+              <p class="text-sm sm:text-base font-extrabold text-white truncate mt-0.5">${escapeStageHtml(w.empName || '-')}</p>
+              <p class="text-[11px] text-rose-100/85 truncate">${escapeStageHtml(w.department || '-')}</p>
+              ${showRewardSub ? `<p class="text-[11px] text-amber-200 font-bold truncate mt-0.5">🎁 ${escapeStageHtml(w.rewardName || '-')}</p>` : ''}
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function toggleStageWinnerViewMode(forceMode) {
+      if (currentStageState.mode !== 'winner' || !Array.isArray(currentStageState.winners) || currentStageState.winners.length <= 1) {
+        return;
+      }
+      stageWinnerViewMode = (forceMode === 'single' || forceMode === 'grid')
+        ? forceMode
+        : (stageWinnerViewMode === 'grid' ? 'single' : 'grid');
+      if (stageWinnerViewMode === 'grid') {
+        renderStageWinnerGrid(currentStageState);
+        showStageToast('📋 แสดงตารางรวมผู้โชคดีทั้งหมด (กด G เพื่อสลับกลับ)');
+      } else {
+        showStageToast('🏆 แสดงผู้โชคดีทีละคน');
+      }
+      updateStageViewModeUi(currentStageState.winners.length);
+    }
+
+    function selectStageWinnerFromGrid(idx) {
+      if (currentStageState.mode !== 'winner' || !Array.isArray(currentStageState.winners) || currentStageState.winners.length === 0) return;
+      const safeIdx = Math.max(0, Math.min(parseInt(idx, 10) || 0, currentStageState.winners.length - 1));
+      stageWinnerViewMode = 'single';
+      currentStageState = {
+        ...currentStageState,
+        activeIndex: safeIdx,
+        dramaticCountdown: false
+      };
+      renderStageFromState(currentStageState, { skipCelebration: true });
+    }
+
+    function renderStageFromState(state, options = {}) {
+      const isHydration = Boolean(options && options.isHydration);
+      const skipCelebration = Boolean(options && options.skipCelebration);
       const standbyView = document.getElementById('stageStandbyView');
       const rollingView = document.getElementById('stageRollingView');
       const winnerView = document.getElementById('stageWinnerView');
@@ -1778,6 +2346,7 @@
         stopStageBgm(false);
         stopStageCelebrationAudio();
         stopStageContinuousFx();
+        stageWinnerViewMode = 'single';
         if (standbyView) standbyView.classList.add('hidden');
         if (winnerView) winnerView.classList.add('hidden');
         if (rollingView) rollingView.classList.remove('hidden');
@@ -1797,6 +2366,8 @@
         if (standbyView) standbyView.classList.add('hidden');
         if (rollingView) rollingView.classList.add('hidden');
 
+        preloadStageWinnerAvatars(state.winners);
+
         const total = state.winners.length;
         const idx = Math.max(0, Math.min(parseInt(state.activeIndex, 10) || 0, total - 1));
         const winner = state.winners[idx];
@@ -1814,11 +2385,15 @@
         const navTextEl = document.getElementById('stageWinnerNavText');
         const cardEl = document.getElementById('stageWinnerCard');
 
-        if (prizeEl) prizeEl.innerText = winner.rewardName || state.prizeLabel || '-';
+        const prizeText = winner.rewardName || state.prizeLabel || '-';
+        const empNameText = winner.empName || '-';
+
+        if (prizeEl) prizeEl.innerText = prizeText;
         if (empIdEl) empIdEl.innerText = `รหัส ${winner.empId || '-'}`;
-        if (empNameEl) empNameEl.innerText = winner.empName || '-';
+        if (empNameEl) empNameEl.innerText = empNameText;
         if (deptEl) deptEl.innerText = `แผนก: ${winner.department || '-'}`;
         if (branchEl) branchEl.innerText = `สาขา: ${winner.branch || '-'}`;
+        fitStageWinnerTypography(prizeEl, empNameEl, prizeText, empNameText);
 
         if (lineNameEl) {
           if (winner.displayName && winner.displayName !== winner.empName) {
@@ -1829,15 +2404,7 @@
           }
         }
 
-        if (avatarEl) {
-          const fallbackUri = createWinnerFallbackAvatarUri(String(winner.empId || '') + String(winner.empName || ''));
-          avatarEl.onerror = () => {
-            if (avatarEl.src !== fallbackUri) avatarEl.src = fallbackUri;
-          };
-          avatarEl.src = (winner.pictureUrl && /^https?:\/\//i.test(winner.pictureUrl))
-            ? winner.pictureUrl
-            : fallbackUri;
-        }
+        applyStageWinnerAvatar(avatarEl, winner);
 
         if (statusEl) {
           statusEl.innerText = winner.statusText || '🎁 ผู้โชคดีประจำรางวัลนี้';
@@ -1867,33 +2434,72 @@
           } else {
             navEl.classList.add('hidden');
             navEl.classList.remove('inline-flex');
+            stageWinnerViewMode = 'single';
           }
         }
 
+        if (total > 1 && stageWinnerViewMode === 'grid') {
+          renderStageWinnerGrid(state);
+        }
+        updateStageViewModeUi(total);
+
         const revealWinnerCardNow = (shouldCelebrate) => {
           if (winnerView) winnerView.classList.remove('hidden');
+          updateStageViewModeUi(total);
           startStageContinuousFx();
           if (shouldCelebrate) {
-            if (cardEl) {
-              cardEl.classList.remove('stage-card-pop');
-              void cardEl.offsetWidth;
-              cardEl.classList.add('stage-card-pop');
+            const animTarget = (total > 1 && stageWinnerViewMode === 'grid')
+              ? document.getElementById('stageWinnerGridCard')
+              : cardEl;
+            if (animTarget) {
+              animTarget.classList.remove('stage-card-pop');
+              void animTarget.offsetWidth;
+              animTarget.classList.add('stage-card-pop');
             }
             playStageAnnouncementSound();
             burstStageCelebration(4);
           }
         };
 
+        const firstWinnerId = (state.winners[0] && state.winners[0].empId) || '';
+        const revealKey = `${state.revealNonce || 0}|${firstWinnerId}|${total}`;
         const celebrateKey = `${winner.empId}|${winner.rewardName}|${idx}|${state.celebrateNonce || 0}`;
+        const isStaleOnJoin = Boolean(state.updatedAt && (Date.now() - Number(state.updatedAt) > 15000));
+
+        if (isHydration) {
+          lastCelebratedKey = celebrateKey;
+          lastCountdownRevealKey = revealKey;
+          cancelStageDramaticCountdown();
+          revealWinnerCardNow(false);
+          return;
+        }
+
+        if (skipCelebration) {
+          lastCelebratedKey = celebrateKey;
+          cancelStageDramaticCountdown();
+          revealWinnerCardNow(false);
+          return;
+        }
+
         if (celebrateKey !== lastCelebratedKey) {
           lastCelebratedKey = celebrateKey;
           cancelStageDramaticCountdown();
 
-          if (state.dramaticCountdown === true) {
+          const shouldPlayCountdown = (
+            state.dramaticCountdown === true &&
+            revealKey !== lastCountdownRevealKey &&
+            !isStaleOnJoin
+          );
+
+          if (shouldPlayCountdown) {
+            lastCountdownRevealKey = revealKey;
+            stageWinnerViewMode = 'single';
             const overlay = document.getElementById('stageCountdownOverlay');
             const numEl = document.getElementById('stageCountdownNumber');
             const cPrizeEl = document.getElementById('stageCountdownPrize');
+            const ringWrap = document.getElementById('stageCountdownRingWrap');
             if (overlay && numEl) {
+              stopStageBgm(true);
               if (winnerView) winnerView.classList.add('hidden');
               if (cPrizeEl) cPrizeEl.innerText = winner.rewardName || state.prizeLabel || 'รางวัลพิเศษ';
               overlay.classList.remove('hidden');
@@ -1901,23 +2507,23 @@
 
               const runStep = (n) => {
                 numEl.textContent = String(n);
-                numEl.classList.remove('stage-card-pop');
+                numEl.classList.remove('stage-countdown-slam');
                 void numEl.offsetWidth;
-                numEl.classList.add('stage-card-pop');
+                numEl.classList.add('stage-countdown-slam');
+                if (ringWrap) {
+                  ringWrap.innerHTML = '<div class="stage-countdown-ring"></div>';
+                }
                 playStageCountdownTick(n);
               };
 
-              runStep(3);
-              stageCountdownTimers.push(setTimeout(() => runStep(2), 800));
-              stageCountdownTimers.push(setTimeout(() => runStep(1), 1600));
+              stageCountdownRevealCallback = () => revealWinnerCardNow(true);
+              // เว้น 120ms หลังหยุด BGM ทันที เพื่อไม่ให้หางเพลงทับเสียงกลองเลข 3
+              stageCountdownTimers.push(setTimeout(() => runStep(3), 120));
+              stageCountdownTimers.push(setTimeout(() => runStep(2), 920));
+              stageCountdownTimers.push(setTimeout(() => runStep(1), 1720));
               stageCountdownTimers.push(setTimeout(() => {
-                overlay.classList.add('hidden');
-                overlay.classList.remove('flex');
-                stageCountdownTimers = [];
-                if (currentStageState.mode === 'winner') {
-                  revealWinnerCardNow(true);
-                }
-              }, 2400));
+                finishStageDramaticCountdownNow();
+              }, 2520));
               return;
             }
           }
@@ -1936,6 +2542,8 @@
       stopStageCelebrationAudio();
       stopStageContinuousFx();
       lastCelebratedKey = '';
+      lastCountdownRevealKey = '';
+      stageWinnerViewMode = 'single';
       if (rollingView) rollingView.classList.add('hidden');
       if (winnerView) winnerView.classList.add('hidden');
       if (standbyView) standbyView.classList.remove('hidden');
@@ -1958,8 +2566,8 @@
       }
     }
 
-    function applyIncomingStageState(incoming, source) {
-      if (!incoming || typeof incoming !== 'object') return;
+    function applyIncomingStageState(incoming, source, options = {}) {
+      if (!incoming || typeof incoming !== 'object') return false;
       const incomingVersion = Number(incoming.version) || 0;
       const incServerSeq = Number(incoming.serverSeq) || 0;
       const incClientId = String(incoming.clientId || '').trim();
@@ -1968,17 +2576,20 @@
       if (source === 'local') {
         if (incClientId && incClientSeq > 0) {
           const prevSeq = lastClientSeqMap.get(incClientId) || 0;
-          if (incClientSeq <= prevSeq) return;
+          if (incClientSeq <= prevSeq) return false;
           lastClientSeqMap.set(incClientId, incClientSeq);
         } else if (incomingVersion > 0 && incomingVersion < currentStageState.version) {
-          return;
+          return false;
         }
         if (incServerSeq > lastAppliedServerSeq) {
           lastAppliedServerSeq = incServerSeq;
         }
+        if (!options.isHydration) {
+          lastLocalSyncAt = Date.now();
+        }
       } else if (source === 'cloud') {
         if (incServerSeq > 0) {
-          if (incServerSeq <= lastAppliedServerSeq) return;
+          if (incServerSeq <= lastAppliedServerSeq) return false;
           lastAppliedServerSeq = incServerSeq;
 
           if (incClientId && incClientSeq > 0) {
@@ -1986,12 +2597,12 @@
             if (incClientSeq <= prevClientSeq) {
               // เคยแสดงสถานะนี้แล้วจาก Local 0ms แค่บันทึก serverSeq ล่าสุดโดยไม่ยิงเอฟเฟกต์ซ้ำ
               currentStageState.serverSeq = incServerSeq;
-              return;
+              return false;
             }
             lastClientSeqMap.set(incClientId, incClientSeq);
           }
         } else {
-          if (incomingVersion <= currentStageState.version) return;
+          if (incomingVersion <= currentStageState.version) return false;
         }
       }
 
@@ -2003,18 +2614,24 @@
       };
 
       if (source === 'local') {
-        setStageConnIndicator('local', stageSyncMode === 'local' ? 'โหมด 2 จอเครื่องเดียว (0ms)' : 'เชื่อมต่อสด (0ms)');
+        setStageConnIndicator('local', stageSyncMode === 'local' ? 'โหมด 2 จอเครื่องเดียว (0ms)' : 'เชื่อมต่อสด 2 จอ (0ms)');
       } else if (source === 'cloud') {
         setStageConnIndicator('online', 'ออนไลน์ • ซิงก์แล้ว');
       }
 
-      renderStageFromState(currentStageState);
+      renderStageFromState(currentStageState, options);
+      return true;
     }
 
     function stepLocalWinner(delta) {
+      ensureStageAudioUnlockedFromGesture();
       if (currentStageState.mode !== 'winner' || !Array.isArray(currentStageState.winners) || currentStageState.winners.length <= 1) {
         if (currentStageState.mode === 'winner') {
-          currentStageState.celebrateNonce = (Number(currentStageState.celebrateNonce) || 0) + 1;
+          currentStageState = {
+            ...currentStageState,
+            celebrateNonce: (Number(currentStageState.celebrateNonce) || 0) + 1,
+            dramaticCountdown: false
+          };
           renderStageFromState(currentStageState);
         }
         return;
@@ -2024,7 +2641,8 @@
       currentStageState = {
         ...currentStageState,
         activeIndex: nextIdx,
-        celebrateNonce: (Number(currentStageState.celebrateNonce) || 0) + 1
+        celebrateNonce: (Number(currentStageState.celebrateNonce) || 0) + 1,
+        dramaticCountdown: false
       };
       renderStageFromState(currentStageState);
     }
@@ -2046,6 +2664,38 @@
       }
     });
 
+    function isLocalChannelActiveRecently() {
+      return lastLocalSyncAt > 0 && (Date.now() - lastLocalSyncAt < 5 * 60 * 1000);
+    }
+
+    function getAdaptivePollIntervalMs() {
+      if (stageConsecutivePollErrors > 0) {
+        return Math.min(5000, 2200 + stageConsecutivePollErrors * 800);
+      }
+      if (isLocalChannelActiveRecently()) {
+        // เมื่อตรวจพบว่ากำลังซิงก์ 2 จอในเครื่องเดียวกันอยู่ ลดความถี่ยิง Cloud เพื่อประหยัดโควตา GAS
+        return 15000;
+      }
+      if (currentStageState.mode === 'rolling') {
+        return 900;
+      }
+      return 1500;
+    }
+
+    function scheduleNextStagePoll() {
+      stopStagePolling();
+      if (stageSyncMode === 'local') return;
+      stagePollTimer = setTimeout(() => {
+        if (!document.hidden && stageSyncMode === 'auto') {
+          pollStageStateOnce().finally(() => {
+            if (stageSyncMode === 'auto') scheduleNextStagePoll();
+          });
+        } else if (stageSyncMode === 'auto') {
+          scheduleNextStagePoll();
+        }
+      }, getAdaptivePollIntervalMs());
+    }
+
     async function pollStageStateOnce() {
       if (isStagePolling || stageSyncMode === 'local') return;
       isStagePolling = true;
@@ -2058,11 +2708,17 @@
         });
         const json = await res.json();
         if (json && json.status === 'success' && json.state) {
-          setStageConnIndicator('online', 'ออนไลน์ • ซิงก์อัตโนมัติ');
+          stageConsecutivePollErrors = 0;
+          if (!isLocalChannelActiveRecently()) {
+            setStageConnIndicator('online', 'ออนไลน์ • ซิงก์อัตโนมัติ');
+          }
           applyIncomingStageState(json.state, 'cloud');
         }
       } catch (err) {
-        setStageConnIndicator('warn', 'รอการเชื่อมต่อเซิร์ฟเวอร์...');
+        stageConsecutivePollErrors += 1;
+        if (!isLocalChannelActiveRecently()) {
+          setStageConnIndicator('warn', 'รอการเชื่อมต่อเซิร์ฟเวอร์...');
+        }
       } finally {
         if (timer) clearTimeout(timer);
         isStagePolling = false;
@@ -2070,33 +2726,55 @@
     }
 
     function startStagePolling() {
-      stopStagePolling();
-      if (stageSyncMode === 'local') return;
-      stagePollTimer = setInterval(() => {
-        if (!document.hidden && stageSyncMode === 'auto') {
-          pollStageStateOnce();
-        }
-      }, 2500);
+      scheduleNextStagePoll();
     }
 
     function stopStagePolling() {
       if (stagePollTimer) {
-        clearInterval(stagePollTimer);
+        clearTimeout(stagePollTimer);
         stagePollTimer = null;
       }
     }
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'f' || e.key === 'F') {
+      if (e.key === 'Escape') {
+        const helpModal = document.getElementById('stageShortcutModal');
+        if (helpModal && !helpModal.classList.contains('hidden')) {
+          toggleStageShortcutHelp(false);
+          return;
+        }
+        if (stageCountdownTimers.length > 0) {
+          e.preventDefault();
+          finishStageDramaticCountdownNow();
+          return;
+        }
+      } else if (e.key === 'h' || e.key === 'H' || e.key === '?') {
+        toggleStageShortcutHelp();
+      } else if (e.key === 'f' || e.key === 'F') {
         toggleStageFullscreen();
       } else if (e.key === 'm' || e.key === 'M') {
         toggleStageSound();
       } else if (e.key === 'b' || e.key === 'B') {
+        ensureStageAudioUnlockedFromGesture();
         toggleStageBgm();
+      } else if (e.key === 'g' || e.key === 'G') {
+        if (currentStageState.mode === 'winner' && Array.isArray(currentStageState.winners) && currentStageState.winners.length > 1) {
+          toggleStageWinnerViewMode();
+        }
       } else if (e.key === ' ') {
+        if (stageCountdownTimers.length > 0) {
+          e.preventDefault();
+          finishStageDramaticCountdownNow();
+          return;
+        }
         if (currentStageState.mode === 'winner') {
           e.preventDefault();
-          currentStageState.celebrateNonce = (Number(currentStageState.celebrateNonce) || 0) + 1;
+          ensureStageAudioUnlockedFromGesture();
+          currentStageState = {
+            ...currentStageState,
+            celebrateNonce: (Number(currentStageState.celebrateNonce) || 0) + 1,
+            dramaticCountdown: false
+          };
           renderStageFromState(currentStageState);
         }
       } else if (e.key === 'ArrowRight') {
@@ -2114,20 +2792,24 @@
       resetControlsIdle();
       hideAudioBannerIfRunning();
 
-      // Load local cache if recent (< 6 hours)
+      // Load local cache if recent (< 6 hours) without re-triggering 3-2-1 countdown or double render
+      let hydratedFromLocal = false;
       try {
         const savedStr = localStorage.getItem(STAGE_STORAGE_KEY);
         if (savedStr) {
           const parsed = JSON.parse(savedStr);
           if (parsed && parsed.updatedAt && (Date.now() - Number(parsed.updatedAt) < 6 * 60 * 60 * 1000)) {
-            applyIncomingStageState(parsed, 'local');
+            hydratedFromLocal = applyIncomingStageState(parsed, 'local', { isHydration: true });
           }
         }
       } catch (e) {}
 
-      renderStageFromState(currentStageState);
-      pollStageStateOnce();
-      startStagePolling();
+      if (!hydratedFromLocal) {
+        renderStageFromState(currentStageState, { isHydration: true });
+      }
+      pollStageStateOnce().finally(() => {
+        if (stageSyncMode === 'auto') startStagePolling();
+      });
     });
 
     // Offline PWA Service Worker registration (Stage screen keeps working even if Wi-Fi drops)

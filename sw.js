@@ -1,4 +1,4 @@
-const CACHE_NAME = 'cm-party-offline-v7';
+const CACHE_NAME = 'cm-party-offline-v8';
 
 const PRECACHE_URLS = [
   '/stage.html',

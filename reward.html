@@ -3015,14 +3015,17 @@
       }
 
       box.classList.remove('hidden');
-      const totalSteps = 16;
+      const stageSynced = isStageAutoSyncEnabled();
+      const totalSteps = stageSynced ? 22 : 16;
       for (let step = 0; step < totalSteps; step++) {
         const randEmp = eligiblePool[Math.floor(Math.random() * eligiblePool.length)];
         nameEl.textContent = `${randEmp.empName || '-'} (${randEmp.empId || ''})`;
-        if (!isStageAutoSyncEnabled() || bigRevealAutoEnabled) {
-          playSpinTickSound(440 + step * 28);
+        if (!stageSynced || bigRevealAutoEnabled) {
+          playSpinTickSound(440 + step * 24);
         }
-        const delayMs = step < 10 ? 55 : 85 + (step - 10) * 18;
+        const delayMs = stageSynced
+          ? (step < 14 ? 70 : 100 + (step - 14) * 20)
+          : (step < 10 ? 55 : 85 + (step - 10) * 18);
         await new Promise(r => setTimeout(r, delayMs));
       }
       box.classList.add('hidden');
@@ -3735,6 +3738,8 @@
       winners: [],
       activeIndex: 0,
       celebrateNonce: 0,
+      revealNonce: 0,
+      dramaticCountdown: false,
       stats: null,
       updatedAt: 0
     };
@@ -3831,11 +3836,11 @@
       const onAirText = document.getElementById('stageOnAirText');
       if (onAirBadge && onAirDot && onAirText) {
         if (state.mode === 'winner' || state.mode === 'rolling') {
-          onAirBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-500/35 border border-rose-300/65 text-rose-100 font-display font-bold text-[10px] tracking-wider';
+          onAirBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-rose-500/35 border border-rose-300/65 text-rose-100 font-display font-bold text-[11px] tracking-wider';
           onAirDot.className = 'w-2 h-2 rounded-full bg-rose-400 animate-ping';
           onAirText.innerText = 'ON AIR';
         } else {
-          onAirBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-300/45 text-emerald-200 font-display font-bold text-[10px] tracking-wider';
+          onAirBadge.className = 'inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-300/45 text-emerald-200 font-display font-bold text-[11px] tracking-wider';
           onAirDot.className = 'w-2 h-2 rounded-full bg-emerald-400';
           onAirText.innerText = 'STANDBY';
         }
@@ -3885,8 +3890,10 @@
         clientSeq: stageClientSeq,
         updatedAt: now
       };
-      if (merged.mode === 'winner' && partialUpdate.dramaticCountdown === undefined) {
-        merged.dramaticCountdown = Boolean(document.getElementById('stageDramaticCheck')?.checked);
+      if (merged.mode !== 'winner') {
+        merged.dramaticCountdown = false;
+      } else if (partialUpdate.dramaticCountdown === undefined) {
+        merged.dramaticCountdown = false;
       }
 
       merged.winners = Array.isArray(merged.winners) ? merged.winners.slice(0, 50).map(sanitizeStageWinner) : [];
@@ -4024,12 +4031,12 @@
       if (!hasHydratedStageState && !isUserAction) return;
       if (currentStageState.mode !== 'standby') return;
       const prizeLabel = getSelectedStagePrizeLabel();
-      const stats = getStageStatsSnapshot();
       broadcastStageState({
         mode: 'standby',
         prizeLabel,
-        winners: getRecentAssignedWinnersSnapshot(5),
-        stats
+        winners: [],
+        dramaticCountdown: false,
+        stats: null
       }, { debounceCloud: true });
     }
 
@@ -4039,9 +4046,10 @@
         mode: 'standby',
         prizeLabel,
         rollingNames: [],
-        winners: getRecentAssignedWinnersSnapshot(5),
+        winners: [],
         activeIndex: 0,
-        stats: getStageStatsSnapshot()
+        dramaticCountdown: false,
+        stats: null
       });
     }
 
@@ -4058,7 +4066,8 @@
         rollingNames: sampleNames,
         winners: [],
         activeIndex: 0,
-        stats: getStageStatsSnapshot()
+        dramaticCountdown: false,
+        stats: null
       });
     }
 
@@ -4069,6 +4078,10 @@
       const nextNonce = keepCelebration
         ? (Number(currentStageState.celebrateNonce) || 1)
         : ((Number(currentStageState.celebrateNonce) || 0) + 1);
+      const nextRevealNonce = keepCelebration
+        ? (Number(currentStageState.revealNonce) || 1)
+        : ((Number(currentStageState.revealNonce) || 0) + 1);
+      const shouldDramatic = !keepCelebration && Boolean(document.getElementById('stageDramaticCheck')?.checked);
 
       broadcastStageState({
         mode: 'winner',
@@ -4077,7 +4090,9 @@
         winners: cleanWinners,
         activeIndex: Math.max(0, Math.min(startIndex, cleanWinners.length - 1)),
         celebrateNonce: nextNonce,
-        stats: getStageStatsSnapshot()
+        revealNonce: nextRevealNonce,
+        dramaticCountdown: shouldDramatic,
+        stats: null
       });
 
       if (showToast) {
@@ -4105,7 +4120,8 @@
         return;
       }
       broadcastStageState({
-        celebrateNonce: (Number(currentStageState.celebrateNonce) || 0) + 1
+        celebrateNonce: (Number(currentStageState.celebrateNonce) || 0) + 1,
+        dramaticCountdown: false
       });
     }
 
@@ -4115,7 +4131,8 @@
       const nextIdx = (Number(currentStageState.activeIndex || 0) + delta + total) % total;
       broadcastStageState({
         activeIndex: nextIdx,
-        celebrateNonce: (Number(currentStageState.celebrateNonce) || 0) + 1
+        celebrateNonce: (Number(currentStageState.celebrateNonce) || 0) + 1,
+        dramaticCountdown: false
       });
     }
 

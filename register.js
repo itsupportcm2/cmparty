@@ -2807,6 +2807,8 @@ function getDefaultStageDisplayState() {
     winners: [],
     activeIndex: 0,
     celebrateNonce: 0,
+    revealNonce: 0,
+    dramaticCountdown: false,
     stats: null,
     updatedAt: 0
   };
@@ -2954,6 +2956,7 @@ function setStageDisplayState(payload) {
       winners: winners,
       activeIndex: activeIndex,
       celebrateNonce: Math.max(0, parseInt(rawState.celebrateNonce, 10) || 0),
+      revealNonce: Math.max(0, parseInt(rawState.revealNonce, 10) || 0),
       dramaticCountdown: Boolean(rawState.dramaticCountdown),
       stats: stats,
       updatedAt: now
