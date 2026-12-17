@@ -46,10 +46,11 @@
       color: #ffffff;
       overflow: hidden;
       background:
-        radial-gradient(circle at 50% 22%, rgba(251, 191, 36, 0.20) 0%, transparent 45%),
-        radial-gradient(circle at 16% 24%, rgba(244, 63, 94, 0.30) 0%, transparent 44%),
-        radial-gradient(circle at 84% 76%, rgba(16, 185, 129, 0.24) 0%, transparent 46%),
-        linear-gradient(155deg, #140611 0%, #2a0a1c 48%, #0d1f19 100%);
+        radial-gradient(ellipse 70% 42% at 50% 0%, rgba(253, 224, 71, 0.22) 0%, transparent 62%),
+        radial-gradient(circle at 18% 24%, rgba(225, 29, 72, 0.28) 0%, transparent 46%),
+        radial-gradient(circle at 82% 74%, rgba(16, 185, 129, 0.22) 0%, transparent 48%),
+        radial-gradient(ellipse 95% 90% at 50% 50%, transparent 48%, rgba(5, 2, 8, 0.72) 100%),
+        linear-gradient(160deg, #12040c 0%, #240818 46%, #0b1c17 100%);
     }
 
     @keyframes stageSnowfall {
@@ -57,7 +58,7 @@
         transform: translateY(-10vh) translateX(0) rotate(0deg);
         opacity: 0;
       }
-      12% { opacity: 0.75; }
+      12% { opacity: 0.78; }
       88% { opacity: 0.55; }
       100% {
         transform: translateY(108vh) translateX(28px) rotate(360deg);
@@ -68,7 +69,7 @@
     .stage-snowflake {
       position: fixed;
       top: -24px;
-      color: rgba(255, 255, 255, 0.55);
+      color: rgba(255, 255, 255, 0.52);
       text-shadow: 0 0 10px rgba(253, 224, 71, 0.35);
       pointer-events: none;
       user-select: none;
@@ -78,17 +79,22 @@
       animation-iteration-count: infinite;
     }
 
+    .stage-gold-dust {
+      color: rgba(254, 240, 138, 0.85);
+      text-shadow: 0 0 12px rgba(251, 191, 36, 0.65);
+    }
+
     @keyframes stageGoldShimmer {
       0% { background-position: 0% center; }
       100% { background-position: 200% center; }
     }
 
     .stage-gold-text {
-      background: linear-gradient(90deg, #fef08a 0%, #fbbf24 30%, #fffbeb 50%, #f59e0b 75%, #fef08a 100%);
+      background: linear-gradient(95deg, #fef9c3 0%, #fde047 22%, #ffffff 48%, #f59e0b 74%, #fef9c3 100%);
       background-size: 200% auto;
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      animation: stageGoldShimmer 3.8s linear infinite;
+      animation: stageGoldShimmer 3.6s linear infinite;
     }
 
     @keyframes stageSpinRay {
@@ -100,46 +106,46 @@
       position: absolute;
       top: 50%;
       left: 50%;
-      width: min(92vw, 760px);
-      height: min(92vw, 760px);
+      width: min(96vw, 860px);
+      height: min(96vw, 860px);
       border-radius: 9999px;
       background: repeating-conic-gradient(
         from 0deg,
-        rgba(253, 224, 71, 0.16) 0deg 11deg,
-        transparent 11deg 22deg
+        rgba(253, 224, 71, 0.14) 0deg 9deg,
+        transparent 9deg 18deg
       );
       mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.42) 48%, transparent 72%);
       -webkit-mask-image: radial-gradient(circle, rgba(0, 0, 0, 0.95) 0%, rgba(0, 0, 0, 0.42) 48%, transparent 72%);
-      animation: stageSpinRay 24s linear infinite;
+      animation: stageSpinRay 28s linear infinite;
       pointer-events: none;
     }
 
     @keyframes stageCardPop {
-      0% { opacity: 0; transform: scale(0.74) translateY(26px); }
-      65% { opacity: 1; transform: scale(1.03) translateY(-5px); }
+      0% { opacity: 0; transform: scale(0.76) translateY(24px); }
+      65% { opacity: 1; transform: scale(1.025) translateY(-4px); }
       100% { opacity: 1; transform: scale(1) translateY(0); }
     }
 
     .stage-card-pop {
-      animation: stageCardPop 0.62s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+      animation: stageCardPop 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
     }
 
     @keyframes stageCrownFloat {
-      0%, 100% { transform: translateY(0) rotate(-6deg); }
-      50% { transform: translateY(-7px) rotate(6deg); }
+      0%, 100% { transform: translateY(0) rotate(-5deg); }
+      50% { transform: translateY(-7px) rotate(5deg); }
     }
 
     .stage-crown-float {
-      animation: stageCrownFloat 2.3s ease-in-out infinite;
+      animation: stageCrownFloat 2.4s ease-in-out infinite;
     }
 
     @keyframes stagePulseRing {
       0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.018); }
+      50% { transform: scale(1.015); }
     }
 
     .stage-rolling-pulse {
-      animation: stagePulseRing 1.4s ease-in-out infinite;
+      animation: stagePulseRing 1.3s ease-in-out infinite;
       will-change: transform;
     }
 
@@ -152,15 +158,129 @@
     }
 
     @keyframes stageBokehFloat {
-      0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.45; }
-      50% { transform: translate3d(14px, -22px, 0) scale(1.16); opacity: 0.85; }
+      0%, 100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.4; }
+      50% { transform: translate3d(14px, -22px, 0) scale(1.16); opacity: 0.78; }
     }
     .stage-bokeh-orb {
       position: fixed;
       border-radius: 9999px;
       pointer-events: none;
-      background: radial-gradient(circle, var(--bokeh-col, rgba(252, 211, 77, 0.36)) 0%, transparent 70%);
+      background: radial-gradient(circle, var(--bokeh-col, rgba(252, 211, 77, 0.34)) 0%, transparent 70%);
       animation: stageBokehFloat var(--bokeh-dur, 9s) ease-in-out var(--bokeh-delay, 0s) infinite;
+      will-change: transform, opacity;
+    }
+
+    /* Overhead Gala Stage Light Cones & Floor Reflection */
+    @keyframes stageOverheadSway {
+      0%, 100% { transform: rotate(-7deg); opacity: 0.28; }
+      50% { transform: rotate(7deg); opacity: 0.52; }
+    }
+    .stage-overhead-beam {
+      position: fixed;
+      top: -12vh;
+      width: min(44vw, 520px);
+      height: 112vh;
+      pointer-events: none;
+      transform-origin: top center;
+      background: linear-gradient(180deg, rgba(254, 240, 138, 0.24) 0%, rgba(251, 191, 36, 0.08) 48%, transparent 86%);
+      clip-path: polygon(44% 0%, 56% 0%, 100% 100%, 0% 100%);
+      animation: stageOverheadSway var(--beam-dur, 9s) ease-in-out var(--beam-delay, 0s) infinite;
+      will-change: transform, opacity;
+    }
+
+    .stage-floor-glow {
+      background: radial-gradient(ellipse 68% 100% at 50% 100%, rgba(251, 191, 36, 0.22) 0%, rgba(225, 29, 72, 0.12) 45%, transparent 78%);
+    }
+
+    /* Fairy String Lights Bulb Twinkle */
+    @keyframes stageBulbTwinkle {
+      0%, 100% { opacity: 0.45; transform: scale(0.92); }
+      50% { opacity: 1; transform: scale(1.16); }
+    }
+    .stage-fairy-bulb {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: stageBulbTwinkle var(--bulb-dur, 2.4s) ease-in-out var(--bulb-delay, 0s) infinite;
+    }
+
+    /* Luxury Sheen Sweep Across Gala Plaques & Trophy Card (GPU transform only) */
+    @keyframes stageSheenSweep {
+      0% { transform: translateX(-140%) skewX(-22deg); opacity: 0; }
+      12% { opacity: 0.55; }
+      34% { transform: translateX(260%) skewX(-22deg); opacity: 0; }
+      100% { transform: translateX(260%) skewX(-22deg); opacity: 0; }
+    }
+    .stage-sheen-layer {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      border-radius: inherit;
+      pointer-events: none;
+    }
+    .stage-sheen-layer::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 38%;
+      background: linear-gradient(90deg, transparent 0%, rgba(254, 249, 195, 0.24) 50%, transparent 100%);
+      animation: stageSheenSweep 5.6s ease-in-out infinite;
+      will-change: transform, opacity;
+    }
+
+    /* World-Class Double-Bevel Royal Trophy Card */
+    .stage-trophy-card {
+      background:
+        radial-gradient(ellipse 80% 45% at 50% 0%, rgba(253, 224, 71, 0.14) 0%, transparent 65%),
+        radial-gradient(ellipse 65% 45% at 50% 100%, rgba(225, 29, 72, 0.14) 0%, transparent 70%),
+        linear-gradient(155deg, rgba(24, 7, 18, 0.92) 0%, rgba(16, 12, 22, 0.90) 52%, rgba(11, 24, 20, 0.90) 100%);
+      box-shadow:
+        0 0 0 1px rgba(254, 240, 138, 0.35) inset,
+        0 0 0 10px rgba(251, 191, 36, 0.06),
+        0 28px 90px rgba(0, 0, 0, 0.78),
+        0 0 70px rgba(251, 191, 36, 0.22);
+    }
+
+    /* Broadcast Gold Hairline Divider */
+    .stage-gold-line {
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, rgba(253, 224, 71, 0.75) 50%, transparent 100%);
+    }
+
+    /* Golden Camera Flash Burst on Winner Reveal */
+    @keyframes stageRevealFlashAnim {
+      0% { opacity: 0.72; transform: scale(0.92); }
+      100% { opacity: 0; transform: scale(1.12); }
+    }
+    .stage-reveal-flash-active {
+      animation: stageRevealFlashAnim 0.58s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      will-change: transform, opacity;
+    }
+
+    /* Orbital Rings for Standby Crest & Winner Halo */
+    @keyframes stageHaloSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes stageHaloSpinReverse {
+      0% { transform: rotate(360deg); }
+      100% { transform: rotate(0deg); }
+    }
+    .stage-avatar-halo {
+      animation: stageHaloSpin 14s linear infinite;
+    }
+    .stage-avatar-halo-rev {
+      animation: stageHaloSpinReverse 22s linear infinite;
+    }
+
+    /* Golden Laurel Wreath Subtle Breathing */
+    @keyframes stageLaurelGlow {
+      0%, 100% { opacity: 0.82; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.03); }
+    }
+    .stage-laurel-anim {
+      animation: stageLaurelGlow 3.2s ease-in-out infinite;
       will-change: transform, opacity;
     }
 
@@ -192,7 +312,16 @@
 
     .stage-marquee-box {
       position: relative;
-      box-shadow: 0 0 0 6px rgba(251, 191, 36, 0.22), 0 0 65px rgba(251, 191, 36, 0.45);
+      box-shadow:
+        0 0 0 1px rgba(254, 240, 138, 0.35) inset,
+        0 0 0 6px rgba(251, 191, 36, 0.18),
+        0 0 75px rgba(251, 191, 36, 0.42);
+    }
+
+    .stage-reel-chamber {
+      background:
+        linear-gradient(180deg, rgba(0, 0, 0, 0.62) 0%, rgba(251, 191, 36, 0.08) 50%, rgba(0, 0, 0, 0.62) 100%);
+      box-shadow: inset 0 16px 26px rgba(0, 0, 0, 0.55), inset 0 -16px 26px rgba(0, 0, 0, 0.55);
     }
 
     @keyframes stageEqBounce {
@@ -208,26 +337,18 @@
       animation: stageEqBounce var(--eq-dur, 0.7s) ease-in-out var(--eq-delay, 0s) infinite;
     }
 
-    @keyframes stageHaloSpin {
-      0% { transform: rotate(0deg); }
-      100% { transform: rotate(360deg); }
-    }
-    .stage-avatar-halo {
-      animation: stageHaloSpin 12s linear infinite;
-    }
-
     /* GPU-friendly translucent stage panel (avoids heavy backdrop-blur over 60fps canvas) */
     .stage-glass-card {
-      background: linear-gradient(155deg, rgba(28, 9, 22, 0.88) 0%, rgba(15, 26, 23, 0.86) 100%);
+      background: linear-gradient(155deg, rgba(28, 9, 22, 0.90) 0%, rgba(14, 24, 21, 0.88) 100%);
     }
 
     /* GPU-friendly radial spotlights (replaces heavy blur-2xl layers) */
     .stage-spot-beam-left {
-      background: radial-gradient(ellipse 58% 85% at 18% 100%, rgba(252, 211, 77, 0.28) 0%, rgba(251, 191, 36, 0.11) 46%, transparent 74%);
+      background: radial-gradient(ellipse 58% 85% at 18% 100%, rgba(252, 211, 77, 0.30) 0%, rgba(251, 191, 36, 0.12) 46%, transparent 74%);
       will-change: transform, opacity;
     }
     .stage-spot-beam-right {
-      background: radial-gradient(ellipse 58% 85% at 82% 100%, rgba(251, 113, 133, 0.28) 0%, rgba(252, 211, 77, 0.11) 46%, transparent 74%);
+      background: radial-gradient(ellipse 58% 85% at 82% 100%, rgba(251, 113, 133, 0.30) 0%, rgba(252, 211, 77, 0.12) 46%, transparent 74%);
       will-change: transform, opacity;
     }
 
@@ -247,10 +368,10 @@
       opacity: 0;
     }
 
-    /* Dramatic 3-2-1 Countdown Slam + Shockwave Ring (GPU transform/opacity only) */
+    /* Dramatic 3-2-1 Countdown Slam + Dual Shockwave Ring + Cinema Flare (GPU transform/opacity only) */
     @keyframes stageCountdownSlam {
-      0% { opacity: 0; transform: scale(2.05); }
-      32% { opacity: 1; transform: scale(0.94); }
+      0% { opacity: 0; transform: scale(2.15); }
+      32% { opacity: 1; transform: scale(0.93); }
       56% { opacity: 1; transform: scale(1.04); }
       100% { opacity: 1; transform: scale(1); }
     }
@@ -259,8 +380,8 @@
       will-change: transform, opacity;
     }
     @keyframes stageCountdownRing {
-      0% { opacity: 0.92; transform: translate(-50%, -50%) scale(0.35); }
-      100% { opacity: 0; transform: translate(-50%, -50%) scale(2.35); }
+      0% { opacity: 0.95; transform: translate(-50%, -50%) scale(0.32); }
+      100% { opacity: 0; transform: translate(-50%, -50%) scale(2.45); }
     }
     .stage-countdown-ring {
       position: absolute;
@@ -269,11 +390,34 @@
       width: min(52vw, 340px);
       height: min(52vw, 340px);
       border-radius: 9999px;
-      border: 4px solid rgba(253, 224, 71, 0.85);
-      box-shadow: 0 0 36px rgba(251, 191, 36, 0.55);
+      border: 4px solid rgba(253, 224, 71, 0.9);
+      box-shadow: 0 0 38px rgba(251, 191, 36, 0.58);
       pointer-events: none;
       animation: stageCountdownRing 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
       will-change: transform, opacity;
+    }
+    .stage-countdown-ring-2 {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: min(44vw, 280px);
+      height: min(44vw, 280px);
+      border-radius: 9999px;
+      border: 2px solid rgba(251, 113, 133, 0.85);
+      pointer-events: none;
+      animation: stageCountdownRing 0.84s cubic-bezier(0.16, 1, 0.3, 1) 0.08s forwards;
+      will-change: transform, opacity;
+    }
+    .stage-anamorphic-flare {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: min(94vw, 1120px);
+      height: 3px;
+      transform: translate(-50%, -50%);
+      background: linear-gradient(90deg, transparent 0%, rgba(251, 191, 36, 0.35) 25%, rgba(255, 255, 255, 0.9) 50%, rgba(251, 191, 36, 0.35) 75%, transparent 100%);
+      box-shadow: 0 0 24px rgba(253, 224, 71, 0.65);
+      pointer-events: none;
     }
 
     /* Fluid typography & height-safe scaling for 1280x720 / 1366x768 projectors through 4K LED walls */
@@ -340,6 +484,14 @@
         width: 9.75rem;
         height: 9.75rem;
       }
+      #stageWinnerAvatarHaloOuter {
+        width: 11rem;
+        height: 11rem;
+      }
+      .stage-laurel-svg {
+        height: 7.75rem;
+        width: 3.4rem;
+      }
       #stageWinnerAvatar {
         width: 8.25rem;
         height: 8.25rem;
@@ -367,6 +519,14 @@
         width: 8.25rem;
         height: 8.25rem;
       }
+      #stageWinnerAvatarHaloOuter {
+        width: 9.25rem;
+        height: 9.25rem;
+      }
+      .stage-laurel-svg {
+        height: 6.4rem;
+        width: 2.8rem;
+      }
       #stageWinnerAvatar {
         width: 7rem;
         height: 7rem;
@@ -382,22 +542,29 @@
 
   <!-- Ambient Warm Golden Bokeh Orbs (GPU transform/opacity only, radial-gradient soft glow) -->
   <div class="fixed inset-0 pointer-events-none z-[3] overflow-hidden" aria-hidden="true">
-    <div class="stage-bokeh-orb w-44 h-44 top-[12%] left-[8%]" style="--bokeh-col: rgba(252, 211, 77, 0.38); --bokeh-dur: 9s; --bokeh-delay: 0s;"></div>
-    <div class="stage-bokeh-orb w-36 h-36 top-[24%] right-[12%]" style="--bokeh-col: rgba(251, 113, 133, 0.34); --bokeh-dur: 11s; --bokeh-delay: 1.5s;"></div>
-    <div class="stage-bokeh-orb w-40 h-40 bottom-[22%] left-[16%]" style="--bokeh-col: rgba(110, 231, 183, 0.28); --bokeh-dur: 10s; --bokeh-delay: 0.8s;"></div>
+    <div class="stage-bokeh-orb w-44 h-44 top-[12%] left-[8%]" style="--bokeh-col: rgba(252, 211, 77, 0.36); --bokeh-dur: 9s; --bokeh-delay: 0s;"></div>
+    <div class="stage-bokeh-orb w-36 h-36 top-[24%] right-[12%]" style="--bokeh-col: rgba(251, 113, 133, 0.30); --bokeh-dur: 11s; --bokeh-delay: 1.5s;"></div>
+    <div class="stage-bokeh-orb w-40 h-40 bottom-[22%] left-[16%]" style="--bokeh-col: rgba(110, 231, 183, 0.24); --bokeh-dur: 10s; --bokeh-delay: 0.8s;"></div>
     <div class="stage-bokeh-orb w-48 h-48 bottom-[18%] right-[10%]" style="--bokeh-col: rgba(254, 240, 138, 0.28); --bokeh-dur: 12s; --bokeh-delay: 2.1s;"></div>
-    <div class="stage-bokeh-orb w-32 h-32 top-[53%] left-[5%]" style="--bokeh-col: rgba(251, 191, 36, 0.34); --bokeh-dur: 8.5s; --bokeh-delay: 1.1s;"></div>
-    <div class="stage-bokeh-orb w-36 h-36 top-[10%] left-[50%]" style="--bokeh-col: rgba(249, 168, 212, 0.28); --bokeh-dur: 10.5s; --bokeh-delay: 2.8s;"></div>
+    <div class="stage-bokeh-orb w-32 h-32 top-[53%] left-[5%]" style="--bokeh-col: rgba(251, 191, 36, 0.30); --bokeh-dur: 8.5s; --bokeh-delay: 1.1s;"></div>
+    <div class="stage-bokeh-orb w-36 h-36 top-[10%] left-[50%]" style="--bokeh-col: rgba(254, 249, 195, 0.24); --bokeh-dur: 10.5s; --bokeh-delay: 2.8s;"></div>
+  </div>
+
+  <!-- Overhead Gala Stage Light Cones & Subtle Floor Reflection -->
+  <div class="fixed inset-0 pointer-events-none z-[4] overflow-hidden" aria-hidden="true">
+    <div class="stage-overhead-beam left-[8%]" style="--beam-dur: 9.5s; --beam-delay: 0s;"></div>
+    <div class="stage-overhead-beam right-[8%]" style="--beam-dur: 11s; --beam-delay: -4.2s;"></div>
+    <div class="fixed bottom-0 left-0 right-0 h-40 stage-floor-glow"></div>
   </div>
 
   <!-- Background Fireworks Canvas -->
   <canvas id="stageFireworksCanvas" class="hidden fixed inset-0 w-full h-full pointer-events-none z-[5]" aria-hidden="true"></canvas>
 
   <!-- Starry Snowy Winter Village & Illuminated Cabin Windows Silhouette SVG -->
-  <div class="fixed bottom-0 left-0 right-0 z-[6] pointer-events-none select-none opacity-80" aria-hidden="true">
+  <div class="fixed bottom-0 left-0 right-0 z-[6] pointer-events-none select-none opacity-85" aria-hidden="true">
     <svg viewBox="0 0 1440 180" preserveAspectRatio="none" class="w-full h-24 sm:h-32">
-      <path d="M0,140 C240,95 480,155 760,115 C1060,75 1280,140 1440,105 L1440,180 L0,180 Z" fill="#182b24" opacity="0.72"/>
-      <path d="M0,155 C320,120 640,165 960,132 C1180,110 1320,150 1440,135 L1440,180 L0,180 Z" fill="#23121c" opacity="0.88"/>
+      <path d="M0,140 C240,95 480,155 760,115 C1060,75 1280,140 1440,105 L1440,180 L0,180 Z" fill="#13261f" opacity="0.78"/>
+      <path d="M0,155 C320,120 640,165 960,132 C1180,110 1320,150 1440,135 L1440,180 L0,180 Z" fill="#1d0d17" opacity="0.92"/>
       <!-- Pine silhouettes -->
       <polygon points="90,154 112,92 134,154" fill="#064e3b"/>
       <polygon points="128,158 145,108 162,158" fill="#065f46"/>
@@ -419,8 +586,37 @@
     </svg>
   </div>
 
-  <!-- Ambient Snowflakes Layer -->
+  <!-- Broadcast Gold Proscenium Frame (Art-Deco Outer Border for Gala Stage Feel) -->
+  <div class="fixed inset-3 sm:inset-4 z-[7] pointer-events-none rounded-[1.75rem] border border-amber-300/20 hidden sm:block" aria-hidden="true">
+    <div class="absolute -top-px left-1/2 -translate-x-1/2 w-56 h-[2px] bg-gradient-to-r from-transparent via-amber-300/75 to-transparent"></div>
+    <div class="absolute -bottom-px left-1/2 -translate-x-1/2 w-56 h-[2px] bg-gradient-to-r from-transparent via-amber-300/60 to-transparent"></div>
+  </div>
+
+  <!-- Ambient Snowflakes & Gold Dust Layer -->
   <div id="stageSnowLayer" class="fixed inset-0 pointer-events-none z-[8] overflow-hidden" aria-hidden="true"></div>
+
+  <!-- Warm Fairy String Lights Arch Along Top Stage Edge -->
+  <div class="fixed top-0 left-0 right-0 z-[9] pointer-events-none select-none overflow-hidden" aria-hidden="true">
+    <svg viewBox="0 0 1440 76" preserveAspectRatio="none" class="w-full h-12 sm:h-16 opacity-90">
+      <path d="M0,10 Q240,60 480,14 Q720,62 960,14 Q1200,60 1440,10" fill="none" stroke="rgba(253,224,71,0.35)" stroke-width="1.5"/>
+      <g>
+        <circle cx="96" cy="27" r="3.4" fill="#fef08a" class="stage-fairy-bulb" style="--bulb-dur: 2.2s; --bulb-delay: 0s;"/>
+        <circle cx="192" cy="36" r="3.8" fill="#fbbf24" class="stage-fairy-bulb" style="--bulb-dur: 2.8s; --bulb-delay: 0.4s;"/>
+        <circle cx="288" cy="35" r="3.4" fill="#fde68a" class="stage-fairy-bulb" style="--bulb-dur: 2.1s; --bulb-delay: 0.9s;"/>
+        <circle cx="384" cy="26" r="3.6" fill="#fb7185" class="stage-fairy-bulb" style="--bulb-dur: 2.6s; --bulb-delay: 0.2s;"/>
+        <circle cx="480" cy="15" r="4.0" fill="#fef08a" class="stage-fairy-bulb" style="--bulb-dur: 2.4s; --bulb-delay: 1.1s;"/>
+        <circle cx="576" cy="28" r="3.5" fill="#fbbf24" class="stage-fairy-bulb" style="--bulb-dur: 2.9s; --bulb-delay: 0.6s;"/>
+        <circle cx="672" cy="37" r="3.8" fill="#fef9c3" class="stage-fairy-bulb" style="--bulb-dur: 2.0s; --bulb-delay: 1.3s;"/>
+        <circle cx="768" cy="37" r="3.8" fill="#34d399" class="stage-fairy-bulb" style="--bulb-dur: 2.7s; --bulb-delay: 0.3s;"/>
+        <circle cx="864" cy="28" r="3.5" fill="#fde047" class="stage-fairy-bulb" style="--bulb-dur: 2.3s; --bulb-delay: 0.8s;"/>
+        <circle cx="960" cy="15" r="4.0" fill="#fef08a" class="stage-fairy-bulb" style="--bulb-dur: 2.5s; --bulb-delay: 1.5s;"/>
+        <circle cx="1056" cy="26" r="3.6" fill="#fb7185" class="stage-fairy-bulb" style="--bulb-dur: 2.2s; --bulb-delay: 0.5s;"/>
+        <circle cx="1152" cy="35" r="3.4" fill="#fbbf24" class="stage-fairy-bulb" style="--bulb-dur: 2.8s; --bulb-delay: 1.0s;"/>
+        <circle cx="1248" cy="36" r="3.8" fill="#fef08a" class="stage-fairy-bulb" style="--bulb-dur: 2.1s; --bulb-delay: 0.1s;"/>
+        <circle cx="1344" cy="27" r="3.4" fill="#fde68a" class="stage-fairy-bulb" style="--bulb-dur: 2.6s; --bulb-delay: 0.7s;"/>
+      </g>
+    </svg>
+  </div>
 
   <!-- Top-Corner Hanging Christmas Ornaments SVG -->
   <div class="fixed top-0 left-3 sm:left-8 z-[9] pointer-events-none select-none stage-ornament-sway" aria-hidden="true">
@@ -441,6 +637,14 @@
       <circle cx="29" cy="48" r="3.5" fill="#ffffff" opacity="0.4"/>
     </svg>
   </div>
+
+  <!-- Golden Camera Flash Burst Layer (triggered once on winner reveal) -->
+  <div
+    id="stageRevealFlash"
+    class="hidden fixed inset-0 z-[39] pointer-events-none"
+    style="background: radial-gradient(circle at 50% 45%, rgba(255, 251, 235, 0.85) 0%, rgba(253, 224, 71, 0.35) 38%, transparent 74%);"
+    aria-hidden="true"
+  ></div>
 
   <!-- Foreground Confetti Canvas -->
   <canvas id="stageConfettiCanvas" class="hidden fixed inset-0 w-full h-full pointer-events-none z-[40]" aria-hidden="true"></canvas>
@@ -535,27 +739,32 @@
   <!-- Main Stage Viewport -->
   <main class="stage-main-viewport relative z-[15] flex-1 flex items-center justify-center p-5 sm:p-8 overflow-hidden">
 
-    <!-- ================= 1. STANDBY VIEW (หน้ารอจับรางวัล) ================= -->
+    <!-- ================= 1. STANDBY VIEW (หน้ารอจับรางวัล — Royal Gala Key Visual) ================= -->
     <section
       id="stageStandbyView"
       class="w-full max-w-4xl flex flex-col items-center text-center space-y-6 stage-card-pop"
     >
-      <!-- Party Logo Frame Inside Festive Christmas Wreath SVG -->
-      <div class="relative inline-flex items-center justify-center p-5 sm:p-6">
-        <svg viewBox="0 0 260 260" class="absolute inset-0 w-full h-full pointer-events-none drop-shadow-[0_0_25px_rgba(16,185,129,0.45)]" aria-hidden="true">
-          <circle cx="130" cy="130" r="110" fill="none" stroke="#065f46" stroke-width="22" stroke-dasharray="18 6"/>
-          <circle cx="130" cy="130" r="110" fill="none" stroke="#10b981" stroke-width="10" stroke-dasharray="10 14"/>
-          <circle cx="130" cy="130" r="100" fill="none" stroke="#fde047" stroke-width="2" stroke-dasharray="4 18"/>
-          <!-- Holly Berries Around Wreath -->
+      <!-- Party Logo Inside Double Orbital Gold Crest & Festive Wreath -->
+      <div class="relative inline-flex items-center justify-center p-6 sm:p-7">
+        <!-- Counter-rotating Golden Gala Halo Rings -->
+        <div class="stage-avatar-halo absolute inset-0 rounded-full border border-amber-300/35 border-dashed pointer-events-none" aria-hidden="true"></div>
+        <div class="stage-avatar-halo-rev absolute -inset-2.5 rounded-full border border-amber-200/20 border-dotted pointer-events-none" aria-hidden="true"></div>
+
+        <svg viewBox="0 0 260 260" class="absolute inset-1 w-[calc(100%-0.5rem)] h-[calc(100%-0.5rem)] pointer-events-none drop-shadow-[0_0_28px_rgba(251,191,36,0.38)]" aria-hidden="true">
+          <circle cx="130" cy="130" r="110" fill="none" stroke="#065f46" stroke-width="18" stroke-dasharray="18 6"/>
+          <circle cx="130" cy="130" r="110" fill="none" stroke="#10b981" stroke-width="8" stroke-dasharray="10 14"/>
+          <circle cx="130" cy="130" r="98" fill="none" stroke="#fde047" stroke-width="2" stroke-dasharray="5 15"/>
+          <!-- Holly Berries & Gold Pearls Around Wreath -->
           <circle cx="44" cy="70" r="5" fill="#fb7185"/><circle cx="216" cy="70" r="5" fill="#fb7185"/>
-          <circle cx="32" cy="145" r="5" fill="#fbbf24"/><circle cx="228" cy="145" r="5" fill="#fbbf24"/>
+          <circle cx="32" cy="145" r="5" fill="#fde047"/><circle cx="228" cy="145" r="5" fill="#fde047"/>
           <circle cx="62" cy="212" r="5" fill="#fb7185"/><circle cx="198" cy="212" r="5" fill="#fb7185"/>
-          <!-- Top Festive Red Ribbon Bow -->
-          <path d="M130,24 C102,2 84,32 122,30 C98,52 114,60 130,36 Z" fill="#e11d48" stroke="#fecdd3" stroke-width="1.5"/>
-          <path d="M130,24 C158,2 176,32 138,30 C162,52 146,60 130,36 Z" fill="#be123c" stroke="#fecdd3" stroke-width="1.5"/>
+          <!-- Top Festive Ruby-Gold Ribbon Bow -->
+          <path d="M130,24 C102,2 84,32 122,30 C98,52 114,60 130,36 Z" fill="#e11d48" stroke="#fef08a" stroke-width="1.5"/>
+          <path d="M130,24 C158,2 176,32 138,30 C162,52 146,60 130,36 Z" fill="#be123c" stroke="#fef08a" stroke-width="1.5"/>
           <circle cx="130" cy="30" r="7" fill="#fde047" stroke="#ffffff" stroke-width="1.5"/>
         </svg>
-        <div class="relative z-10 p-2 rounded-[2rem] bg-gradient-to-br from-rose-400/60 via-amber-300/60 to-emerald-400/60 shadow-[0_0_50px_rgba(244,63,94,0.3)] border border-white/35">
+
+        <div class="relative z-10 p-2 rounded-[2rem] bg-gradient-to-br from-amber-300/80 via-rose-400/60 to-amber-200/80 shadow-[0_0_60px_rgba(251,191,36,0.34)] border border-amber-200/60">
           <div class="bg-white/95 rounded-[1.6rem] p-3 sm:p-4 shadow-inner flex items-center justify-center">
             <img
               id="stageStandbyLogo"
@@ -568,33 +777,45 @@
         </div>
       </div>
 
-      <!-- Event Pill & Hero Title -->
-      <div class="space-y-2.5">
-        <span class="font-display inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/15 border border-amber-300/50 text-amber-200 text-xs sm:text-sm font-bold tracking-widest uppercase shadow-lg">
-          <span>🎄</span>
-          <span>CM FROZENFOOD • CHRISTMAS &amp; NEW YEAR PARTY 2026</span>
-          <span>🎁</span>
-        </span>
+      <!-- Gala Event Ribbon & Hero Title -->
+      <div class="space-y-3 w-full flex flex-col items-center">
+        <div class="flex items-center justify-center gap-3 w-full max-w-2xl px-4">
+          <span class="hidden sm:block flex-1 stage-gold-line"></span>
+          <span class="font-display inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-400/15 border border-amber-300/50 text-amber-200 text-xs sm:text-sm font-bold tracking-[0.16em] uppercase shadow-lg shrink-0">
+            <span>✦</span>
+            <span>CM FROZENFOOD • GALA PARTY 2026</span>
+            <span>✦</span>
+          </span>
+          <span class="hidden sm:block flex-1 stage-gold-line"></span>
+        </div>
 
-        <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-tight stage-gold-text drop-shadow-[0_6px_28px_rgba(251,191,36,0.35)]">
+        <h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-bold tracking-wider stage-gold-text drop-shadow-[0_8px_32px_rgba(251,191,36,0.42)]">
           LUCKY DRAW STAGE
         </h1>
 
-        <p class="font-cute text-base sm:text-xl text-rose-100/95 font-semibold">
+        <div class="flex items-center justify-center gap-3 w-56 sm:w-72" aria-hidden="true">
+          <span class="flex-1 stage-gold-line"></span>
+          <span class="text-amber-300 text-xs">✦</span>
+          <span class="flex-1 stage-gold-line"></span>
+        </div>
+
+        <p class="font-cute text-base sm:text-xl text-amber-50/90 font-semibold tracking-wide">
           เตรียมพบกับผู้โชคดีคนต่อไปบนเวที ✨
         </p>
       </div>
 
-      <!-- Upcoming Prize Illuminated Card (Hidden when prizeLabel is empty) -->
+      <!-- Upcoming Prize Luxury Velvet Plaque (Hidden when prizeLabel is empty) -->
       <div
         id="stageNextPrizeBox"
-        class="hidden w-full max-w-2xl lg:max-w-3xl rounded-3xl stage-glass-card border-2 border-amber-300/60 px-6 py-4 sm:py-5 shadow-[0_18px_55px_rgba(0,0,0,0.55)] space-y-1.5"
+        class="hidden relative w-full max-w-2xl lg:max-w-3xl rounded-3xl stage-trophy-card border-2 border-amber-300/70 px-6 py-4 sm:py-5 space-y-1.5"
       >
-        <p class="text-xs sm:text-sm font-bold text-amber-300 uppercase tracking-wider flex items-center justify-center gap-1.5">
-          <span>🎁</span>
+        <div class="stage-sheen-layer" aria-hidden="true"></div>
+        <p class="relative z-10 text-xs sm:text-sm font-bold text-amber-300 uppercase tracking-[0.18em] flex items-center justify-center gap-2">
+          <span>✦</span>
           <span>รางวัลถัดไปที่กำลังจะจับ</span>
+          <span>✦</span>
         </p>
-        <p id="stageNextPrizeName" class="text-2xl sm:text-4xl font-extrabold text-white drop-shadow leading-normal break-words">
+        <p id="stageNextPrizeName" class="relative z-10 text-2xl sm:text-4xl font-extrabold text-white drop-shadow leading-normal break-words">
           -
         </p>
       </div>
@@ -602,7 +823,7 @@
       <!-- Subtle Christmas BGM Now Playing Equalizer Pill -->
       <div
         id="stageBgmNowPlaying"
-        class="hidden inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-black/75 border border-emerald-300/45 text-xs text-emerald-200 font-semibold shadow-lg"
+        class="hidden inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-black/75 border border-amber-300/35 text-xs text-amber-100 font-semibold shadow-lg"
       >
         <i class="fa-solid fa-compact-disc fa-spin text-amber-300"></i>
         <span class="inline-flex items-end gap-0.5 h-3.5" aria-hidden="true">
@@ -615,7 +836,7 @@
       </div>
     </section>
 
-    <!-- ================= 2. ROLLING VIEW (กำลังหมุนสุ่มรายชื่อ) ================= -->
+    <!-- ================= 2. ROLLING VIEW (กำลังหมุนสุ่มรายชื่อ — Grand Award Reel) ================= -->
     <section
       id="stageRollingView"
       class="hidden relative w-full max-w-3xl lg:max-w-4xl flex flex-col items-center text-center space-y-6"
@@ -624,30 +845,49 @@
       <div class="fixed bottom-0 left-0 w-96 h-[90vh] pointer-events-none stage-spotlight-left stage-spot-beam-left -z-10" aria-hidden="true"></div>
       <div class="fixed bottom-0 right-0 w-96 h-[90vh] pointer-events-none stage-spotlight-right stage-spot-beam-right -z-10" aria-hidden="true"></div>
 
-      <div class="space-y-2">
-        <span class="inline-flex items-center gap-2 px-5 py-1.5 rounded-full bg-rose-500/35 border border-rose-300/70 text-rose-100 text-sm sm:text-base font-extrabold shadow-lg animate-pulse">
-          <span>🎰</span>
+      <div class="space-y-2 w-full flex flex-col items-center">
+        <span class="inline-flex items-center gap-2 px-5 py-1.5 rounded-full bg-rose-500/35 border border-amber-300/70 text-amber-100 text-sm sm:text-base font-extrabold tracking-wider shadow-lg animate-pulse">
+          <span>✦</span>
           <span>กำลังสุ่มหาผู้โชคดี...</span>
+          <span>✦</span>
         </span>
         <h2 id="stageRollingPrizeName" class="text-2xl sm:text-4xl lg:text-5xl font-extrabold stage-gold-text drop-shadow-md leading-normal break-words px-2">
           Lucky Draw
         </h2>
       </div>
 
-      <div class="w-full rounded-[2rem] stage-glass-card border-2 border-amber-300/85 p-7 sm:p-12 stage-rolling-pulse stage-marquee-box">
-        <p class="text-xs sm:text-sm font-bold text-amber-300/95 uppercase tracking-widest mb-3">
-          ✨ ลุ้นระทึกผู้โชคดี ✨
+      <div class="w-full rounded-[2.25rem] stage-trophy-card border-2 border-amber-300/85 p-5 sm:p-8 stage-rolling-pulse stage-marquee-box">
+        <div class="stage-sheen-layer" aria-hidden="true"></div>
+        <p class="relative z-10 text-xs sm:text-sm font-bold text-amber-300 uppercase tracking-[0.2em] mb-4">
+          ✦ ลุ้นระทึกผู้โชคดี ✦
         </p>
-        <div
-          id="stageRollingNameText"
-          class="text-3xl sm:text-5xl lg:text-6xl font-black text-white drop-shadow-[0_4px_20px_rgba(251,191,36,0.45)] min-h-[4rem] flex items-center justify-center break-words leading-normal"
-        >
-          🎄 CM Party 2026...
+
+        <!-- Illuminated Cinema Slot Reel Chamber -->
+        <div class="relative z-10 rounded-2xl border border-amber-300/45 stage-reel-chamber px-4 py-6 sm:px-8 sm:py-9 flex items-center justify-center gap-3 sm:gap-5">
+          <span class="text-amber-300 text-xl sm:text-3xl font-black shrink-0 animate-pulse" aria-hidden="true">▸</span>
+          <div
+            id="stageRollingNameText"
+            class="text-3xl sm:text-5xl lg:text-6xl font-black text-white drop-shadow-[0_4px_22px_rgba(251,191,36,0.52)] min-h-[4rem] flex items-center justify-center break-words leading-normal"
+          >
+            🎄 CM Party 2026...
+          </div>
+          <span class="text-amber-300 text-xl sm:text-3xl font-black shrink-0 animate-pulse" aria-hidden="true">◂</span>
+        </div>
+
+        <!-- Rhythm Pulse Equalizer Bars -->
+        <div class="relative z-10 mt-4 inline-flex items-end justify-center gap-1.5 h-4 opacity-85" aria-hidden="true">
+          <span class="stage-eq-bar" style="--eq-dur: 0.42s; --eq-delay: 0s;"></span>
+          <span class="stage-eq-bar" style="--eq-dur: 0.35s; --eq-delay: 0.08s;"></span>
+          <span class="stage-eq-bar" style="--eq-dur: 0.48s; --eq-delay: 0.16s;"></span>
+          <span class="stage-eq-bar" style="--eq-dur: 0.32s; --eq-delay: 0.04s;"></span>
+          <span class="stage-eq-bar" style="--eq-dur: 0.46s; --eq-delay: 0.2s;"></span>
+          <span class="stage-eq-bar" style="--eq-dur: 0.36s; --eq-delay: 0.12s;"></span>
+          <span class="stage-eq-bar" style="--eq-dur: 0.44s; --eq-delay: 0.06s;"></span>
         </div>
       </div>
     </section>
 
-    <!-- ================= 3. WINNER VIEW (Big Winner Reveal เต็มจอ) ================= -->
+    <!-- ================= 3. WINNER VIEW (Big Winner Reveal — Global Awards Champion Stage) ================= -->
     <section
       id="stageWinnerView"
       class="hidden relative w-full max-w-5xl 2xl:max-w-6xl flex flex-col items-center justify-center"
@@ -656,93 +896,144 @@
 
       <div
         id="stageWinnerCard"
-        class="relative w-full max-w-3xl lg:max-w-4xl 2xl:max-w-5xl rounded-[2.25rem] stage-glass-card border-2 border-amber-300/75 shadow-[0_24px_85px_rgba(0,0,0,0.72)] px-6 py-6 sm:px-10 sm:py-8 text-center space-y-4 sm:space-y-5 stage-card-pop"
+        class="relative w-full max-w-3xl lg:max-w-4xl 2xl:max-w-5xl rounded-[2.25rem] stage-trophy-card border-2 border-amber-300/80 px-6 py-6 sm:px-10 sm:py-8 text-center space-y-4 sm:space-y-5 stage-card-pop"
       >
-        <!-- Festive Golden Filigree Corners -->
-        <svg viewBox="0 0 48 48" class="w-9 h-9 absolute top-3.5 left-3.5 text-amber-300/75 pointer-events-none" aria-hidden="true">
-          <path d="M4 26 V8 Q4 4 8 4 H26" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
-          <circle cx="10" cy="10" r="2.2" fill="#fde047"/>
+        <div class="stage-sheen-layer" aria-hidden="true"></div>
+
+        <!-- Royal Art-Deco Golden Filigree Corners -->
+        <svg viewBox="0 0 56 56" class="w-10 h-10 sm:w-12 sm:h-12 absolute top-3.5 left-3.5 text-amber-300/85 pointer-events-none" aria-hidden="true">
+          <path d="M4 34 V10 Q4 4 10 4 H34" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M10 24 V12 Q10 10 12 10 H24" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.65"/>
+          <circle cx="11" cy="11" r="2.2" fill="#fef08a"/>
         </svg>
-        <svg viewBox="0 0 48 48" class="w-9 h-9 absolute top-3.5 right-3.5 text-amber-300/75 pointer-events-none rotate-90" aria-hidden="true">
-          <path d="M4 26 V8 Q4 4 8 4 H26" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
-          <circle cx="10" cy="10" r="2.2" fill="#fde047"/>
+        <svg viewBox="0 0 56 56" class="w-10 h-10 sm:w-12 sm:h-12 absolute top-3.5 right-3.5 text-amber-300/85 pointer-events-none rotate-90" aria-hidden="true">
+          <path d="M4 34 V10 Q4 4 10 4 H34" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M10 24 V12 Q10 10 12 10 H24" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.65"/>
+          <circle cx="11" cy="11" r="2.2" fill="#fef08a"/>
         </svg>
-        <svg viewBox="0 0 48 48" class="w-9 h-9 absolute bottom-3.5 left-3.5 text-amber-300/75 pointer-events-none -rotate-90" aria-hidden="true">
-          <path d="M4 26 V8 Q4 4 8 4 H26" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
-          <circle cx="10" cy="10" r="2.2" fill="#fde047"/>
+        <svg viewBox="0 0 56 56" class="w-10 h-10 sm:w-12 sm:h-12 absolute bottom-3.5 left-3.5 text-amber-300/85 pointer-events-none -rotate-90" aria-hidden="true">
+          <path d="M4 34 V10 Q4 4 10 4 H34" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M10 24 V12 Q10 10 12 10 H24" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.65"/>
+          <circle cx="11" cy="11" r="2.2" fill="#fef08a"/>
         </svg>
-        <svg viewBox="0 0 48 48" class="w-9 h-9 absolute bottom-3.5 right-3.5 text-amber-300/75 pointer-events-none rotate-180" aria-hidden="true">
-          <path d="M4 26 V8 Q4 4 8 4 H26" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
-          <circle cx="10" cy="10" r="2.2" fill="#fde047"/>
+        <svg viewBox="0 0 56 56" class="w-10 h-10 sm:w-12 sm:h-12 absolute bottom-3.5 right-3.5 text-amber-300/85 pointer-events-none rotate-180" aria-hidden="true">
+          <path d="M4 34 V10 Q4 4 10 4 H34" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M10 24 V12 Q10 10 12 10 H24" fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.65"/>
+          <circle cx="11" cy="11" r="2.2" fill="#fef08a"/>
         </svg>
 
-        <!-- Multi-winner Counter & Top Ribbon -->
-        <div class="flex flex-wrap items-center justify-center gap-2">
-          <span class="inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-amber-400/20 border border-amber-300/55 text-amber-200 text-xs sm:text-sm font-extrabold tracking-wide">
-            <span>🏆</span>
-            <span>ขอแสดงความยินดี! รางวัลที่ได้รับ</span>
+        <!-- Gala Champion Top Ribbon & Counter -->
+        <div class="relative z-10 flex flex-wrap items-center justify-center gap-2">
+          <span class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-gradient-to-r from-amber-400/20 via-amber-300/25 to-amber-400/20 border border-amber-300/60 text-amber-200 text-xs sm:text-sm font-extrabold tracking-[0.12em] uppercase shadow">
+            <span>✦</span>
+            <span>CONGRATULATIONS • ขอแสดงความยินดี</span>
+            <span>✦</span>
           </span>
-          <span id="stageWinnerCounter" class="hidden px-3.5 py-1 rounded-full bg-rose-500/85 border border-white/50 text-white text-xs font-extrabold shadow">
+          <span id="stageWinnerCounter" class="hidden px-3.5 py-1 rounded-full bg-gradient-to-r from-rose-500 to-rose-600 border border-amber-200/70 text-white text-xs font-extrabold shadow">
             ผู้โชคดี 1 / 1
           </span>
         </div>
 
-        <!-- Prize Title -->
-        <h2 id="stageWinnerPrize" class="text-2xl sm:text-4xl lg:text-5xl font-extrabold stage-gold-text drop-shadow-md leading-normal break-words px-2">
-          -
-        </h2>
+        <!-- Prize Title with Diamond Hairlines -->
+        <div class="relative z-10 flex items-center justify-center gap-3 px-2">
+          <span class="hidden sm:block w-12 lg:w-20 stage-gold-line shrink-0"></span>
+          <h2 id="stageWinnerPrize" class="text-2xl sm:text-4xl lg:text-5xl font-extrabold stage-gold-text drop-shadow-[0_4px_20px_rgba(251,191,36,0.38)] leading-normal break-words">
+            -
+          </h2>
+          <span class="hidden sm:block w-12 lg:w-20 stage-gold-line shrink-0"></span>
+        </div>
 
-        <!-- Giant Circular Avatar with Golden Halo & 4K Vector Crown SVG -->
-        <div id="stageWinnerAvatarWrap" class="relative inline-flex items-center justify-center pt-7">
-          <!-- Spinning Golden Dashed Halo -->
-          <div id="stageWinnerAvatarHalo" class="stage-avatar-halo absolute w-44 h-44 sm:w-56 sm:h-56 rounded-full border-2 border-dashed border-amber-300/60 pointer-events-none"></div>
-          <!-- 4K Vector Golden Crown SVG -->
-          <svg id="stageWinnerCrown" viewBox="0 0 80 54" class="stage-crown-float w-14 h-10 sm:w-16 sm:h-12 absolute -top-2 z-20 drop-shadow-[0_6px_14px_rgba(251,191,36,0.85)] pointer-events-none" aria-hidden="true">
+        <!-- Hero Portrait Framed by 4K Golden Laurel Wreath, Dual Orbital Rings & Crown -->
+        <div id="stageWinnerAvatarWrap" class="relative z-10 inline-flex items-center justify-center gap-2 sm:gap-5 pt-7">
+          <!-- Left Golden Laurel Wreath SVG -->
+          <svg viewBox="0 0 80 180" class="stage-laurel-svg stage-laurel-anim hidden sm:block w-14 h-36 lg:w-16 lg:h-40 text-amber-300 pointer-events-none drop-shadow-[0_0_16px_rgba(251,191,36,0.45)]" aria-hidden="true">
             <defs>
-              <linearGradient id="stageCrownGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop offset="0%" stop-color="#fef08a"/>
-                <stop offset="45%" stop-color="#fbbf24"/>
+              <linearGradient id="stageLaurelGradL" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fef9c3"/>
+                <stop offset="50%" stop-color="#fbbf24"/>
                 <stop offset="100%" stop-color="#d97706"/>
               </linearGradient>
             </defs>
-            <path d="M10,44 L6,16 L24,29 L40,8 L56,29 L74,16 L70,44 Z" fill="url(#stageCrownGrad)" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
-            <rect x="10" y="42" width="60" height="7" rx="3.5" fill="#b45309" stroke="#fef08a" stroke-width="1.5"/>
-            <circle cx="6" cy="14" r="4" fill="#fde047" stroke="#ffffff" stroke-width="1.2"/>
-            <circle cx="40" cy="6" r="4.5" fill="#fb7185" stroke="#ffffff" stroke-width="1.2"/>
-            <circle cx="74" cy="14" r="4" fill="#fde047" stroke="#ffffff" stroke-width="1.2"/>
-            <circle cx="40" cy="30" r="4.2" fill="#e11d48" stroke="#fef08a" stroke-width="1.2"/>
-            <circle cx="24" cy="35" r="3" fill="#34d399"/>
-            <circle cx="56" cy="35" r="3" fill="#34d399"/>
+            <path d="M62,166 C24,132 16,66 56,16" fill="none" stroke="url(#stageLaurelGradL)" stroke-width="2.5" stroke-linecap="round"/>
+            <ellipse cx="46" cy="26" rx="11" ry="5" transform="rotate(-38 46 26)" fill="url(#stageLaurelGradL)"/>
+            <ellipse cx="34" cy="48" rx="12" ry="5.2" transform="rotate(-28 34 48)" fill="url(#stageLaurelGradL)"/>
+            <ellipse cx="26" cy="72" rx="12.5" ry="5.4" transform="rotate(-14 26 72)" fill="url(#stageLaurelGradL)"/>
+            <ellipse cx="24" cy="98" rx="12.5" ry="5.4" transform="rotate(4 24 98)" fill="url(#stageLaurelGradL)"/>
+            <ellipse cx="29" cy="124" rx="12" ry="5.2" transform="rotate(22 29 124)" fill="url(#stageLaurelGradL)"/>
+            <ellipse cx="41" cy="147" rx="11.5" ry="5" transform="rotate(38 41 147)" fill="url(#stageLaurelGradL)"/>
+            <ellipse cx="52" cy="42" rx="9" ry="4" transform="rotate(28 52 42)" fill="url(#stageLaurelGradL)" opacity="0.82"/>
+            <ellipse cx="44" cy="68" rx="9.5" ry="4.2" transform="rotate(22 44 68)" fill="url(#stageLaurelGradL)" opacity="0.82"/>
+            <ellipse cx="42" cy="96" rx="9.5" ry="4.2" transform="rotate(14 42 96)" fill="url(#stageLaurelGradL)" opacity="0.82"/>
+            <ellipse cx="46" cy="122" rx="9" ry="4" transform="rotate(4 46 122)" fill="url(#stageLaurelGradL)" opacity="0.82"/>
           </svg>
-          <img
-            id="stageWinnerAvatar"
-            src=""
-            alt="Winner Avatar"
-            referrerpolicy="no-referrer"
-            class="relative z-10 w-36 h-36 sm:w-48 sm:h-48 rounded-full object-cover border-4 border-amber-300 shadow-[0_0_50px_rgba(251,191,36,0.68)] bg-rose-100 transition-opacity duration-200"
-          />
+
+          <!-- Center Avatar + Dual Orbital Rings + Crown -->
+          <div class="relative inline-flex items-center justify-center">
+            <div id="stageWinnerAvatarHaloOuter" class="stage-avatar-halo-rev absolute w-52 h-52 sm:w-64 sm:h-64 rounded-full border border-amber-200/30 border-dotted pointer-events-none"></div>
+            <div id="stageWinnerAvatarHalo" class="stage-avatar-halo absolute w-44 h-44 sm:w-56 sm:h-56 rounded-full border-2 border-dashed border-amber-300/70 pointer-events-none"></div>
+            <!-- 4K Vector Golden Crown SVG -->
+            <svg id="stageWinnerCrown" viewBox="0 0 80 54" class="stage-crown-float w-14 h-10 sm:w-16 sm:h-12 absolute -top-9 sm:-top-10 z-20 drop-shadow-[0_6px_16px_rgba(251,191,36,0.9)] pointer-events-none" aria-hidden="true">
+              <defs>
+                <linearGradient id="stageCrownGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#fef9c3"/>
+                  <stop offset="45%" stop-color="#fbbf24"/>
+                  <stop offset="100%" stop-color="#d97706"/>
+                </linearGradient>
+              </defs>
+              <path d="M10,44 L6,16 L24,29 L40,8 L56,29 L74,16 L70,44 Z" fill="url(#stageCrownGrad)" stroke="#ffffff" stroke-width="2" stroke-linejoin="round"/>
+              <rect x="10" y="42" width="60" height="7" rx="3.5" fill="#b45309" stroke="#fef08a" stroke-width="1.5"/>
+              <circle cx="6" cy="14" r="4" fill="#fde047" stroke="#ffffff" stroke-width="1.2"/>
+              <circle cx="40" cy="6" r="4.5" fill="#fb7185" stroke="#ffffff" stroke-width="1.2"/>
+              <circle cx="74" cy="14" r="4" fill="#fde047" stroke="#ffffff" stroke-width="1.2"/>
+              <circle cx="40" cy="30" r="4.2" fill="#e11d48" stroke="#fef08a" stroke-width="1.2"/>
+              <circle cx="24" cy="35" r="3" fill="#34d399"/>
+              <circle cx="56" cy="35" r="3" fill="#34d399"/>
+            </svg>
+            <img
+              id="stageWinnerAvatar"
+              src=""
+              alt="Winner Avatar"
+              referrerpolicy="no-referrer"
+              class="relative z-10 w-36 h-36 sm:w-48 sm:h-48 rounded-full object-cover border-4 border-amber-300 shadow-[0_0_55px_rgba(251,191,36,0.72)] bg-rose-100 transition-opacity duration-200"
+            />
+          </div>
+
+          <!-- Right Golden Laurel Wreath SVG (Mirrored) -->
+          <svg viewBox="0 0 80 180" class="stage-laurel-svg stage-laurel-anim hidden sm:block w-14 h-36 lg:w-16 lg:h-40 text-amber-300 pointer-events-none drop-shadow-[0_0_16px_rgba(251,191,36,0.45)] -scale-x-100" aria-hidden="true">
+            <path d="M62,166 C24,132 16,66 56,16" fill="none" stroke="url(#stageLaurelGradL)" stroke-width="2.5" stroke-linecap="round"/>
+            <ellipse cx="46" cy="26" rx="11" ry="5" transform="rotate(-38 46 26)" fill="url(#stageLaurelGradL)"/>
+            <ellipse cx="34" cy="48" rx="12" ry="5.2" transform="rotate(-28 34 48)" fill="url(#stageLaurelGradL)"/>
+            <ellipse cx="26" cy="72" rx="12.5" ry="5.4" transform="rotate(-14 26 72)" fill="url(#stageLaurelGradL)"/>
+            <ellipse cx="24" cy="98" rx="12.5" ry="5.4" transform="rotate(4 24 98)" fill="url(#stageLaurelGradL)"/>
+            <ellipse cx="29" cy="124" rx="12" ry="5.2" transform="rotate(22 29 124)" fill="url(#stageLaurelGradL)"/>
+            <ellipse cx="41" cy="147" rx="11.5" ry="5" transform="rotate(38 41 147)" fill="url(#stageLaurelGradL)"/>
+            <ellipse cx="52" cy="42" rx="9" ry="4" transform="rotate(28 52 42)" fill="url(#stageLaurelGradL)" opacity="0.82"/>
+            <ellipse cx="44" cy="68" rx="9.5" ry="4.2" transform="rotate(22 44 68)" fill="url(#stageLaurelGradL)" opacity="0.82"/>
+            <ellipse cx="42" cy="96" rx="9.5" ry="4.2" transform="rotate(14 42 96)" fill="url(#stageLaurelGradL)" opacity="0.82"/>
+            <ellipse cx="46" cy="122" rx="9" ry="4" transform="rotate(4 46 122)" fill="url(#stageLaurelGradL)" opacity="0.82"/>
+          </svg>
         </div>
 
-        <!-- Winner Info -->
-        <div class="space-y-2">
+        <!-- Winner Identity Billboard -->
+        <div class="relative z-10 space-y-2">
           <div class="flex flex-wrap items-center justify-center gap-2">
-            <span id="stageWinnerEmpId" class="font-display px-5 py-1 rounded-full bg-gradient-to-r from-rose-500 to-pink-500 border-2 border-white/75 text-white font-bold text-base sm:text-2xl shadow-lg">
+            <span id="stageWinnerEmpId" class="font-display px-5 py-1 rounded-full bg-gradient-to-r from-rose-600 via-rose-500 to-amber-500 border-2 border-amber-200/85 text-white font-bold text-base sm:text-2xl shadow-[0_6px_22px_rgba(225,29,72,0.45)]">
               -
             </span>
-            <span id="stageWinnerLineName" class="hidden px-3.5 py-1 rounded-full bg-white/15 border border-white/25 text-rose-100 font-semibold text-xs sm:text-sm">
+            <span id="stageWinnerLineName" class="hidden px-3.5 py-1 rounded-full bg-white/10 border border-amber-200/30 text-amber-100 font-semibold text-xs sm:text-sm">
               -
             </span>
           </div>
 
-          <h3 id="stageWinnerEmpName" class="text-3xl sm:text-5xl lg:text-6xl font-black text-white drop-shadow-[0_4px_20px_rgba(0,0,0,0.65)] leading-normal break-words px-2">
+          <h3 id="stageWinnerEmpName" class="text-3xl sm:text-5xl lg:text-6xl font-black text-white drop-shadow-[0_6px_26px_rgba(0,0,0,0.75)] leading-normal break-words px-2">
             -
           </h3>
 
           <div class="flex flex-wrap items-center justify-center gap-2.5 pt-0.5">
-            <span id="stageWinnerDept" class="px-4 py-1.5 rounded-full bg-white/10 border border-white/25 text-rose-100 font-semibold text-xs sm:text-base">
+            <span id="stageWinnerDept" class="px-4 py-1.5 rounded-full bg-white/10 border border-amber-200/30 text-amber-50 font-semibold text-xs sm:text-base">
               แผนก: -
             </span>
-            <span id="stageWinnerBranch" class="px-4 py-1.5 rounded-full bg-emerald-500/25 border border-emerald-300/50 text-emerald-200 font-bold text-xs sm:text-base">
+            <span id="stageWinnerBranch" class="px-4 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-300/50 text-emerald-200 font-bold text-xs sm:text-base">
               สาขา: -
             </span>
           </div>
@@ -758,27 +1049,29 @@
       <!-- Multi-Winner Grid View (Toggle with G when winners.length > 1) -->
       <div
         id="stageWinnerGridCard"
-        class="hidden relative w-full max-w-5xl 2xl:max-w-6xl rounded-[2rem] stage-glass-card border-2 border-amber-300/75 shadow-[0_24px_85px_rgba(0,0,0,0.72)] px-5 py-5 sm:px-8 sm:py-6 text-center space-y-4 stage-card-pop"
+        class="hidden relative w-full max-w-5xl 2xl:max-w-6xl rounded-[2rem] stage-trophy-card border-2 border-amber-300/80 px-5 py-5 sm:px-8 sm:py-6 text-center space-y-4 stage-card-pop"
       >
-        <div class="flex flex-wrap items-center justify-center gap-2">
-          <span class="inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-amber-400/20 border border-amber-300/55 text-amber-200 text-xs sm:text-sm font-extrabold tracking-wide">
-            <span>🏆</span>
+        <div class="stage-sheen-layer" aria-hidden="true"></div>
+        <div class="relative z-10 flex flex-wrap items-center justify-center gap-2">
+          <span class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-amber-400/20 border border-amber-300/60 text-amber-200 text-xs sm:text-sm font-extrabold tracking-wider uppercase">
+            <span>✦</span>
             <span>รายชื่อผู้โชคดีรอบนี้ทั้งหมด</span>
+            <span>✦</span>
           </span>
-          <span id="stageWinnerGridCount" class="px-3.5 py-1 rounded-full bg-rose-500/85 border border-white/50 text-white text-xs font-extrabold shadow">
+          <span id="stageWinnerGridCount" class="px-3.5 py-1 rounded-full bg-gradient-to-r from-rose-500 to-rose-600 border border-amber-200/70 text-white text-xs font-extrabold shadow">
             0 คน
           </span>
         </div>
 
-        <h2 id="stageWinnerGridPrize" class="text-xl sm:text-3xl font-extrabold stage-gold-text drop-shadow-md leading-normal break-words px-2">
+        <h2 id="stageWinnerGridPrize" class="relative z-10 text-xl sm:text-3xl font-extrabold stage-gold-text drop-shadow-md leading-normal break-words px-2">
           -
         </h2>
 
-        <div id="stageWinnerGridList" class="stage-grid-scroll grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-left pr-1"></div>
+        <div id="stageWinnerGridList" class="relative z-10 stage-grid-scroll grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-left pr-1"></div>
       </div>
 
       <!-- Local Optional Multi-Winner Arrows & Grid Toggle (shown when winners.length > 1) -->
-      <div id="stageWinnerNav" class="hidden relative z-20 mt-4 flex-wrap items-center justify-center gap-2 sm:gap-3 bg-black/80 px-4 py-2 rounded-full border border-white/20 shadow-xl">
+      <div id="stageWinnerNav" class="hidden relative z-20 mt-4 flex-wrap items-center justify-center gap-2 sm:gap-3 bg-black/80 px-4 py-2 rounded-full border border-amber-300/35 shadow-xl">
         <button
           type="button"
           onclick="stepLocalWinner(-1)"
@@ -814,19 +1107,21 @@
       id="stageCountdownOverlay"
       class="fixed inset-0 z-[42] hidden flex-col items-center justify-center bg-black/90 text-center p-6 overflow-hidden"
     >
+      <div class="stage-anamorphic-flare" aria-hidden="true"></div>
       <div id="stageCountdownRingWrap" class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true"></div>
-      <span class="relative z-10 inline-flex items-center gap-2 px-5 py-1.5 rounded-full bg-rose-500/35 border border-amber-300/70 text-amber-200 text-sm sm:text-base font-extrabold tracking-wider mb-3 shadow-lg">
-        <span>🔥</span>
-        <span>รางวัลใหญ่กำลังจะเปิดเผย!</span>
+      <span class="relative z-10 inline-flex items-center gap-2 px-5 py-1.5 rounded-full bg-rose-500/35 border border-amber-300/75 text-amber-200 text-sm sm:text-base font-extrabold tracking-[0.16em] uppercase mb-3 shadow-lg">
+        <span>✦</span>
+        <span>GRAND PRIZE REVEAL • รางวัลใหญ่กำลังจะเปิดเผย</span>
+        <span>✦</span>
       </span>
       <p id="stageCountdownPrize" class="relative z-10 text-2xl sm:text-4xl font-extrabold text-white drop-shadow mb-4 max-w-3xl leading-normal break-words">-</p>
       <div
         id="stageCountdownNumber"
-        class="relative z-10 font-display text-[8rem] sm:text-[11rem] font-black leading-none stage-gold-text drop-shadow-[0_0_45px_rgba(251,191,36,0.75)] select-none"
+        class="relative z-10 font-display text-[8rem] sm:text-[11rem] font-black leading-none stage-gold-text drop-shadow-[0_0_55px_rgba(251,191,36,0.85)] select-none"
       >
         3
       </div>
-      <p class="relative z-10 text-sm sm:text-lg text-rose-100/90 font-semibold mt-4">เตรียมตัวลุ้นผู้โชคดีได้เลย ✨</p>
+      <p class="relative z-10 text-sm sm:text-lg text-amber-100/90 font-semibold mt-4 tracking-wide">เตรียมตัวลุ้นผู้โชคดีได้เลย ✨</p>
       <p class="relative z-10 text-xs text-white/55 mt-2">กด Space หรือ Esc เพื่อเปิดผลทันที</p>
     </div>
 
@@ -882,7 +1177,7 @@
 
     const STAGE_CHANNEL_NAME = 'cm_party_stage_v1';
     const STAGE_STORAGE_KEY = 'cm_party_stage_state_v1';
-    const STAGE_FX_COLORS = ['#fde047', '#fb7185', '#34d399', '#38bdf8', '#f472b6', '#ffffff', '#fb923c'];
+    const STAGE_FX_COLORS = ['#fef08a', '#fbbf24', '#f59e0b', '#fffbeb', '#fb7185', '#f43f5e', '#34d399'];
 
     let stageSoundEnabled = true;
     let stageAudioCtx = null;
@@ -1085,16 +1380,34 @@
       const layer = document.getElementById('stageSnowLayer');
       if (!layer) return;
       layer.innerHTML = '';
-      const count = window.innerWidth < 640 ? 18 : 34;
+      const count = window.innerWidth < 640 ? 20 : 38;
       for (let i = 0; i < count; i++) {
         const flake = document.createElement('i');
-        flake.className = i % 3 === 0 ? 'fa-solid fa-star stage-snowflake' : 'fa-regular fa-snowflake stage-snowflake';
+        const isGoldDust = (i % 3 === 0);
+        flake.className = isGoldDust
+          ? 'fa-solid fa-star stage-snowflake stage-gold-dust'
+          : 'fa-regular fa-snowflake stage-snowflake';
         flake.style.left = Math.random() * 100 + 'vw';
-        flake.style.animationDuration = (Math.random() * 6 + 7) + 's';
+        flake.style.animationDuration = (Math.random() * 6 + 7.5) + 's';
         flake.style.animationDelay = (Math.random() * 6) + 's';
-        flake.style.fontSize = (Math.random() * 10 + 8) + 'px';
+        flake.style.fontSize = (isGoldDust ? (Math.random() * 7 + 6) : (Math.random() * 9 + 8)) + 'px';
         layer.appendChild(flake);
       }
+    }
+
+    let stageRevealFlashTimer = null;
+
+    function triggerStageRevealFlash() {
+      const flashEl = document.getElementById('stageRevealFlash');
+      if (!flashEl) return;
+      if (stageRevealFlashTimer) clearTimeout(stageRevealFlashTimer);
+      flashEl.classList.remove('hidden', 'stage-reveal-flash-active');
+      void flashEl.offsetWidth;
+      flashEl.classList.add('stage-reveal-flash-active');
+      stageRevealFlashTimer = setTimeout(() => {
+        flashEl.classList.add('hidden');
+        flashEl.classList.remove('stage-reveal-flash-active');
+      }, 620);
     }
 
     function createWinnerFallbackAvatarUri(seedText) {
@@ -1945,14 +2258,15 @@
       return {
         x: Math.random() * w,
         y: startY !== undefined ? startY : -Math.random() * h * 0.9,
-        vx: (Math.random() - 0.5) * 1.4,
-        vy: 2.0 + Math.random() * 2.6,
+        vx: (Math.random() - 0.5) * 1.35,
+        vy: 1.9 + Math.random() * 2.5,
         swayPhase: Math.random() * Math.PI * 2,
         swaySpeed: 0.03 + Math.random() * 0.04,
         w: 7 + Math.random() * 6,
         h: 4 + Math.random() * 4,
         rot: Math.random() * Math.PI * 2,
         vRot: (Math.random() - 0.5) * 0.16,
+        shape: Math.random() < 0.32 ? 'diamond' : 'foil',
         color: STAGE_FX_COLORS[Math.floor(Math.random() * STAGE_FX_COLORS.length)]
       };
     }
@@ -2076,19 +2390,35 @@
           fwCtx.drawImage(getStageGlowSprite(r.color), r.x - 10, r.y - 10, 20, 20);
 
           if (r.y <= r.targetY || r.vy >= 0) {
-            const pCount = 42;
+            // Double-ring Gala Chrysanthemum Firework (Outer bouquet + Inner champagne gold core)
+            const pCount = 34;
             for (let p = 0; p < pCount; p++) {
-              const angle = (Math.PI * 2 * p) / pCount + (Math.random() - 0.5) * 0.16;
-              const speed = 2.0 + Math.random() * 4.6;
+              const angle = (Math.PI * 2 * p) / pCount + (Math.random() - 0.5) * 0.14;
+              const speed = 2.4 + Math.random() * 4.4;
               stageFwParticles.push({
                 x: r.x,
                 y: r.y,
                 vx: Math.cos(angle) * speed,
                 vy: Math.sin(angle) * speed,
                 alpha: 1,
-                decay: 0.013 + Math.random() * 0.013,
-                size: 1.8 + Math.random() * 2.2,
-                color: Math.random() > 0.25 ? r.color : STAGE_FX_COLORS[Math.floor(Math.random() * STAGE_FX_COLORS.length)]
+                decay: 0.012 + Math.random() * 0.012,
+                size: 1.9 + Math.random() * 2.2,
+                color: Math.random() > 0.25 ? r.color : '#fef08a'
+              });
+            }
+            const innerCount = 14;
+            for (let ip = 0; ip < innerCount; ip++) {
+              const angle = (Math.PI * 2 * ip) / innerCount + 0.15;
+              const speed = 1.2 + Math.random() * 1.8;
+              stageFwParticles.push({
+                x: r.x,
+                y: r.y,
+                vx: Math.cos(angle) * speed,
+                vy: Math.sin(angle) * speed,
+                alpha: 1,
+                decay: 0.017 + Math.random() * 0.01,
+                size: 1.5 + Math.random() * 1.4,
+                color: '#fffbeb'
               });
             }
             stageFwRockets.splice(i, 1);
@@ -2137,7 +2467,18 @@
           cfCtx.rotate(c.rot);
           cfCtx.scale(1, Math.cos(c.swayPhase));
           cfCtx.fillStyle = c.color;
-          cfCtx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+          if (c.shape === 'diamond') {
+            const r = c.w * 0.52;
+            cfCtx.beginPath();
+            cfCtx.moveTo(0, -r);
+            cfCtx.lineTo(r * 0.72, 0);
+            cfCtx.lineTo(0, r);
+            cfCtx.lineTo(-r * 0.72, 0);
+            cfCtx.closePath();
+            cfCtx.fill();
+          } else {
+            cfCtx.fillRect(-c.w / 2, -c.h / 2, c.w, c.h);
+          }
           cfCtx.restore();
         }
 
@@ -2288,7 +2629,7 @@
                 onerror="this.onerror=null;this.src='${escapeStageHtml(fallbackUri)}'"
                 class="w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover border-2 border-amber-300/85 bg-rose-100"
               />
-              <span class="absolute -top-1.5 -left-1.5 w-5 h-5 rounded-full bg-rose-500 border border-white text-white text-[10px] font-black flex items-center justify-center shadow">${i + 1}</span>
+              <span class="absolute -top-1.5 -left-1.5 w-5 h-5 rounded-full bg-gradient-to-br from-amber-300 to-amber-500 border border-white text-rose-950 text-[10px] font-black flex items-center justify-center shadow">${i + 1}</span>
             </div>
             <div class="min-w-0 flex-1">
               <div class="flex items-center gap-1.5">
@@ -2456,6 +2797,7 @@
               void animTarget.offsetWidth;
               animTarget.classList.add('stage-card-pop');
             }
+            triggerStageRevealFlash();
             playStageAnnouncementSound();
             burstStageCelebration(4);
           }
@@ -2511,7 +2853,7 @@
                 void numEl.offsetWidth;
                 numEl.classList.add('stage-countdown-slam');
                 if (ringWrap) {
-                  ringWrap.innerHTML = '<div class="stage-countdown-ring"></div>';
+                  ringWrap.innerHTML = '<div class="stage-countdown-ring"></div><div class="stage-countdown-ring-2"></div>';
                 }
                 playStageCountdownTick(n);
               };
