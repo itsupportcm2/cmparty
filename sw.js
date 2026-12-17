@@ -1,8 +1,9 @@
-const CACHE_NAME = 'cm-party-offline-v9';
+const CACHE_NAME = 'cm-party-offline-v10';
 
 const PRECACHE_URLS = [
   '/stage.html',
   '/reward.html',
+  '/gallery.html',
   '/styles.css',
   '/config.js',
   '/assets/PK_Christmas-Regular.ttf',

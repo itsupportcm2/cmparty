@@ -92,13 +92,19 @@
       position: fixed;
       top: -20px;
       color: rgba(244, 114, 182, 0.55);
-      text-shadow: 0 2px 6px rgba(255, 255, 255, 0.95), 0 0 8px rgba(125, 211, 252, 0.45);
+      text-shadow: 0 2px 6px rgba(255, 255, 255, 0.95), 0 0 8px rgba(251, 191, 36, 0.45);
       user-select: none;
       z-index: 0;
       pointer-events: none;
+      will-change: transform;
       animation-name: snowfall;
       animation-timing-function: linear;
       animation-iteration-count: infinite;
+    }
+
+    .snowflake-gold {
+      color: rgba(253, 224, 71, 0.85);
+      text-shadow: 0 0 12px rgba(251, 191, 36, 0.65);
     }
 
     @keyframes snowfall {
@@ -245,21 +251,137 @@
     }
 
     /* ==========================================
-       🎄 PARTY STAGE & CUTE CHRISTMAS CROWD
+       🎄 WORLD-CLASS GALA STAGE & CUTE CHRISTMAS CROWD
        ========================================== */
+    .ss-cinema-bg {
+      background:
+        radial-gradient(ellipse 70% 42% at 50% 0%, rgba(253, 224, 71, 0.20) 0%, transparent 62%),
+        radial-gradient(circle at 16% 24%, rgba(225, 29, 72, 0.26) 0%, transparent 46%),
+        radial-gradient(circle at 84% 74%, rgba(16, 185, 129, 0.22) 0%, transparent 48%),
+        radial-gradient(ellipse 96% 90% at 50% 50%, transparent 45%, rgba(5, 2, 10, 0.72) 100%),
+        linear-gradient(158deg, #12050d 0%, #24091b 46%, #0b1d18 100%);
+    }
+
+    @keyframes ssOverheadSway {
+      0%, 100% { transform: rotate(-6deg); opacity: 0.24; }
+      50% { transform: rotate(6deg); opacity: 0.46; }
+    }
+    .ss-overhead-beam {
+      position: absolute;
+      top: -12vh;
+      width: min(40vw, 480px);
+      height: 110vh;
+      pointer-events: none;
+      transform-origin: top center;
+      background: linear-gradient(180deg, rgba(254, 240, 138, 0.22) 0%, rgba(251, 191, 36, 0.07) 48%, transparent 86%);
+      clip-path: polygon(44% 0%, 56% 0%, 100% 100%, 0% 100%);
+      animation: ssOverheadSway var(--beam-dur, 10s) ease-in-out var(--beam-delay, 0s) infinite;
+      will-change: transform, opacity;
+    }
+
+    @keyframes ssSheenSweep {
+      0% { transform: translateX(-140%) skewX(-22deg); opacity: 0; }
+      12% { opacity: 0.45; }
+      32% { transform: translateX(260%) skewX(-22deg); opacity: 0; }
+      100% { transform: translateX(260%) skewX(-22deg); opacity: 0; }
+    }
+    .ss-sheen-layer {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      border-radius: inherit;
+      pointer-events: none;
+      z-index: 15;
+    }
+    .ss-sheen-layer::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      width: 34%;
+      background: linear-gradient(90deg, transparent 0%, rgba(254, 249, 195, 0.20) 50%, transparent 100%);
+      animation: ssSheenSweep 7.2s ease-in-out infinite;
+      will-change: transform, opacity;
+    }
+
+    @keyframes ssFlashBurst {
+      0% { opacity: 0.65; transform: scale(0.95); }
+      100% { opacity: 0; transform: scale(1.08); }
+    }
+    .ss-flash-active {
+      animation: ssFlashBurst 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      will-change: transform, opacity;
+    }
+
+    @keyframes ssSpotlightBannerIn {
+      0% { opacity: 0; transform: translate(-50%, -18px) scale(0.92); }
+      65% { opacity: 1; transform: translate(-50%, 3px) scale(1.02); }
+      100% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+    }
+    .ss-spotlight-pop {
+      animation: ssSpotlightBannerIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      will-change: transform, opacity;
+    }
+
+    @keyframes ssQrPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(251, 191, 36, 0.35), 0 18px 40px rgba(0, 0, 0, 0.55); }
+      50% { box-shadow: 0 0 0 6px rgba(251, 191, 36, 0.16), 0 18px 48px rgba(251, 191, 36, 0.25); }
+    }
+    .ss-qr-gala-card {
+      animation: ssQrPulse 3.6s ease-in-out infinite;
+    }
+
+    /* GPU Progress Bar (scaleX = zero layout reflow!) */
+    #ssProgressBar {
+      transform-origin: left center;
+      transform: scaleX(0);
+      will-change: transform;
+    }
+
+    /* Auto-Hide Cursor & Non-Essential Controls During Kiosk/Slideshow Idle */
+    #slideshowModal.ss-idle,
+    #slideshowModal.ss-idle * {
+      cursor: none !important;
+    }
+    #slideshowModal.ss-idle #ssTopBar,
+    #slideshowModal.ss-idle #ssBottomBar,
+    #slideshowModal.ss-idle .ss-nav-arrow {
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+    #slideshowModal.ss-idle #ssCornerHud {
+      opacity: 0.92;
+    }
+    #ssCornerHud {
+      transition: opacity 0.4s ease;
+    }
+
     .ss-stage-screen-frame {
       position: relative;
       padding: 8px;
       border-radius: 1.75rem;
-      background: linear-gradient(135deg, rgba(251, 113, 133, 0.35), rgba(253, 224, 71, 0.25), rgba(52, 211, 153, 0.35));
-      box-shadow: 0 0 38px rgba(251, 191, 36, 0.18), 0 20px 50px rgba(0, 0, 0, 0.6);
-      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: linear-gradient(135deg, rgba(253, 224, 71, 0.55), rgba(251, 113, 133, 0.45), rgba(254, 249, 195, 0.50), rgba(52, 211, 153, 0.45));
+      box-shadow:
+        0 0 0 1px rgba(254, 240, 138, 0.4) inset,
+        0 0 55px rgba(251, 191, 36, 0.22),
+        0 24px 65px rgba(0, 0, 0, 0.72);
+      border: 1px solid rgba(254, 240, 138, 0.45);
+    }
+
+    .ss-collage-tile {
+      position: relative;
+      overflow: hidden;
+      border-radius: 1.1rem;
+      border: 2px solid rgba(254, 240, 138, 0.45);
+      background: rgba(12, 6, 16, 0.85);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
     }
 
     .ss-stage-deck {
-      background: linear-gradient(180deg, rgba(136, 19, 55, 0.65) 0%, rgba(69, 10, 26, 0.88) 45%, rgba(28, 16, 32, 0.95) 100%);
-      border-top: 2px solid rgba(253, 224, 71, 0.55);
-      box-shadow: 0 -10px 30px rgba(251, 191, 36, 0.15), inset 0 6px 16px rgba(255, 255, 255, 0.12);
+      background: linear-gradient(180deg, rgba(112, 16, 48, 0.72) 0%, rgba(48, 8, 22, 0.92) 48%, rgba(20, 10, 24, 0.96) 100%);
+      border-top: 2px solid rgba(253, 224, 71, 0.65);
+      box-shadow: 0 -10px 35px rgba(251, 191, 36, 0.18), inset 0 6px 16px rgba(255, 255, 255, 0.10);
     }
 
     .ss-stage-lights {
@@ -543,16 +665,27 @@
         </div>
 
         <!-- Action Buttons & Refresh & Slideshow -->
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2">
           <!-- Slideshow Main Button -->
           <button
             type="button"
             onclick="openSlideshowModal()"
             class="px-4 py-2 rounded-2xl bg-gradient-to-r from-rose-500 via-red-500 to-amber-500 hover:from-rose-600 hover:to-amber-600 active:scale-95 text-white font-bold text-xs shadow-md shadow-rose-500/20 border-2 border-white transition flex items-center gap-1.5 cursor-pointer"
-            title="เปิดโหมดสไลด์โชว์สำหรับฉายบนจอใหญ่ในงานเลี้ยง"
+            title="เปิดโหมดสไลด์โชว์สำหรับฉายบนจอใหญ่ตลอดทั้งงาน"
           >
             <i class="fa-solid fa-play text-amber-200 text-xs"></i>
-            <span>เปิดสไลด์โชว์</span>
+            <span>เปิดสไลด์โชว์จอใหญ่</span>
+          </button>
+
+          <!-- Copy Kiosk Auto-Start Link -->
+          <button
+            type="button"
+            onclick="copyKioskSlideshowUrl()"
+            class="px-3.5 py-2 rounded-2xl bg-gradient-to-r from-amber-50 to-yellow-50 hover:from-amber-100 hover:to-yellow-100 active:scale-95 text-amber-900 font-bold text-xs border border-amber-300 transition flex items-center gap-1.5 cursor-pointer"
+            title="คัดลอกลิงก์โหมดเปิดค้างทั้งคืน (เปิดแล้วเข้าสไลด์โชว์อัตโนมัติทันที)"
+          >
+            <i class="fa-solid fa-tv text-amber-600"></i>
+            <span class="hidden sm:inline">ลิงก์จอ Kiosk</span>
           </button>
 
           <!-- Refresh Button -->
@@ -572,10 +705,10 @@
             href="https://drive.google.com/drive/folders/1Mob3ioDYe_67dLNHp3zQR4tGl2EtFJ-L?usp=sharing"
             target="_blank"
             rel="noopener noreferrer"
-            class="px-3.5 py-2 rounded-2xl bg-amber-50 hover:bg-amber-100 active:scale-95 text-amber-800 text-xs font-bold border border-amber-200 transition flex items-center gap-1.5"
+            class="px-3.5 py-2 rounded-2xl bg-emerald-50 hover:bg-emerald-100 active:scale-95 text-emerald-800 text-xs font-bold border border-emerald-200 transition flex items-center gap-1.5"
             title="เปิดโฟลเดอร์ต้นฉบับบน Google Drive"
           >
-            <i class="fa-solid fa-folder-open text-amber-500"></i>
+            <i class="fa-solid fa-folder-open text-emerald-600"></i>
             <span class="hidden md:inline">Drive</span>
           </a>
         </div>
@@ -632,15 +765,15 @@
               type="button"
               onclick="setGridColumns(3)"
               id="colBtn3"
-              class="px-2.5 py-1 rounded-xl bg-rose-500 text-white font-bold shadow-xs transition cursor-pointer"
-              title="3 คอลัมน์ (แนะนำ)"
+              class="px-2.5 py-1 rounded-xl hover:bg-white/80 hover:text-rose-700 transition cursor-pointer"
+              title="3 คอลัมน์"
             >3</button>
             <button
               type="button"
               onclick="setGridColumns(4)"
               id="colBtn4"
-              class="px-2.5 py-1 rounded-xl hover:bg-white/80 hover:text-rose-700 transition cursor-pointer"
-              title="4 คอลัมน์"
+              class="px-2.5 py-1 rounded-xl bg-rose-500 text-white font-bold shadow-xs transition cursor-pointer"
+              title="4 คอลัมน์ (แนะนำ)"
             >4</button>
           </div>
         </div>
@@ -700,29 +833,59 @@
   </main>
 
   <!-- ============================================================ -->
-  <!-- 🎬 FULLSCREEN SLIDESHOW MODAL (โหมดสไลด์โชว์ Cute Cozy Winter Christmas) -->
+  <!-- 🎬 FULLSCREEN SLIDESHOW MODAL (World-Class Gala Event Wall — 24/7 Kiosk Ready) -->
   <!-- ============================================================ -->
   <div
     id="slideshowModal"
-    class="fixed inset-0 z-50 bg-gradient-to-br from-[#231426] via-[#1c1a2e] to-[#122624] text-white flex flex-col justify-between hidden select-none overflow-hidden"
+    class="fixed inset-0 z-50 ss-cinema-bg text-white flex flex-col justify-between hidden select-none overflow-hidden"
     tabindex="-1"
   >
-    <!-- Background Ambient Glow (Blurred real-time image) -->
+    <!-- Background Ambient Glow (Optimized soft glow layer) -->
     <div class="absolute inset-0 overflow-hidden pointer-events-none">
       <img
         id="ssAmbientBg"
         src=""
         alt=""
-        class="w-full h-full object-cover blur-3xl opacity-35 scale-125 transition-all duration-1000 ease-in-out"
+        class="w-full h-full object-cover blur-2xl opacity-30 scale-115 transition-opacity duration-1000 ease-in-out"
       />
-      <div class="absolute inset-0 bg-[#1c1222]/55"></div>
+      <div class="absolute inset-0 bg-[#140712]/62"></div>
     </div>
 
-    <!-- Snowflakes Layer inside Slideshow -->
+    <!-- Overhead Gala Light Cones + Proscenium Broadcast Frame -->
+    <div class="absolute inset-0 overflow-hidden pointer-events-none z-[4]" aria-hidden="true">
+      <div class="ss-overhead-beam left-[8%]" style="--beam-dur: 10s; --beam-delay: 0s;"></div>
+      <div class="ss-overhead-beam right-[8%]" style="--beam-dur: 11.5s; --beam-delay: -4.5s;"></div>
+      <div class="hidden sm:block absolute inset-3 rounded-[1.5rem] border border-amber-300/18">
+        <div class="absolute -top-px left-1/2 -translate-x-1/2 w-52 h-[2px] bg-gradient-to-r from-transparent via-amber-300/70 to-transparent"></div>
+      </div>
+    </div>
+
+    <!-- Snowflakes & Gold Dust Layer inside Slideshow -->
     <div id="ssSnowflakes" class="absolute inset-0 pointer-events-none z-10 overflow-hidden" aria-hidden="true"></div>
 
-    <!-- Fireworks Celebration Canvas (when a new attendee registers) -->
+    <!-- Golden Camera Flash Layer on New Photo Arrival -->
+    <div
+      id="ssRevealFlash"
+      class="hidden absolute inset-0 z-[24] pointer-events-none"
+      style="background: radial-gradient(circle at 50% 45%, rgba(255, 251, 235, 0.78) 0%, rgba(253, 224, 71, 0.28) 40%, transparent 72%);"
+      aria-hidden="true"
+    ></div>
+
+    <!-- Fireworks Celebration Canvas (when a new attendee registers or new photo arrives) -->
     <canvas id="ssFireworksCanvas" class="hidden absolute inset-0 w-full h-full pointer-events-none z-[25]" aria-hidden="true"></canvas>
+
+    <!-- Always-Visible Minimal Broadcast Live Corner Clock (Clean HUD when controls auto-hide) -->
+    <div
+      id="ssCornerHud"
+      class="hidden sm:flex items-center gap-2 px-3 py-1 rounded-full bg-black/55 border border-amber-300/35 text-[11px] font-bold text-amber-100 shadow-lg absolute top-4 left-5 z-[18] pointer-events-none"
+    >
+      <span class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></span>
+      <span class="tracking-wider text-amber-200">LIVE</span>
+      <span class="text-white/30">•</span>
+      <span id="ssLiveClockText" class="font-display tracking-widest">00:00</span>
+      <span class="text-white/30">•</span>
+      <span id="ssHudPhotoCount" class="text-emerald-200">0 ภาพ</span>
+    </div>
 
     <!-- Flying Santa Sleigh Layer -->
     <div id="ssSantaFlyLayer" class="hidden absolute top-14 left-0 z-[26] pointer-events-none select-none flex items-center gap-1.5 drop-shadow-[0_6px_14px_rgba(253,224,71,0.45)]" aria-hidden="true">
@@ -763,19 +926,19 @@
       </svg>
     </div>
 
-    <!-- Top Floating Bar (Header) -->
-    <div id="ssTopBar" class="relative z-20 flex items-center justify-between px-4 sm:px-6 py-3 bg-gradient-to-b from-[#1e1021]/90 via-[#1e1021]/45 to-transparent transition-opacity duration-300">
+    <!-- Top Floating Bar (Header — Auto-hides cleanly when mouse is idle) -->
+    <div id="ssTopBar" class="relative z-20 flex items-center justify-between px-4 sm:px-6 py-3 bg-gradient-to-b from-[#1a0918]/92 via-[#1a0918]/50 to-transparent transition-opacity duration-300">
       <!-- Left: Logo & Event Title -->
       <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-2xl p-0.5 bg-gradient-to-tr from-rose-400 via-amber-200 to-emerald-400 shadow flex items-center justify-center overflow-hidden">
+        <div class="w-10 h-10 rounded-2xl p-0.5 bg-gradient-to-tr from-amber-300 via-rose-400 to-emerald-400 shadow flex items-center justify-center overflow-hidden">
           <div class="w-full h-full bg-white rounded-[14px] overflow-hidden">
             <img src="assets/party-logo.jpg" alt="Logo" class="w-full h-full object-cover rounded-[14px]" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://cmparty.vercel.app/assets/party-logo.jpg';}" />
           </div>
         </div>
         <div>
-          <span class="font-extrabold text-xs sm:text-sm text-rose-100 tracking-wide drop-shadow">CM PARTY 2026</span>
-          <span class="hidden sm:inline-block text-[10px] bg-rose-500/30 text-rose-100 px-2.5 py-0.5 rounded-full ml-2 border border-rose-300/40 font-bold">
-            🎄 SLIDESHOW
+          <span class="font-extrabold text-xs sm:text-sm text-amber-100 tracking-wider drop-shadow">CM PARTY 2026</span>
+          <span class="hidden sm:inline-block text-[10px] bg-amber-400/20 text-amber-200 px-2.5 py-0.5 rounded-full ml-2 border border-amber-300/45 font-bold">
+            ✦ GALA WALL
           </span>
         </div>
       </div>
@@ -783,8 +946,8 @@
       <!-- Center: Counter & Progress Timer -->
       <div class="flex flex-col items-center gap-1.5">
         <div class="flex items-center gap-2">
-          <span id="ssCounter" class="text-xs font-extrabold px-3 py-0.5 rounded-full bg-gradient-to-r from-rose-400 to-pink-500 text-white shadow-md border border-white/40">
-            1 / 1
+          <span id="ssCounter" class="text-xs font-extrabold px-3 py-0.5 rounded-full bg-gradient-to-r from-rose-500 to-amber-500 text-white shadow-md border border-amber-200/60">
+            0 / 0
           </span>
           <span id="ssStatusBadge" class="text-[11px] font-bold text-emerald-300 flex items-center gap-1.5">
             <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
@@ -795,21 +958,33 @@
             <span id="ssLiveSyncText">อัปเดตอัตโนมัติ</span>
           </span>
         </div>
-        <!-- Progress Bar for Next Slide -->
-        <div class="w-32 sm:w-48 h-1.5 bg-white/20 rounded-full overflow-hidden">
-          <div id="ssProgressBar" class="h-full bg-gradient-to-r from-rose-400 via-pink-300 to-emerald-400 w-0 transition-all duration-100 ease-linear rounded-full"></div>
+        <!-- GPU-Accelerated Progress Bar (scaleX) -->
+        <div class="w-36 sm:w-52 h-1.5 bg-white/20 rounded-full overflow-hidden">
+          <div id="ssProgressBar" class="w-full h-full bg-gradient-to-r from-amber-300 via-rose-400 to-emerald-400 rounded-full"></div>
         </div>
       </div>
 
       <!-- Right: Action Buttons & Settings Drawer Toggle -->
       <div class="flex items-center gap-1.5 sm:gap-2">
+        <!-- Layout Mode Cycle Button (Auto Mix / Single / 3-Photo Collage) -->
+        <button
+          type="button"
+          id="ssLayoutBtn"
+          onclick="cycleSlideshowLayoutMode(); event.stopPropagation();"
+          class="px-2.5 py-1.5 rounded-2xl bg-amber-400/20 hover:bg-amber-400/35 text-amber-200 text-xs font-bold border border-amber-300/45 transition flex items-center gap-1.5 cursor-pointer"
+          title="สลับรูปแบบการฉาย: สลับอัตโนมัติ / ภาพเดี่ยว / คอลลาจ 3 ภาพ (M)"
+        >
+          <i class="fa-solid fa-table-columns text-xs"></i>
+          <span id="ssLayoutBtnText" class="hidden lg:inline">Auto Mix</span>
+        </button>
+
         <!-- Sound Effects Toggle Button -->
         <button
           type="button"
           id="ssSoundBtn"
           onclick="toggleSlideshowSoundButton(); event.stopPropagation();"
           class="w-9 h-9 rounded-2xl bg-amber-400/20 hover:bg-amber-400/35 text-amber-200 flex items-center justify-center transition border border-amber-300/40 cursor-pointer"
-          title="เปิด/ปิดเสียงกระดิ่งและพลุ (Sound FX)"
+          title="เปิด/ปิดเสียงกระดิ่งและพลุ (S)"
         >
           <i id="ssSoundIcon" class="fa-solid fa-volume-high text-xs"></i>
         </button>
@@ -828,18 +1003,28 @@
         <!-- Settings Pop-up Toggle -->
         <button
           type="button"
-          onclick="toggleSlideshowSettings()"
+          onclick="toggleSlideshowSettings(); event.stopPropagation();"
           class="px-3 py-1.5 rounded-2xl bg-white/15 hover:bg-white/25 text-rose-100 text-xs font-bold border border-white/25 transition flex items-center gap-1.5 cursor-pointer shadow"
           title="ปรับแต่งลูกเล่นสไลด์โชว์"
         >
-          <i class="fa-solid fa-sliders text-xs text-rose-300"></i>
-          <span class="hidden md:inline">ปรับแต่งลูกเล่น</span>
+          <i class="fa-solid fa-sliders text-xs text-amber-300"></i>
+          <span class="hidden md:inline">ปรับแต่ง</span>
+        </button>
+
+        <!-- Shortcut Help Button -->
+        <button
+          type="button"
+          onclick="toggleSlideshowShortcutHelp(); event.stopPropagation();"
+          class="w-9 h-9 rounded-2xl bg-white/15 hover:bg-white/25 text-amber-200 flex items-center justify-center transition border border-white/25 cursor-pointer"
+          title="คีย์ลัดควบคุมหน้าจอ (H หรือ ?)"
+        >
+          <i class="fa-regular fa-keyboard text-xs"></i>
         </button>
 
         <!-- Fullscreen Button -->
         <button
           type="button"
-          onclick="toggleFullscreen()"
+          onclick="toggleFullscreen(); event.stopPropagation();"
           class="w-9 h-9 rounded-2xl bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition border border-white/25 cursor-pointer"
           title="เปิด/ปิด เต็มจอ (F)"
         >
@@ -849,7 +1034,7 @@
         <!-- Close Slideshow -->
         <button
           type="button"
-          onclick="closeSlideshowModal()"
+          onclick="closeSlideshowModal(); event.stopPropagation();"
           class="w-9 h-9 rounded-2xl bg-rose-500/85 hover:bg-rose-500 text-white flex items-center justify-center transition border border-rose-200/50 cursor-pointer shadow"
           title="ออกจากสไลด์โชว์ (ESC)"
         >
@@ -859,7 +1044,7 @@
     </div>
 
     <!-- Main Stage (Active Slide) -->
-    <div id="ssStage" class="relative z-10 flex-1 flex items-center justify-center overflow-hidden p-2 sm:p-8" onclick="handleStageClick()">
+    <div id="ssStage" class="relative z-10 flex-1 flex items-center justify-center overflow-hidden p-2 sm:p-6" onclick="handleStageClick()">
       <!-- Top-Corner Delicate Hanging Fairy Lights SVG (Slideshow Cinema Atmosphere) -->
       <svg viewBox="0 0 220 90" class="hidden sm:block absolute top-0 left-0 w-44 h-20 pointer-events-none opacity-80 z-20" aria-hidden="true">
         <path d="M0,12 Q80,45 180,0" fill="none" stroke="#197a56" stroke-width="3" stroke-linecap="round"/>
@@ -871,11 +1056,12 @@
         <circle cx="42" cy="24" r="4" fill="#fde047"/><circle cx="96" cy="26" r="4.5" fill="#fb7185"/>
         <circle cx="144" cy="14" r="4" fill="#34d399"/>
       </svg>
-      <!-- Prev & Next Arrows (hover reveal) -->
+
+      <!-- Prev & Next Arrows (Auto-hides cleanly when mouse is idle) -->
       <button
         type="button"
         onclick="prevSlide(); event.stopPropagation();"
-        class="absolute left-3 sm:left-6 z-30 w-12 h-12 rounded-full bg-white/15 hover:bg-rose-400 hover:text-white text-white border-2 border-white/30 backdrop-blur-md flex items-center justify-center transition shadow-2xl cursor-pointer active:scale-90"
+        class="ss-nav-arrow absolute left-3 sm:left-6 z-30 w-12 h-12 rounded-full bg-white/15 hover:bg-rose-400 hover:text-white text-white border-2 border-amber-200/40 backdrop-blur-md flex items-center justify-center transition-all duration-300 shadow-2xl cursor-pointer active:scale-90"
         title="ภาพก่อนหน้า (ลูกศรซ้าย)"
       >
         <i class="fa-solid fa-chevron-left text-lg"></i>
@@ -884,7 +1070,7 @@
       <button
         type="button"
         onclick="nextSlide(); event.stopPropagation();"
-        class="absolute right-3 sm:right-6 z-30 w-12 h-12 rounded-full bg-white/15 hover:bg-rose-400 hover:text-white text-white border-2 border-white/30 backdrop-blur-md flex items-center justify-center transition shadow-2xl cursor-pointer active:scale-90"
+        class="ss-nav-arrow absolute right-3 sm:right-6 z-30 w-12 h-12 rounded-full bg-white/15 hover:bg-rose-400 hover:text-white text-white border-2 border-amber-200/40 backdrop-blur-md flex items-center justify-center transition-all duration-300 shadow-2xl cursor-pointer active:scale-90"
         title="ภาพถัดไป (ลูกศรขวา)"
       >
         <i class="fa-solid fa-chevron-right text-lg"></i>
@@ -893,19 +1079,38 @@
       <!-- New Photo Celebration Badge -->
       <div
         id="ssNewPhotoBadge"
-        class="hidden absolute top-4 left-1/2 -translate-x-1/2 z-30 px-4 py-1.5 rounded-full bg-gradient-to-r from-rose-500 via-pink-500 to-emerald-500 text-white text-xs sm:text-sm font-bold shadow-[0_0_25px_rgba(244,63,94,0.65)] border-2 border-white/80 flex items-center gap-2 pointer-events-none"
+        class="hidden absolute top-3 left-1/2 -translate-x-1/2 z-30 px-4 py-1.5 rounded-full bg-gradient-to-r from-amber-400 via-rose-500 to-pink-500 text-white text-xs sm:text-sm font-extrabold shadow-[0_0_30px_rgba(251,191,36,0.65)] border-2 border-white/85 flex items-center gap-2 pointer-events-none"
       >
-        <span>🎁</span>
-        <span id="ssNewPhotoBadgeText">ภาพใหม่เพิ่งอัปโหลด!</span>
+        <span>📸</span>
+        <span id="ssNewPhotoBadgeText">ภาพใหม่เพิ่งอัปโหลดสด!</span>
         <span>✨</span>
       </div>
 
-      <!-- Corner QR Code Card (สแกนลงทะเบียนเข้างาน & ขึ้นจอสไลด์โชว์) -->
+      <!-- Live Wish / VIP Guest Arrival Spotlight Ribbon (Readable from 20m away!) -->
+      <div
+        id="ssEventSpotlightBanner"
+        class="hidden absolute top-3 left-1/2 -translate-x-1/2 z-[32] max-w-[88vw] sm:max-w-2xl px-4 py-2 rounded-3xl bg-[#1a0a18]/92 border-2 border-amber-300/80 shadow-[0_14px_45px_rgba(0,0,0,0.72)] flex items-center gap-3 pointer-events-none"
+      >
+        <img
+          id="ssSpotlightAvatar"
+          src="assets/default-avatar.svg"
+          alt=""
+          referrerpolicy="no-referrer"
+          class="w-11 h-11 rounded-full object-cover border-2 border-amber-300 shrink-0 bg-rose-100"
+        />
+        <div class="min-w-0 text-left">
+          <p id="ssSpotlightTag" class="text-[11px] font-extrabold text-amber-300 tracking-wide uppercase truncate">✦ คำอวยพรสดจากห้องแชท LINE</p>
+          <p id="ssSpotlightBody" class="text-sm sm:text-base font-bold text-white leading-snug break-words line-clamp-2">-</p>
+        </div>
+      </div>
+
+      <!-- Corner Royal QR Code Card (สแกนลงทะเบียน / ส่งรูป / อวยพรขึ้นจอสด) -->
       <div
         id="ssQrBadgeCard"
-        class="hidden md:flex flex-col items-center gap-1 p-2 rounded-2xl bg-white/90 backdrop-blur-md border-2 border-amber-300 shadow-2xl absolute bottom-3 left-3 z-20 transition-all duration-300"
-        title="สแกน QR Code เพื่อลงทะเบียนเข้างาน CM Party 2026"
+        class="ss-qr-gala-card hidden md:flex flex-col items-center gap-1 p-2.5 rounded-2xl bg-white/95 border-2 border-amber-300 absolute bottom-3 left-4 z-20 transition-all duration-300"
+        title="สแกน QR Code เพื่อลงทะเบียนเข้างาน ส่งรูป และอวยพรขึ้นจอ"
       >
+        <span class="px-2 py-0.5 rounded-full bg-gradient-to-r from-rose-500 to-amber-500 text-white text-[10px] font-extrabold tracking-wide">✦ JOIN LIVE ✦</span>
         <img
           id="ssQrBadgeImg"
           src="assets/qr-register.svg"
@@ -913,13 +1118,14 @@
           class="w-20 h-20 rounded-xl border border-rose-200 bg-white"
           onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://cmparty.vercel.app/assets/qr-register.svg';}"
         />
-        <span class="text-xs font-extrabold text-rose-700 leading-tight text-center">สแกนลงทะเบียน</span>
-        <span class="text-[11px] font-semibold text-emerald-700 leading-tight text-center">ขึ้นจอ + ลุ้นรางวัล 🎁</span>
+        <span class="text-xs font-extrabold text-rose-700 leading-tight text-center">สแกนส่งรูป &amp; อวยพร</span>
+        <span class="text-[11px] font-bold text-emerald-700 leading-tight text-center">ขึ้นจอสด + ลุ้นรางวัล 🎁</span>
       </div>
 
-      <!-- Center Slide Image Display with Fixed Auto-Fit Party Stage Frame -->
+      <!-- Center Slide Image Display with Fixed Auto-Fit Gala Stage Frame -->
       <div class="w-full h-full flex items-center justify-center py-1">
-        <div id="ssStageScreenFrame" class="ss-stage-screen-frame relative w-[92vw] max-w-5xl h-[65vh] sm:h-[69vh] flex items-center justify-center transition-all duration-500">
+        <div id="ssStageScreenFrame" class="ss-stage-screen-frame relative w-[92vw] max-w-5xl 2xl:max-w-6xl h-[65vh] sm:h-[69vh] flex items-center justify-center transition-all duration-500">
+          <div class="ss-sheen-layer" aria-hidden="true"></div>
           <!-- Cute Christmas Corner Garlands, Bow & Bells on Stage Frame -->
           <div id="ssFrameBowDecor" class="pointer-events-none select-none">
             <!-- Top-Left Holly & Gold Bell -->
@@ -940,21 +1146,62 @@
               <circle cx="32" cy="31" r="4.5" fill="#fde047" stroke="#ffffff" stroke-width="1.2"/>
             </svg>
           </div>
-          <div id="ssImageContainer" class="relative w-full h-full flex items-center justify-center overflow-hidden rounded-2xl bg-black/60">
-            <!-- Blurred Pillar-Fill Background for Portrait/Landscape Auto-Fit -->
+
+          <!-- 1) Single Hero Photo Mode Container -->
+          <div id="ssImageContainer" class="relative w-full h-full flex items-center justify-center overflow-hidden rounded-2xl bg-[#10060f]">
+            <!-- Soft Pillar-Fill Background (GPU-friendly opacity, no double heavy blur) -->
             <img
               id="ssStageFrameBlurBg"
               src=""
               alt=""
               aria-hidden="true"
-              class="absolute inset-0 w-full h-full object-cover blur-2xl scale-110 opacity-55 brightness-75 pointer-events-none select-none transition-all duration-700"
+              class="absolute inset-0 w-full h-full object-cover blur-xl scale-110 opacity-45 brightness-75 pointer-events-none select-none transition-opacity duration-500"
             />
             <img
               id="ssMainImage"
               src=""
               alt="Slideshow"
-              class="relative z-10 max-w-full max-h-full w-auto h-auto object-contain rounded-xl shadow-[0_18px_50px_rgba(0,0,0,0.65)] select-none transition-all duration-700"
+              class="relative z-10 max-w-full max-h-full w-auto h-auto object-contain rounded-xl shadow-[0_18px_55px_rgba(0,0,0,0.72)] select-none transition-opacity duration-300"
             />
+          </div>
+
+          <!-- 2) Dynamic 3-Photo Gala Collage Mode Container -->
+          <div id="ssCollageContainer" class="hidden relative w-full h-full grid grid-cols-1 md:grid-cols-3 gap-2.5 p-2.5 rounded-2xl bg-[#10060f]/95 overflow-hidden">
+            <div class="ss-collage-tile md:col-span-2 h-full flex items-center justify-center">
+              <img id="ssCollageImg0" src="" alt="Highlight 1" class="w-full h-full object-cover transition-opacity duration-500" />
+              <span class="absolute bottom-2 left-2.5 px-2.5 py-0.5 rounded-full bg-black/65 border border-amber-300/50 text-[11px] font-bold text-amber-200">✦ HIGHLIGHT</span>
+            </div>
+            <div class="hidden md:grid grid-rows-2 gap-2.5 h-full">
+              <div class="ss-collage-tile h-full">
+                <img id="ssCollageImg1" src="" alt="Highlight 2" class="w-full h-full object-cover transition-opacity duration-500" />
+              </div>
+              <div class="ss-collage-tile h-full">
+                <img id="ssCollageImg2" src="" alt="Highlight 3" class="w-full h-full object-cover transition-opacity duration-500" />
+              </div>
+            </div>
+          </div>
+
+          <!-- 3) Gala Welcome Standby Screen (Shown automatically when folder has 0 photos yet so Kiosk can run from minute 1!) -->
+          <div id="ssEmptyStandbyContainer" class="hidden relative w-full h-full flex flex-col items-center justify-center text-center p-6 rounded-2xl bg-gradient-to-br from-[#1d0818] via-[#150c1f] to-[#0c1f1a] space-y-4">
+            <span class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-amber-400/20 border border-amber-300/60 text-amber-200 text-xs sm:text-sm font-extrabold tracking-widest uppercase">
+              <span>✦</span>
+              <span>CM PARTY 2026 • LIVE PHOTO WALL</span>
+              <span>✦</span>
+            </span>
+            <h2 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-amber-100 leading-normal drop-shadow">
+              ส่งภาพความประทับใจขึ้นจอใหญ่ได้เลย! 📸✨
+            </h2>
+            <div class="p-3 rounded-3xl bg-white shadow-2xl border-4 border-amber-300">
+              <img
+                src="assets/qr-register.svg"
+                alt="QR Code"
+                class="w-32 h-32 sm:w-40 sm:h-40 rounded-xl"
+                onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='https://cmparty.vercel.app/assets/qr-register.svg';}"
+              />
+            </div>
+            <p class="text-xs sm:text-base text-rose-100/90 max-w-xl leading-relaxed font-semibold">
+              สแกนลงทะเบียนเข้างาน แล้วส่งรูปถ่ายหรือพิมพ์ <span class="text-amber-300 font-extrabold">"อวยพร"</span> เข้าแชทบอท LINE — ภาพแรกจะขึ้นฉายบนเวทีนี้ทันทีโดยอัตโนมัติ 🎄🎁
+            </p>
           </div>
         </div>
       </div>
@@ -1092,11 +1339,26 @@
           onchange="changeSlideshowEffect(this.value)"
           class="w-full px-3 py-2 rounded-2xl bg-white/10 border border-rose-200/30 text-white font-medium focus:outline-none focus:border-rose-300 cursor-pointer"
         >
-          <option value="kenburns" class="bg-[#241528] text-white" selected>🎬 Ken Burns (ซูมภาพยนตร์ นุ่มนวล แนะนำ)</option>
+          <option value="auto" class="bg-[#241528] text-white" selected>🌟 Gala Showcase (สุ่มลูกเล่นอัตโนมัติ แนะนำ)</option>
+          <option value="kenburns" class="bg-[#241528] text-white">🎬 Ken Burns (ซูมภาพยนตร์ นุ่มนวล)</option>
           <option value="fade" class="bg-[#241528] text-white">✨ Crossfade (เฟดละมุน)</option>
-          <option value="zoom" class="bg-[#241528] text-white">🔍 Zoom In & Out (ซูมมิติเข้า-ออก)</option>
+          <option value="zoom" class="bg-[#241528] text-white">🔍 Zoom In &amp; Out (ซูมมิติเข้า-ออก)</option>
           <option value="slide" class="bg-[#241528] text-white">↔️ Slide Horizontal (สไลด์ด้านข้าง)</option>
           <option value="flip" class="bg-[#241528] text-white">🔄 3D Flip (หมุน 3 มิติ)</option>
+        </select>
+      </div>
+
+      <!-- 1.5 รูปแบบเลย์เอาต์การฉาย -->
+      <div class="space-y-1.5">
+        <label class="font-semibold text-rose-100 block">รูปแบบจอฉาย (Layout Mode):</label>
+        <select
+          id="ssLayoutSelect"
+          onchange="setSlideshowLayoutMode(this.value)"
+          class="w-full px-3 py-2 rounded-2xl bg-white/10 border border-amber-200/35 text-amber-100 font-medium focus:outline-none focus:border-amber-300 cursor-pointer"
+        >
+          <option value="mix" class="bg-[#241528] text-white" selected>✨ Auto Mix (สลับ 1 ภาพใหญ่ &amp; คอลลาจ 3 ภาพ)</option>
+          <option value="single" class="bg-[#241528] text-white">🖼️ Single Hero (1 ภาพใหญ่เต็มตา)</option>
+          <option value="collage" class="bg-[#241528] text-white">🧩 3-Photo Gala Collage (คอลลาจ 3 ภาพตลอด)</option>
         </select>
       </div>
 
@@ -1251,7 +1513,40 @@
       </div>
 
       <div class="pt-2 text-center text-[10px] text-rose-200/75 border-t border-white/15">
-        กด <kbd class="px-1.5 py-0.5 rounded bg-white/20 text-white font-mono">Space</kbd> เล่น/หยุด, <kbd class="px-1.5 py-0.5 rounded bg-white/20 text-white font-mono">R</kbd> เช็คภาพใหม่, <kbd class="px-1.5 py-0.5 rounded bg-white/20 text-white font-mono">F</kbd> เต็มจอ
+        กด <kbd class="px-1.5 py-0.5 rounded bg-white/20 text-white font-mono">Space</kbd> เล่น/หยุด, <kbd class="px-1.5 py-0.5 rounded bg-white/20 text-white font-mono">M</kbd> สลับคอลลาจ, <kbd class="px-1.5 py-0.5 rounded bg-white/20 text-white font-mono">F</kbd> เต็มจอ, <kbd class="px-1.5 py-0.5 rounded bg-white/20 text-white font-mono">H</kbd> คีย์ลัด
+      </div>
+    </div>
+
+    <!-- Slideshow Shortcut Help Overlay (H / ?) -->
+    <div
+      id="ssShortcutModal"
+      onclick="if (event.target === this) toggleSlideshowShortcutHelp(false)"
+      class="hidden fixed inset-0 z-[55] items-center justify-center bg-black/80 p-4"
+    >
+      <div class="w-full max-w-md rounded-3xl bg-[#1a0a18]/95 border-2 border-amber-300/70 p-6 shadow-2xl space-y-4">
+        <div class="flex items-center justify-between gap-2">
+          <h3 class="text-lg font-extrabold text-amber-200 flex items-center gap-2">
+            <i class="fa-regular fa-keyboard"></i>
+            <span>คีย์ลัดควบคุมจอแกลเลอรี (Kiosk)</span>
+          </h3>
+          <button
+            type="button"
+            onclick="toggleSlideshowShortcutHelp(false)"
+            class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center cursor-pointer"
+          >
+            <i class="fa-solid fa-xmark text-sm"></i>
+          </button>
+        </div>
+        <div class="space-y-2 text-xs sm:text-sm text-rose-100">
+          <div class="flex items-center justify-between py-1.5 border-b border-white/10"><span>เล่น / หยุดชั่วคราว</span><kbd class="px-2.5 py-0.5 rounded-lg bg-white/15 border border-white/25 font-bold text-amber-200">Space</kbd></div>
+          <div class="flex items-center justify-between py-1.5 border-b border-white/10"><span>ภาพก่อนหน้า / ภาพถัดไป</span><kbd class="px-2.5 py-0.5 rounded-lg bg-white/15 border border-white/25 font-bold text-amber-200">← / →</kbd></div>
+          <div class="flex items-center justify-between py-1.5 border-b border-white/10"><span>สลับโหมด Auto Mix / เดี่ยว / คอลลาจ 3 ภาพ</span><kbd class="px-2.5 py-0.5 rounded-lg bg-white/15 border border-white/25 font-bold text-amber-200">M</kbd></div>
+          <div class="flex items-center justify-between py-1.5 border-b border-white/10"><span>เปิด / ปิด เต็มจอ</span><kbd class="px-2.5 py-0.5 rounded-lg bg-white/15 border border-white/25 font-bold text-amber-200">F</kbd></div>
+          <div class="flex items-center justify-between py-1.5 border-b border-white/10"><span>เปิด / ปิด เสียงกระดิ่งและพลุ</span><kbd class="px-2.5 py-0.5 rounded-lg bg-white/15 border border-white/25 font-bold text-amber-200">S</kbd></div>
+          <div class="flex items-center justify-between py-1.5 border-b border-white/10"><span>จุดพลุฉลองบนจอทันที</span><kbd class="px-2.5 py-0.5 rounded-lg bg-white/15 border border-white/25 font-bold text-amber-200">W</kbd></div>
+          <div class="flex items-center justify-between py-1.5 border-b border-white/10"><span>เช็คภาพใหม่เดี๋ยวนี้</span><kbd class="px-2.5 py-0.5 rounded-lg bg-white/15 border border-white/25 font-bold text-amber-200">R</kbd></div>
+          <div class="flex items-center justify-between py-1.5"><span>เปิด / ปิด หน้าต่างคีย์ลัดนี้</span><kbd class="px-2.5 py-0.5 rounded-lg bg-white/15 border border-white/25 font-bold text-amber-200">H / ?</kbd></div>
+        </div>
       </div>
     </div>
   </div>
@@ -1462,14 +1757,21 @@
     let filteredImages = [];
     let currentLightboxIndex = -1;
     let currentZoomLevel = 1.0;
-    let currentGridColumns = 3;
+    let currentGridColumns = 4;
 
-    // สถานะระบบสไลด์โชว์ (Slideshow State)
+    // สถานะระบบสไลด์โชว์ (World-Class Kiosk Slideshow State)
     let slideshowIndex = 0;
     let isSlideshowActive = false;
     let isSlideshowPlaying = true;
     let slideshowSpeedMs = 5000;
-    let slideshowEffect = 'kenburns'; // 'kenburns' | 'fade' | 'zoom' | 'slide' | 'flip'
+    let slideshowEffect = 'auto'; // 'auto' | 'kenburns' | 'fade' | 'zoom' | 'slide' | 'flip'
+    let slideshowLayoutMode = 'mix'; // 'mix' | 'single' | 'collage'
+    let ssSlideStepCount = 0;
+    let ssSlideLoadSeq = 0;
+    let ssLiveClockTimer = null;
+    let ssSpotlightTimer = null;
+    let ssFlashTimer = null;
+    let ssResizeTimer = null;
     let isShuffle = false;
     let showAmbientGlow = true;
     let showSlideshowSnow = true;
@@ -1482,7 +1784,9 @@
     let santaFlyInitTimer = null;
     let ssAudioCtx = null;
 
-    // สถานะระบบพลุเฉลิมฉลอง (Fireworks State)
+    // สถานะระบบพลุเฉลิมฉลอง (Fireworks State — cached glow sprites for 60fps all night)
+    const ssGlowSprites = {};
+    const SS_GALA_FX_COLORS = ['#fef08a', '#fbbf24', '#f59e0b', '#fffbeb', '#fb7185', '#f43f5e', '#34d399'];
     let fwAnimFrameId = null;
     let fwRockets = [];
     let fwParticles = [];
@@ -1559,42 +1863,244 @@
     let lastGallerySyncAt = 0;
     let newPhotoBadgeTimer = null;
 
-    // สร้างหิมะตกบนหน้าหลัก
+    // สร้างหิมะตกและละอองดาวทองบนหน้าหลัก (แก้บั๊ก fa-sparkle ที่เป็น Pro icon)
     function createSnowflakes() {
       const container = document.getElementById('snowflakesContainer');
       if (!container) return;
       container.innerHTML = '';
-      const icons = ['fa-snowflake', 'fa-snowflake', 'fa-star', 'fa-sparkle'];
-      const count = window.innerWidth < 640 ? 18 : 36;
+      const count = window.innerWidth < 640 ? 18 : 34;
 
       for (let i = 0; i < count; i++) {
         const snowflake = document.createElement('i');
-        const iconClass = icons[Math.floor(Math.random() * icons.length)];
-        snowflake.className = `fa-regular ${iconClass} snowflake`;
+        const isStar = (i % 3 === 0);
+        snowflake.className = isStar
+          ? 'fa-solid fa-star snowflake snowflake-gold'
+          : 'fa-regular fa-snowflake snowflake';
         snowflake.style.left = Math.random() * 100 + 'vw';
-        snowflake.style.animationDuration = Math.random() * 5 + 6 + 's';
-        snowflake.style.animationDelay = Math.random() * 5 + 's';
-        snowflake.style.fontSize = Math.random() * 12 + 8 + 'px';
-        snowflake.style.opacity = (Math.random() * 0.6 + 0.2).toString();
+        snowflake.style.animationDuration = (Math.random() * 5 + 6.5) + 's';
+        snowflake.style.animationDelay = (Math.random() * 5) + 's';
+        snowflake.style.fontSize = (isStar ? (Math.random() * 6 + 6) : (Math.random() * 10 + 8)) + 'px';
+        snowflake.style.opacity = (Math.random() * 0.55 + 0.25).toString();
         container.appendChild(snowflake);
       }
     }
 
-    // สร้างหิมะตกในหน้าต่างสไลด์โชว์
+    // สร้างหิมะตก + ละอองดาวทองในหน้าต่างสไลด์โชว์
     function createSlideshowSnowflakes() {
       const container = document.getElementById('ssSnowflakes');
       if (!container) return;
       container.innerHTML = '';
-      for (let i = 0; i < 24; i++) {
+      container.style.display = showSlideshowSnow ? 'block' : 'none';
+      const count = window.innerWidth < 640 ? 16 : 30;
+      for (let i = 0; i < count; i++) {
         const snowflake = document.createElement('i');
-        snowflake.className = 'fa-regular fa-snowflake snowflake';
+        const isGoldDust = (i % 3 === 0);
+        snowflake.className = isGoldDust
+          ? 'fa-solid fa-star snowflake snowflake-gold'
+          : 'fa-regular fa-snowflake snowflake';
         snowflake.style.left = Math.random() * 100 + 'vw';
-        snowflake.style.animationDuration = Math.random() * 4 + 7 + 's';
-        snowflake.style.animationDelay = Math.random() * 4 + 's';
-        snowflake.style.fontSize = Math.random() * 10 + 9 + 'px';
-        snowflake.style.opacity = (Math.random() * 0.5 + 0.2).toString();
+        snowflake.style.animationDuration = (Math.random() * 5 + 7.5) + 's';
+        snowflake.style.animationDelay = (Math.random() * 5) + 's';
+        snowflake.style.fontSize = (isGoldDust ? (Math.random() * 6 + 6) : (Math.random() * 9 + 8)) + 'px';
+        snowflake.style.opacity = (Math.random() * 0.5 + 0.22).toString();
         container.appendChild(snowflake);
       }
+    }
+
+    function updateSlideshowLiveClock() {
+      const clockEl = document.getElementById('ssLiveClockText');
+      if (clockEl) {
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, '0');
+        const mm = String(now.getMinutes()).padStart(2, '0');
+        clockEl.innerText = `${hh}:${mm}`;
+      }
+      const hudCount = document.getElementById('ssHudPhotoCount');
+      if (hudCount) {
+        const list = filteredImages.length > 0 ? filteredImages : allImages;
+        hudCount.innerText = `${list.length} ภาพ`;
+      }
+    }
+
+    function startSlideshowLiveClock() {
+      stopSlideshowLiveClock();
+      updateSlideshowLiveClock();
+      ssLiveClockTimer = setInterval(updateSlideshowLiveClock, 10000);
+    }
+
+    function stopSlideshowLiveClock() {
+      if (ssLiveClockTimer) {
+        clearInterval(ssLiveClockTimer);
+        ssLiveClockTimer = null;
+      }
+    }
+
+    function triggerSlideshowRevealFlash() {
+      const flashEl = document.getElementById('ssRevealFlash');
+      if (!flashEl || !isSlideshowActive) return;
+      if (ssFlashTimer) clearTimeout(ssFlashTimer);
+      flashEl.classList.remove('hidden', 'ss-flash-active');
+      void flashEl.offsetWidth;
+      flashEl.classList.add('ss-flash-active');
+      ssFlashTimer = setTimeout(() => {
+        flashEl.classList.add('hidden');
+        flashEl.classList.remove('ss-flash-active');
+      }, 600);
+    }
+
+    function showSlideshowEventSpotlight({ tag, body, avatarUrl, durationMs = 6800 } = {}) {
+      const banner = document.getElementById('ssEventSpotlightBanner');
+      const tagEl = document.getElementById('ssSpotlightTag');
+      const bodyEl = document.getElementById('ssSpotlightBody');
+      const avatarEl = document.getElementById('ssSpotlightAvatar');
+      if (!banner || !isSlideshowActive) return;
+
+      if (tagEl) tagEl.innerText = tag || '✦ CM PARTY 2026 LIVE';
+      if (bodyEl) bodyEl.innerText = body || '';
+      if (avatarEl) {
+        avatarEl.onerror = () => {
+          if (avatarEl.src.indexOf('default-avatar.svg') === -1) {
+            avatarEl.src = 'assets/default-avatar.svg';
+          }
+        };
+        avatarEl.src = (avatarUrl && /^https?:\/\//i.test(avatarUrl)) ? avatarUrl : 'assets/default-avatar.svg';
+      }
+
+      banner.classList.remove('hidden', 'ss-spotlight-pop');
+      void banner.offsetWidth;
+      banner.classList.add('ss-spotlight-pop');
+
+      if (ssSpotlightTimer) clearTimeout(ssSpotlightTimer);
+      ssSpotlightTimer = setTimeout(() => {
+        banner.classList.add('hidden');
+      }, durationMs);
+    }
+
+    function hideSlideshowEventSpotlight() {
+      if (ssSpotlightTimer) {
+        clearTimeout(ssSpotlightTimer);
+        ssSpotlightTimer = null;
+      }
+      const banner = document.getElementById('ssEventSpotlightBanner');
+      if (banner) banner.classList.add('hidden');
+    }
+
+    function formatCleanPhotoCaption(photo) {
+      const raw = String((photo && photo.name) || '').trim();
+      if (!raw || /^LINE_/i.test(raw) || /^IMG_\d/i.test(raw) || /^\d{8}_\d{6}/.test(raw)) {
+        return '✨ ภาพบรรยากาศความประทับใจ CM Party 2026';
+      }
+      return raw.replace(/\.(jpe?g|png|webp|gif|heic)$/i, '');
+    }
+
+    function preloadUpcomingSlides(list, currentIdx) {
+      if (!Array.isArray(list) || list.length <= 1) return;
+      const offsets = [1, 2, 3];
+      offsets.forEach(off => {
+        if (off >= list.length) return;
+        const target = list[(currentIdx + off) % list.length];
+        if (target && !target._resolvedUrl && !target._preloading) {
+          target._preloading = true;
+          resolveWorkingImageUrl(target).finally(() => {
+            target._preloading = false;
+          });
+        }
+      });
+    }
+
+    function updateSlideshowLayoutUI() {
+      const select = document.getElementById('ssLayoutSelect');
+      if (select) select.value = slideshowLayoutMode;
+      const btnText = document.getElementById('ssLayoutBtnText');
+      if (btnText) {
+        btnText.innerText = slideshowLayoutMode === 'mix'
+          ? 'Auto Mix'
+          : (slideshowLayoutMode === 'collage' ? 'Collage 3' : 'Single');
+      }
+    }
+
+    function setSlideshowLayoutMode(mode) {
+      if (mode !== 'mix' && mode !== 'single' && mode !== 'collage') return;
+      slideshowLayoutMode = mode;
+      updateSlideshowLayoutUI();
+      if (isSlideshowActive) {
+        updateSlideshowDisplay(false);
+      }
+    }
+
+    function cycleSlideshowLayoutMode() {
+      const order = ['mix', 'collage', 'single'];
+      const next = order[(order.indexOf(slideshowLayoutMode) + 1) % order.length];
+      setSlideshowLayoutMode(next);
+      if (typeof Swal !== 'undefined') {
+        const labels = {
+          mix: '✨ โหมด Auto Mix (สลับภาพเดี่ยว & คอลลาจ 3 ภาพ)',
+          collage: '🧩 โหมด Gala Collage (คอลลาจ 3 ภาพตลอด)',
+          single: '🖼️ โหมด Single Hero (1 ภาพใหญ่เต็มตา)'
+        };
+        Swal.fire({
+          toast: true,
+          position: 'top-end',
+          icon: 'info',
+          title: labels[next],
+          showConfirmButton: false,
+          timer: 1800
+        });
+      }
+    }
+
+    function toggleSlideshowShortcutHelp(forceState) {
+      const modal = document.getElementById('ssShortcutModal');
+      if (!modal) return;
+      const isOpen = !modal.classList.contains('hidden');
+      const nextOpen = (typeof forceState === 'boolean') ? forceState : !isOpen;
+      if (nextOpen) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+        resetSlideshowControlsActivity();
+      } else {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    async function copyKioskSlideshowUrl() {
+      const kioskUrl = new URL('gallery.html?slideshow=1', window.location.href).href;
+      try {
+        await navigator.clipboard.writeText(kioskUrl);
+        Swal.fire({
+          toast: true,
+          position: 'top-end',
+          icon: 'success',
+          title: 'คัดลอกลิงก์จอ Kiosk (เปิดแล้วฉายสไลด์โชว์ทันที) แล้ว!',
+          text: kioskUrl,
+          showConfirmButton: false,
+          timer: 2600
+        });
+      } catch (e) {
+        prompt('คัดลอกลิงก์จอ Kiosk:', kioskUrl);
+      }
+    }
+
+    function getSsGlowSprite(color) {
+      if (ssGlowSprites[color]) return ssGlowSprites[color];
+      const size = 36;
+      const half = size / 2;
+      const off = document.createElement('canvas');
+      off.width = size;
+      off.height = size;
+      const oCtx = off.getContext('2d');
+      if (oCtx) {
+        const grad = oCtx.createRadialGradient(half, half, 0, half, half, half);
+        grad.addColorStop(0, '#ffffff');
+        grad.addColorStop(0.28, color);
+        grad.addColorStop(0.65, color + '55');
+        grad.addColorStop(1, 'rgba(0,0,0,0)');
+        oCtx.fillStyle = grad;
+        oCtx.fillRect(0, 0, size, size);
+      }
+      ssGlowSprites[color] = off;
+      return off;
     }
 
     // แสดง Skeleton Placeholder ขณะกำลังโหลดรูป (Cute Pastel Polaroid Card)
@@ -1936,9 +2442,12 @@
 
     async function handleSlideshowLiveUpdate(newPhotos, prevSlideshowPhotoId) {
       const list = filteredImages.length > 0 ? filteredImages : allImages;
+      updateSlideshowLiveClock();
 
       if (list.length === 0) {
-        closeSlideshowModal();
+        // คงหน้า Gala Standby Screen ไว้แทนการปิดสไลด์โชว์ เพื่อให้เปิดจอ Kiosk ทิ้งไว้ได้ตลอดทั้งคืน
+        slideshowIndex = 0;
+        updateSlideshowDisplay(false);
         return;
       }
 
@@ -2083,12 +2592,17 @@
       card.onclick = () => openLightbox(index);
 
       const formattedSize = formatFileSize(img.size);
+      const isFreshPhoto = Boolean(img.timestamp && (Date.now() - Number(img.timestamp) < 15 * 60 * 1000));
+      const freshBadgeHtml = isFreshPhoto
+        ? `<span class="absolute top-2 left-2 z-10 px-2 py-0.5 rounded-full bg-gradient-to-r from-amber-400 to-rose-500 text-white text-[10px] font-extrabold border border-white shadow-md">✨ NEW</span>`
+        : '';
 
       card.innerHTML = `
         <!-- Washi Tape Strip -->
         <span class="washi-tape ${tapeCls}" aria-hidden="true"></span>
 
         <div class="relative aspect-square w-full rounded-xl overflow-hidden bg-rose-50 border border-rose-100">
+          ${freshBadgeHtml}
           <!-- รูปภาพหลักแสดงผลผ่าน Thumbnail URL Google lh5 เพื่อความรวดเร็ว -->
           <img
             src="${img.thumbnailUrl || img.url}"
@@ -2235,33 +2749,28 @@
 
     function openSlideshowModal(startIndex = 0) {
       const list = filteredImages.length > 0 ? filteredImages : allImages;
-      if (list.length === 0) {
-        Swal.fire({
-          icon: 'info',
-          title: 'ยังไม่มีรูปภาพ',
-          text: 'ยังไม่มีรูปภาพสำหรับเล่นสไลด์โชว์ในขณะนี้',
-          confirmButtonColor: '#b45309'
-        });
-        return;
-      }
 
       isSlideshowActive = true;
-      slideshowIndex = Math.max(0, Math.min(startIndex, list.length - 1));
+      slideshowIndex = list.length > 0 ? Math.max(0, Math.min(startIndex, list.length - 1)) : 0;
       isSlideshowPlaying = true;
+      ssSlideStepCount = 0;
       priorityNewPhotoIds = [];
       hideNewPhotoSpotlight();
+      hideSlideshowEventSpotlight();
 
       const playIcon = document.getElementById('ssPlayPauseIcon');
       const statusBadge = document.getElementById('ssStatusBadge');
       const statusText = document.getElementById('ssStatusText');
       if (playIcon) playIcon.className = 'fa-solid fa-pause text-base';
       if (statusBadge) statusBadge.className = 'text-[11px] font-semibold text-emerald-400 flex items-center gap-1.5';
-      if (statusText) statusText.innerText = 'กำลังฉาย';
+      if (statusText) statusText.innerText = list.length > 0 ? 'กำลังฉาย' : 'รอภาพแรก';
 
       const modal = document.getElementById('slideshowModal');
-      modal.classList.remove('hidden');
+      modal.classList.remove('hidden', 'ss-idle');
       modal.focus();
+      document.body.style.overflow = 'hidden';
 
+      updateSlideshowLayoutUI();
       createSlideshowSnowflakes();
       applyStageCrowdLayout();
       updateSlideshowDisplay(false);
@@ -2269,10 +2778,12 @@
       startAutoSyncTimer();
       startStageCrowdSystem();
       startSantaFlyTimer();
+      startSlideshowLiveClock();
       requestSlideshowWakeLock();
 
-      // Setup Mouse Activity Tracker for Auto-hiding Controls
+      // Setup Mouse/Touch Activity Tracker for Auto-hiding Controls & Cursor
       document.addEventListener('mousemove', resetSlideshowControlsActivity);
+      document.addEventListener('touchstart', resetSlideshowControlsActivity, { passive: true });
       resetSlideshowControlsActivity();
 
       // เช็คภาพล่าสุดทันทีหากเว้นระยะมานานกว่า 4 วินาที
@@ -2286,54 +2797,137 @@
       stopSlideshowAutoTimer();
       stopStageCrowdSystem();
       stopSantaFlyTimer();
+      stopSlideshowLiveClock();
       releaseSlideshowWakeLock();
       hideNewPhotoSpotlight();
+      hideSlideshowEventSpotlight();
+      toggleSlideshowShortcutHelp(false);
       priorityNewPhotoIds = [];
 
       const modal = document.getElementById('slideshowModal');
       modal.classList.add('hidden');
+      modal.classList.remove('ss-idle');
+      document.body.style.overflow = '';
 
       if (document.fullscreenElement) {
         document.exitFullscreen().catch(() => {});
       }
 
       document.removeEventListener('mousemove', resetSlideshowControlsActivity);
+      document.removeEventListener('touchstart', resetSlideshowControlsActivity);
       closeSlideshowSettings();
       startAutoSyncTimer();
     }
 
+    function applyCollageSlotImage(imgEl, photo) {
+      if (!imgEl || !photo) return;
+      const url = photo._resolvedUrl || photo.url;
+      delete imgEl.dataset.triedFallback;
+      delete imgEl.dataset.triedThumb;
+      imgEl.onerror = () => handleImgError(imgEl, photo.fallbackUrl, photo.driveThumbnailUrl);
+      imgEl.src = url;
+    }
+
     function updateSlideshowDisplay(isNewArrival = false, newArrivalCount = 1) {
       const list = filteredImages.length > 0 ? filteredImages : allImages;
-      if (list.length === 0) return;
-
-      const photo = list[slideshowIndex];
+      const singleWrap = document.getElementById('ssImageContainer');
+      const collageWrap = document.getElementById('ssCollageContainer');
+      const emptyStandby = document.getElementById('ssEmptyStandbyContainer');
+      const counterEl = document.getElementById('ssCounter');
+      const titleEl = document.getElementById('ssPhotoTitle');
+      const dateEl = document.getElementById('ssPhotoDate');
+      const statusText = document.getElementById('ssStatusText');
       const mainImg = document.getElementById('ssMainImage');
       const ambientBg = document.getElementById('ssAmbientBg');
 
-      document.getElementById('ssCounter').innerText = `${slideshowIndex + 1} / ${list.length}`;
-      document.getElementById('ssPhotoTitle').innerText = photo.name || '-';
-      document.getElementById('ssPhotoDate').innerText = photo.date ? `ถ่าย/อัปโหลดเมื่อ: ${photo.date}` : '';
+      updateSlideshowLiveClock();
 
-      // จัดการ Animation ลูกเล่นเปลี่ยนภาพ (Auto-fit ทั้งแนวตั้งและแนวนอนพอดีกรอบเวที)
-      mainImg.className = 'relative z-10 max-w-full max-h-full w-auto h-auto object-contain rounded-xl shadow-[0_18px_50px_rgba(0,0,0,0.65)] select-none';
+      if (list.length === 0) {
+        if (singleWrap) singleWrap.classList.add('hidden');
+        if (collageWrap) collageWrap.classList.add('hidden');
+        if (emptyStandby) emptyStandby.classList.remove('hidden');
+        if (counterEl) counterEl.innerText = '0 / 0';
+        if (titleEl) titleEl.innerText = 'กำลังรอภาพแรกจากห้องแชท LINE...';
+        if (dateEl) dateEl.innerText = 'สแกน QR Code แล้วส่งภาพเข้ามาได้เลย 📸';
+        if (statusText) statusText.innerText = 'รอภาพแรก';
+        return;
+      }
 
-      if (slideshowEffect === 'kenburns') {
+      if (emptyStandby) emptyStandby.classList.add('hidden');
+      if (statusText && isSlideshowPlaying) statusText.innerText = 'กำลังฉาย';
+
+      slideshowIndex = Math.max(0, Math.min(slideshowIndex, list.length - 1));
+      const photo = list[slideshowIndex];
+
+      if (counterEl) counterEl.innerText = `${slideshowIndex + 1} / ${list.length}`;
+      if (titleEl) titleEl.innerText = formatCleanPhotoCaption(photo);
+      if (dateEl) dateEl.innerText = photo.date ? `ถ่าย/อัปโหลดเมื่อ: ${photo.date}` : 'CM Party 2026 Live Gallery';
+
+      // เลือกรูปแบบการฉาย: Single Hero หรือ 3-Photo Gala Collage
+      const canCollage = list.length >= 3 && window.innerWidth >= 768;
+      const useCollage = canCollage && !isNewArrival && (
+        slideshowLayoutMode === 'collage' ||
+        (slideshowLayoutMode === 'mix' && ssSlideStepCount > 0 && (ssSlideStepCount % 3 === 2))
+      );
+
+      if (useCollage && collageWrap && singleWrap) {
+        singleWrap.classList.add('hidden');
+        collageWrap.classList.remove('hidden');
+        collageWrap.classList.remove('ss-effect-fade');
+        void collageWrap.offsetWidth;
+        collageWrap.classList.add('ss-effect-fade');
+
+        const p0 = list[slideshowIndex];
+        const p1 = list[(slideshowIndex + 1) % list.length];
+        const p2 = list[(slideshowIndex + 2) % list.length];
+        applyCollageSlotImage(document.getElementById('ssCollageImg0'), p0);
+        applyCollageSlotImage(document.getElementById('ssCollageImg1'), p1);
+        applyCollageSlotImage(document.getElementById('ssCollageImg2'), p2);
+        if (showAmbientGlow && ambientBg) {
+          const ambUrl = p0._resolvedUrl || p0.url;
+          delete ambientBg.dataset.triedFallback;
+          delete ambientBg.dataset.triedThumb;
+          ambientBg.onerror = () => handleImgError(ambientBg, p0.fallbackUrl, p0.driveThumbnailUrl);
+          ambientBg.src = ambUrl;
+        }
+        preloadUpcomingSlides(list, (slideshowIndex + 2) % list.length);
+        hideNewPhotoSpotlight();
+        return;
+      }
+
+      if (collageWrap) collageWrap.classList.add('hidden');
+      if (singleWrap) singleWrap.classList.remove('hidden');
+
+      // เลือกลูกเล่นเปลี่ยนภาพ (รองรับโหมด Auto Gala Showcase สุ่มลูกเล่นอัตโนมัติ)
+      const effectPool = ['kenburns', 'fade', 'zoom', 'slide', 'flip'];
+      const activeEffect = slideshowEffect === 'auto'
+        ? effectPool[ssSlideStepCount % effectPool.length]
+        : slideshowEffect;
+
+      mainImg.className = 'relative z-10 max-w-full max-h-full w-auto h-auto object-contain rounded-xl shadow-[0_18px_55px_rgba(0,0,0,0.72)] select-none';
+      void mainImg.offsetWidth;
+
+      if (activeEffect === 'kenburns') {
         kenBurnsToggle = kenBurnsToggle === 1 ? 2 : 1;
         mainImg.classList.add(`ss-effect-kenburns-${kenBurnsToggle}`);
-      } else if (slideshowEffect === 'fade') {
+      } else if (activeEffect === 'fade') {
         mainImg.classList.add('ss-effect-fade');
-      } else if (slideshowEffect === 'zoom') {
+      } else if (activeEffect === 'zoom') {
         mainImg.classList.add('ss-effect-zoom');
-      } else if (slideshowEffect === 'slide') {
+      } else if (activeEffect === 'slide') {
         mainImg.classList.add('ss-effect-slide');
-      } else if (slideshowEffect === 'flip') {
+      } else if (activeEffect === 'flip') {
         mainImg.classList.add('ss-effect-flip');
       }
 
+      const loadSeq = ++ssSlideLoadSeq;
       const displayUrl = photo._resolvedUrl || photo.url;
       delete mainImg.dataset.triedFallback;
       delete mainImg.dataset.triedThumb;
-      mainImg.onerror = () => handleImgError(mainImg, photo.fallbackUrl, photo.driveThumbnailUrl);
+      mainImg.onerror = () => {
+        if (loadSeq !== ssSlideLoadSeq) return;
+        handleImgError(mainImg, photo.fallbackUrl, photo.driveThumbnailUrl);
+      };
       mainImg.src = displayUrl;
 
       const stageFrameBlurBg = document.getElementById('ssStageFrameBlurBg');
@@ -2344,15 +2938,20 @@
         stageFrameBlurBg.src = displayUrl;
       }
 
-      if (showAmbientGlow) {
+      if (showAmbientGlow && ambientBg) {
         delete ambientBg.dataset.triedFallback;
         delete ambientBg.dataset.triedThumb;
         ambientBg.onerror = () => handleImgError(ambientBg, photo.fallbackUrl, photo.driveThumbnailUrl);
         ambientBg.src = displayUrl;
       }
 
+      // พรีโหลดภาพสไลด์ถัดไปล่วงหน้า 2-3 ใบเสมอเพื่อไม่ให้กระตุกตอนเปลี่ยนภาพ
+      preloadUpcomingSlides(list, slideshowIndex);
+
       if (isNewArrival) {
+        triggerSlideshowRevealFlash();
         showNewPhotoSpotlight(newArrivalCount);
+        playChristmasBellChime();
       } else {
         hideNewPhotoSpotlight();
       }
@@ -2362,6 +2961,7 @@
       const list = filteredImages.length > 0 ? filteredImages : allImages;
       if (list.length === 0) return;
 
+      ssSlideStepCount += 1;
       let jumpedFromQueue = false;
       while (priorityNewPhotoIds.length > 0) {
         const queuedId = priorityNewPhotoIds.shift();
@@ -2395,6 +2995,7 @@
       const list = filteredImages.length > 0 ? filteredImages : allImages;
       if (list.length === 0) return;
 
+      ssSlideStepCount = Math.max(0, ssSlideStepCount - 1);
       slideshowIndex = (slideshowIndex - 1 + list.length) % list.length;
       updateSlideshowDisplay();
       if (isSlideshowPlaying) {
@@ -2430,12 +3031,12 @@
         nextSlide();
       }, slideshowSpeedMs);
 
-      // Smooth Progress Bar
+      // Smooth GPU-Accelerated Progress Bar (scaleX = zero layout reflow)
       const progressBar = document.getElementById('ssProgressBar');
       progressTimer = setInterval(() => {
         const elapsed = Date.now() - progressStepStartTime;
-        const pct = Math.min(100, (elapsed / slideshowSpeedMs) * 100);
-        if (progressBar) progressBar.style.width = pct + '%';
+        const ratio = Math.max(0, Math.min(1, elapsed / slideshowSpeedMs));
+        if (progressBar) progressBar.style.transform = `scaleX(${ratio.toFixed(4)})`;
       }, 80);
     }
 
@@ -2449,7 +3050,7 @@
         progressTimer = null;
       }
       const progressBar = document.getElementById('ssProgressBar');
-      if (progressBar) progressBar.style.width = '0%';
+      if (progressBar) progressBar.style.transform = 'scaleX(0)';
     }
 
     function restartSlideshowTimer() {
@@ -2669,14 +3270,14 @@
       canvas.height = window.innerHeight;
       canvas.classList.remove('hidden');
 
-      const colors = ['#fde047', '#fb7185', '#34d399', '#38bdf8', '#f472b6', '#ffffff', '#fb923c'];
+      const colors = SS_GALA_FX_COLORS;
       const burstCount = 6;
 
-      // ยิงพลุเป็นระลอกสวยๆ 6 ลูก
+      // ยิงพลุสไตล์ Gala 6 ลูกเป็นระลอก
       for (let i = 0; i < burstCount; i++) {
         setTimeout(() => {
           if (!isSlideshowActive) return;
-          const startX = canvas.width * (0.15 + Math.random() * 0.7);
+          const startX = canvas.width * (0.14 + Math.random() * 0.72);
           const targetY = canvas.height * (0.12 + Math.random() * 0.28);
           fwRockets.push({
             x: startX,
@@ -2686,7 +3287,7 @@
             targetY,
             color: colors[Math.floor(Math.random() * colors.length)]
           });
-        }, i * 260);
+        }, i * 250);
       }
 
       if (fwStopTimeout) clearTimeout(fwStopTimeout);
@@ -2694,31 +3295,9 @@
         if (fwRockets.length === 0 && fwParticles.length === 0) {
           stopStageFireworks();
         }
-      }, 4200);
+      }, 4500);
 
       if (fwAnimFrameId) return;
-
-      const ssGlowSprites = {};
-      function getSsGlowSprite(color) {
-        if (ssGlowSprites[color]) return ssGlowSprites[color];
-        const size = 36;
-        const half = size / 2;
-        const off = document.createElement('canvas');
-        off.width = size;
-        off.height = size;
-        const oCtx = off.getContext('2d');
-        if (oCtx) {
-          const grad = oCtx.createRadialGradient(half, half, 0, half, half, half);
-          grad.addColorStop(0, '#ffffff');
-          grad.addColorStop(0.28, color);
-          grad.addColorStop(0.65, color + '55');
-          grad.addColorStop(1, 'rgba(0,0,0,0)');
-          oCtx.fillStyle = grad;
-          oCtx.fillRect(0, 0, size, size);
-        }
-        ssGlowSprites[color] = off;
-        return off;
-      }
 
       const tick = () => {
         if (!isSlideshowActive) {
@@ -2738,20 +3317,35 @@
           ctx.drawImage(getSsGlowSprite(r.color), r.x - 11, r.y - 11, 22, 22);
 
           if (r.y <= r.targetY || r.vy >= 0) {
-            // แตกตัวเป็นประกายพลุ
-            const particleCount = 42;
+            // Double-ring Gala Chrysanthemum Firework (ช่อนอก + ช่อในสีทองมุก)
+            const particleCount = 34;
             for (let p = 0; p < particleCount; p++) {
-              const angle = (Math.PI * 2 * p) / particleCount + (Math.random() - 0.5) * 0.15;
-              const speed = 2.2 + Math.random() * 4.5;
+              const angle = (Math.PI * 2 * p) / particleCount + (Math.random() - 0.5) * 0.14;
+              const speed = 2.3 + Math.random() * 4.4;
               fwParticles.push({
                 x: r.x,
                 y: r.y,
                 vx: Math.cos(angle) * speed,
                 vy: Math.sin(angle) * speed,
                 alpha: 1,
-                decay: 0.014 + Math.random() * 0.014,
+                decay: 0.013 + Math.random() * 0.013,
                 size: 2 + Math.random() * 2.2,
-                color: Math.random() > 0.25 ? r.color : colors[Math.floor(Math.random() * colors.length)]
+                color: Math.random() > 0.25 ? r.color : '#fef08a'
+              });
+            }
+            const innerCount = 12;
+            for (let ip = 0; ip < innerCount; ip++) {
+              const angle = (Math.PI * 2 * ip) / innerCount + 0.12;
+              const speed = 1.2 + Math.random() * 1.6;
+              fwParticles.push({
+                x: r.x,
+                y: r.y,
+                vx: Math.cos(angle) * speed,
+                vy: Math.sin(angle) * speed,
+                alpha: 1,
+                decay: 0.018 + Math.random() * 0.01,
+                size: 1.5 + Math.random() * 1.3,
+                color: '#fffbeb'
               });
             }
             fwRockets.splice(i, 1);
@@ -3045,8 +3639,18 @@
         stageAttendees = fetchedList;
 
         if (newlyArrivedIds.length > 0) {
-          // จุดพลุเฉลิมฉลองก่อน แล้วให้ตัวตุ๊กตาเดินเข้ามาหน้าเวที
+          // จุดพลุเฉลิมฉลอง + โชว์แถบต้อนรับ VIP สุดหรู แล้วให้ตัวตุ๊กตาเดินเข้ามาหน้าเวที
           stageWaveIndex = 0;
+          const firstNewGuest = fetchedList.find(a => a.empId === newlyArrivedIds[0]);
+          if (firstNewGuest) {
+            const extraText = newlyArrivedIds.length > 1 ? ` และเพื่อนอีก ${newlyArrivedIds.length - 1} คน` : '';
+            showSlideshowEventSpotlight({
+              tag: '✦ VIP GUEST ARRIVAL • ยินดีต้อนรับเข้าสู่งาน!',
+              body: `🎉 ยินดีต้อนรับคุณ ${firstNewGuest.displayName}${extraText} เข้าสู่งาน CM Party 2026!`,
+              avatarUrl: firstNewGuest.pictureUrl,
+              durationMs: 6500
+            });
+          }
           if (showFireworksOnJoin) {
             launchStageFireworks();
           }
@@ -3088,6 +3692,7 @@
         const nextByEmpId = new Map();
         const nextByName = new Map();
         let hasNewWish = false;
+        let latestNewWishObj = null;
         const nextIds = new Set();
 
         data.wishes.forEach(w => {
@@ -3109,6 +3714,7 @@
             nextIds.add(wishId);
             if (hasInitializedWishes && !knownWishIds.has(wishId)) {
               hasNewWish = true;
+              if (!latestNewWishObj) latestNewWishObj = wishObj;
             }
             knownWishIds.add(wishId);
           }
@@ -3122,6 +3728,11 @@
           }
         });
 
+        // ป้องกัน knownWishIds โตไม่จำกัดเมื่อเปิดจอ Kiosk ทิ้งไว้หลายชั่วโมง
+        if (knownWishIds.size > 500) {
+          knownWishIds = new Set(nextIds);
+        }
+
         hasInitializedWishes = true;
         const hadExistingWishes = stageWishesByEmpId.size > 0 || stageWishesByName.size > 0;
         stageWishesByEmpId = nextByEmpId;
@@ -3131,6 +3742,18 @@
 
         if (hasNewWish) {
           playChristmasBellChime();
+          if (latestNewWishObj) {
+            const matchedAtt = stageAttendees.find(a =>
+              (latestNewWishObj.empId && a.empId === latestNewWishObj.empId) ||
+              (latestNewWishObj.displayName && a.displayName.toLowerCase() === latestNewWishObj.displayName.toLowerCase())
+            );
+            showSlideshowEventSpotlight({
+              tag: `✦ LIVE WISH • คำอวยพรสดจากคุณ ${latestNewWishObj.displayName || 'ผู้ร่วมงาน'} 💬`,
+              body: `“${latestNewWishObj.text}”`,
+              avatarUrl: matchedAtt ? matchedAtt.pictureUrl : '',
+              durationMs: 7500
+            });
+          }
           stageWaveIndex = 0;
           renderStageCrowdWave(true);
         } else if (stageAttendees.length > 0 && (nextIds.size > 0 || hadExistingWishes)) {
@@ -3441,20 +4064,40 @@
       }
     }
 
-    // ซ่อนแถบเครื่องมืออัตโนมัติเมื่อไม่มีการขยับเมาส์เกิน 3.5 วินาที
+    document.addEventListener('fullscreenchange', () => {
+      const icon = document.getElementById('ssFullscreenIcon');
+      if (icon) {
+        icon.className = document.fullscreenElement
+          ? 'fa-solid fa-compress text-xs'
+          : 'fa-solid fa-expand text-xs';
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      clearTimeout(ssResizeTimer);
+      ssResizeTimer = setTimeout(() => {
+        if (isSlideshowActive && showStageCrowd && stageAttendees.length > 0) {
+          renderStageCrowdWave(false);
+        }
+      }, 240);
+    });
+
+    // ซ่อนแถบเครื่องมือ ลูกศร และเคอร์เซอร์เมาส์อัตโนมัติเมื่อไม่มีการขยับเมาส์เกิน 3.5 วินาที (Kiosk Clean Mode)
     function resetSlideshowControlsActivity() {
       if (!isSlideshowActive) return;
+      const modal = document.getElementById('slideshowModal');
       const topBar = document.getElementById('ssTopBar');
       const bottomBar = document.getElementById('ssBottomBar');
+      if (modal) modal.classList.remove('ss-idle');
       if (topBar) topBar.style.opacity = '1';
       if (bottomBar) bottomBar.style.opacity = '1';
 
       clearTimeout(ssUserActivityTimer);
       ssUserActivityTimer = setTimeout(() => {
         const settingsOpen = !document.getElementById('ssSettingsModal')?.classList.contains('hidden');
-        if (isSlideshowActive && isSlideshowPlaying && !settingsOpen) {
-          if (topBar) topBar.style.opacity = '0';
-          if (bottomBar) bottomBar.style.opacity = '0';
+        const helpOpen = !document.getElementById('ssShortcutModal')?.classList.contains('hidden');
+        if (isSlideshowActive && isSlideshowPlaying && !settingsOpen && !helpOpen) {
+          if (modal) modal.classList.add('ss-idle');
         }
       }, 3500);
     }
@@ -3491,8 +4134,12 @@
       document.getElementById('lbDriveBtn').href = photo.driveViewUrl || DRIVE_FOLDER_URL;
       document.getElementById('lbDownloadBtn').href = photo.url;
 
-      lbImg.src = photo.url;
+      delete lbImg.dataset.triedFallback;
+      delete lbImg.dataset.triedThumb;
+      lbImg.onerror = () => handleImgError(lbImg, photo.fallbackUrl, photo.driveThumbnailUrl);
+      lbImg.src = photo._resolvedUrl || photo.url;
       resetZoom();
+      preloadUpcomingSlides(filteredImages, index);
 
       modal.classList.remove('hidden');
       document.body.style.overflow = 'hidden';
@@ -3610,12 +4257,24 @@
         .replace(/'/g, '&#039;');
     }
 
-    // Keyboard Shortcuts (Arrow keys, Spacebar, Escape, F)
+    // Keyboard Shortcuts (Arrow keys, Spacebar, M, S, W, H/?, Escape, F, R)
     document.addEventListener('keydown', (e) => {
       // If Slideshow is active
       if (isSlideshowActive) {
         if (e.key === 'Escape') {
+          const helpModal = document.getElementById('ssShortcutModal');
+          if (helpModal && !helpModal.classList.contains('hidden')) {
+            toggleSlideshowShortcutHelp(false);
+            return;
+          }
+          const settingsModal = document.getElementById('ssSettingsModal');
+          if (settingsModal && !settingsModal.classList.contains('hidden')) {
+            closeSlideshowSettings();
+            return;
+          }
           closeSlideshowModal();
+        } else if (e.key === 'h' || e.key === 'H' || e.key === '?') {
+          toggleSlideshowShortcutHelp();
         } else if (e.key === ' ' || e.code === 'Space') {
           e.preventDefault();
           togglePlayPause();
@@ -3623,6 +4282,12 @@
           prevSlide();
         } else if (e.key === 'ArrowRight') {
           nextSlide();
+        } else if (e.key === 'm' || e.key === 'M') {
+          cycleSlideshowLayoutMode();
+        } else if (e.key === 's' || e.key === 'S') {
+          toggleSlideshowSoundButton();
+        } else if (e.key === 'w' || e.key === 'W') {
+          launchStageFireworks();
         } else if (e.key === 'f' || e.key === 'F') {
           toggleFullscreen();
         } else if (e.key === 'r' || e.key === 'R') {
@@ -3676,10 +4341,28 @@
       }, { passive: true });
     }
 
-    document.addEventListener('DOMContentLoaded', () => {
+    document.addEventListener('DOMContentLoaded', async () => {
       createSnowflakes();
       initLightboxTouchSwipe();
-      loadGalleryImages();
+      await loadGalleryImages();
+
+      // รองรับเปิดจอ Kiosk อัตโนมัติทั้งคืนผ่าน ?slideshow=1 หรือ ?kiosk=1
+      try {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('slideshow') === '1' || params.get('kiosk') === '1' || params.get('autoplay') === '1') {
+          openSlideshowModal(0);
+        }
+      } catch (e) {}
+
+      // ลงทะเบียน Service Worker เพื่อให้หน้าจอแกลเลอรี Kiosk ทำงานเสถียรแม้ Wi-Fi กระตุก
+      if (
+        'serviceWorker' in navigator &&
+        (window.location.protocol === 'https:' || window.location.hostname === 'localhost') &&
+        window.location.hostname.indexOf('googleusercontent.com') === -1 &&
+        window.location.hostname.indexOf('script.google.com') === -1
+      ) {
+        navigator.serviceWorker.register('sw.js').catch(() => {});
+      }
     });
   </script>
 </body>
