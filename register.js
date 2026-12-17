@@ -353,12 +353,32 @@ function parseBangkokTimeMs(str) {
  * ตรวจสอบสถานะการเปิด/ปิดระบบลงทะเบียน (รองรับทั้งตั้งวันเวลาเปิด, ตั้งวันเวลาปิด และเปิด/ปิดทันที)
  * คืนค่า: Object { systemStatus, isOpen, openingDateTime, isBeforeOpeningTime, closingDateTime, isPastClosingTime, manualStatus }
  */
+const REG_SYS_STATUS_CACHE_KEY = 'REG_SYS_STATUS_PROPS_CACHE';
+
 function getRegistrationSystemStatus() {
   try {
-    const props = PropertiesService.getScriptProperties();
-    const manualStatus = props.getProperty('REGISTRATION_SYSTEM_STATUS') || 'OPEN';
-    const openingDateTimeStr = props.getProperty('REGISTRATION_OPENING_DATETIME') || '';
-    const closingDateTimeStr = props.getProperty('REGISTRATION_CLOSING_DATETIME') || '';
+    const cache = CacheService.getScriptCache();
+    let cfg = null;
+    try {
+      const cachedRaw = cache.get(REG_SYS_STATUS_CACHE_KEY);
+      if (cachedRaw) cfg = JSON.parse(cachedRaw);
+    } catch (cErr) {}
+
+    if (!cfg || typeof cfg !== 'object') {
+      const props = PropertiesService.getScriptProperties();
+      cfg = {
+        manualStatus: props.getProperty('REGISTRATION_SYSTEM_STATUS') || 'OPEN',
+        openingDateTimeStr: props.getProperty('REGISTRATION_OPENING_DATETIME') || '',
+        closingDateTimeStr: props.getProperty('REGISTRATION_CLOSING_DATETIME') || ''
+      };
+      try {
+        cache.put(REG_SYS_STATUS_CACHE_KEY, JSON.stringify(cfg), 15);
+      } catch (cPutErr) {}
+    }
+
+    const manualStatus = cfg.manualStatus || 'OPEN';
+    const openingDateTimeStr = cfg.openingDateTimeStr || '';
+    const closingDateTimeStr = cfg.closingDateTimeStr || '';
 
     const now = Date.now();
 
@@ -480,6 +500,10 @@ function setRegistrationSchedule(openingDateTime, closingDateTime, authPayloadOr
       }
     }
   }
+
+  try {
+    CacheService.getScriptCache().remove(REG_SYS_STATUS_CACHE_KEY);
+  } catch (cErr) {}
 
   const statusInfo = getRegistrationSystemStatus();
   return {
@@ -724,7 +748,7 @@ function checkRegistrationByUid(uid) {
           registered: true,
           data: {
             timestamp: regTime,
-            empId: String(row[1] || '').trim(),
+            empId: String(row[1] || '').trim().replace(/\.0$/, ''),
             department: String(row[2] || '').trim(),
             empName: String(row[3] || '').trim(),
             branch: String(row[4] || '').trim(),
@@ -749,15 +773,27 @@ function saveRegistrationData(payload) {
   let lockHeld = false;
   try {
     const empId = String(payload.empId || '').trim().replace(/\.0$/, '');
-    const empName = String(payload.empName || '').trim();
-    const department = String(payload.department || '').trim();
-    const branch = String(payload.branch || '').trim();
-    const uid = String(payload.uid || '').trim();
+    let empName = String(payload.empName || '').trim();
+    let department = String(payload.department || '').trim();
+    let branch = String(payload.branch || '').trim();
+    let uid = String(payload.uid || '').trim();
     const displayName = String(payload.displayName || '').trim();
     const pictureUrl = String(payload.pictureUrl || '').trim();
 
-    if (!empId || !empName) {
-      return { status: 'error', message: 'ข้อมูลพนักงานไม่ครบถ้วน กรุณาตรวจสอบรหัสพนักงานอีกครั้ง' };
+    if (!empId) {
+      return { status: 'error', message: 'กรุณาระบุรหัสพนักงานให้ครบถ้วน' };
+    }
+
+    // ยืนยัน LINE Token หากมีการส่งมา เพื่อใช้ UID ที่ยืนยันแล้วและป้องกันการสวมสิทธิ์
+    const hasAuthToken = Boolean(
+      (payload.lineIdToken && String(payload.lineIdToken).trim()) ||
+      (payload.lineAccessToken && String(payload.lineAccessToken).trim())
+    );
+    if (hasAuthToken) {
+      const authCheck = verifyLineUserFromPayload(payload);
+      if (authCheck && authCheck.verified && authCheck.uid) {
+        uid = authCheck.uid;
+      }
     }
 
     // 1. ตรวจสอบสิทธิ์เปิด-ปิดระบบ และข้อมูลตั้งต้น/ความเป็นเพื่อน ก่อนขอ Lock
@@ -776,9 +812,23 @@ function saveRegistrationData(payload) {
       return { status: 'error', message: closeMsg };
     }
 
+    // ตรวจสอบกับฐานข้อมูลพนักงานตั้งต้นเสมอ และยึดชื่อ/แผนก/สาขาจริงจากฐานข้อมูลเป็นหลัก
     const sourceCheck = getSourceEmployeeByIdCached(empId);
-    if (sourceCheck && sourceCheck.status === 'ok' && sourceCheck.employee && sourceCheck.employee.isNotAttending) {
+    if (!sourceCheck || sourceCheck.status !== 'ok' || !sourceCheck.employee) {
+      return {
+        status: 'error',
+        message: (sourceCheck && sourceCheck.message) || 'ไม่พบรหัสพนักงานนี้ในรายชื่อผู้มีสิทธิ์ร่วมงาน'
+      };
+    }
+    if (sourceCheck.employee.isNotAttending) {
       return { status: 'error', message: 'ท่านไม่ได้มาร่วมงานลงทะเบียนไม่ได้' };
+    }
+    empName = String(sourceCheck.employee.empName || empName).trim();
+    department = String(sourceCheck.employee.department || department).trim();
+    branch = String(sourceCheck.employee.branch || branch).trim();
+
+    if (!empName) {
+      return { status: 'error', message: 'ข้อมูลพนักงานไม่ครบถ้วน กรุณาตรวจสอบรหัสพนักงานอีกครั้ง' };
     }
 
     if (uid && uid !== 'TEST_USER' && !isUserFriendWithBot(uid, false)) {
@@ -1088,7 +1138,7 @@ function pushRegistrationFlexMessage(uid, info) {
 
   const profilePic = (info.pictureUrl && String(info.pictureUrl).indexOf('https://') === 0)
     ? String(info.pictureUrl)
-    : 'https://cdn-icons-png.flaticon.com/512/847/847969.png';
+    : 'https://cmparty.vercel.app/assets/party-logo.jpg';
 
   const lineName = String(info.displayName || 'ผู้เข้าร่วมงาน');
   const empName = String(info.empName || '-');
@@ -1382,7 +1432,7 @@ function getGalleryImages(bypassCache) {
       try {
         const sharedIdsJson = JSON.stringify(Object.keys(sharedIdsSet));
         if (sharedIdsJson.length < 95000) {
-          cache.put(sharedCacheKey, sharedIdsJson, 1800);
+          cache.put(sharedCacheKey, sharedIdsJson, 3600);
         }
       } catch (sharedWriteErr) {}
     }
@@ -1401,11 +1451,11 @@ function getGalleryImages(bypassCache) {
       serverTimestamp: Date.now()
     };
 
-    // จำผลลัพธ์แบบกระชับลง Cache 15 วินาที (รองรับรูปได้ ~800+ ภาพใน Cache เดียว และล้างทันทีเมื่อมีภาพอัปโหลดใหม่)
+    // จำผลลัพธ์แบบกระชับลง Cache 45 วินาที (รองรับรูปได้ ~800+ ภาพ และล้างแคชทันทีเมื่อมีรูปอัปโหลดใหม่ทาง LINE)
     try {
       const jsonStr = JSON.stringify(result);
       if (jsonStr.length < 95000) {
-        cache.put(cacheKey, jsonStr, 15);
+        cache.put(cacheKey, jsonStr, 45);
       }
     } catch (cachePutErr) {}
 
@@ -2583,40 +2633,78 @@ function saveBatchRewards(payload) {
       SpreadsheetApp.flush();
     }
 
-    // ปล่อย Lock ทันทีหลังเขียนลง Sheet เสร็จ ก่อนเริ่ม Loop ยิง LINE Push API หลายรายการ
+    // ปล่อย Lock ทันทีหลังเขียนลง Sheet เสร็จ ก่อนเริ่มยิง LINE Push API แบบขนาน (UrlFetchApp.fetchAll)
     lock.releaseLock();
     lockHeld = false;
 
     let lineSentCount = 0;
     let permissionRequired = false;
+    const token = getLineBotAccessToken();
+    const pushTargets = [];
 
     for (let j = 0; j < committed.length; j++) {
       const rec = committed[j];
       if (rec.uid && rec.uid !== 'TEST_USER') {
-        try {
-          const pushRes = pushRewardFlexMessage(rec.uid, {
-            rewardName: rec.rewardName,
-            empId: rec.empId,
-            empName: rec.empName,
-            department: rec.department,
-            branch: rec.branch,
-            pictureUrl: rec.pictureUrl
-          });
-          rec.lineSent = Boolean(pushRes.success);
-          rec.lineMessageStatus = pushRes.message || '';
-          if (rec.lineSent) {
-            lineSentCount++;
-          } else if (String(rec.lineMessageStatus).indexOf('script.external_request') !== -1 || String(rec.lineMessageStatus).indexOf('UrlFetchApp') !== -1) {
-            permissionRequired = true;
+        const flexMsg = buildRewardFlexMessagePayload({
+          rewardName: rec.rewardName,
+          empId: rec.empId,
+          empName: rec.empName,
+          department: rec.department,
+          branch: rec.branch,
+          pictureUrl: rec.pictureUrl
+        });
+        pushTargets.push({
+          rec: rec,
+          request: {
+            url: 'https://api.line.me/v2/bot/message/push',
+            method: 'post',
+            contentType: 'application/json',
+            headers: {
+              'Authorization': 'Bearer ' + token
+            },
+            payload: JSON.stringify({
+              to: rec.uid,
+              messages: [flexMsg]
+            }),
+            muteHttpExceptions: true
           }
-        } catch (pushErr) {
-          rec.lineMessageStatus = pushErr.message || String(pushErr);
-          if (rec.lineMessageStatus.indexOf('script.external_request') !== -1 || rec.lineMessageStatus.indexOf('UrlFetchApp') !== -1) {
-            permissionRequired = true;
-          }
-        }
+        });
       } else {
         rec.lineMessageStatus = 'ไม่มี LINE UID ในหน้า Register (บันทึกลง Sheet สำเร็จ)';
+      }
+    }
+
+    // ยิงส่ง LINE Push ขนานทีละชุด (สูงสุด 25 รายการต่อรอบ -> เร็วกว่าลูปปกติ ~15 เท่า ไม่ติด Timeout)
+    const CHUNK_SIZE = 25;
+    for (let cStart = 0; cStart < pushTargets.length; cStart += CHUNK_SIZE) {
+      const chunk = pushTargets.slice(cStart, cStart + CHUNK_SIZE);
+      try {
+        const responses = UrlFetchApp.fetchAll(chunk.map(item => item.request));
+        for (let rIdx = 0; rIdx < chunk.length; rIdx++) {
+          const rec = chunk[rIdx].rec;
+          const resp = responses[rIdx];
+          const code = resp ? resp.getResponseCode() : 0;
+          if (code === 200) {
+            rec.lineSent = true;
+            rec.lineMessageStatus = 'ส่ง Flex Message แจ้งเตือนทาง LINE สำเร็จ';
+            lineSentCount++;
+          } else {
+            const bodyText = resp ? resp.getContentText() : 'No response';
+            rec.lineSent = false;
+            rec.lineMessageStatus = 'LINE Push Error (' + code + '): ' + bodyText;
+            if (String(rec.lineMessageStatus).indexOf('script.external_request') !== -1 || String(rec.lineMessageStatus).indexOf('UrlFetchApp') !== -1) {
+              permissionRequired = true;
+            }
+          }
+        }
+      } catch (batchPushErr) {
+        const errMsg = batchPushErr.message || String(batchPushErr);
+        const isPermErr = errMsg.indexOf('script.external_request') !== -1 || errMsg.indexOf('UrlFetchApp') !== -1;
+        if (isPermErr) permissionRequired = true;
+        chunk.forEach(item => {
+          item.rec.lineSent = false;
+          item.rec.lineMessageStatus = errMsg;
+        });
       }
     }
 
@@ -2983,13 +3071,11 @@ function setStageDisplayState(payload) {
 }
 
 /**
- * ส่ง LINE Push Message (Flex Message) แจ้งเตือนผู้โชคดีที่ได้รับรางวัล
+ * สร้างโครงสร้าง Flex Message แจ้งเตือนผู้โชคดี (ใช้ร่วมกันทั้งส่งรายคนและส่งขนานแบบชุด)
  */
-function pushRewardFlexMessage(uid, info) {
-  const token = getLineBotAccessToken();
-
+function buildRewardFlexMessagePayload(info) {
   const nowStr = Utilities.formatDate(new Date(), 'Asia/Bangkok', 'dd/MM/yyyy HH:mm:ss');
-  const flexMsg = buildChristmasGlassFlexMessage({
+  return buildChristmasGlassFlexMessage({
     senderKey: 'santa',
     altText: `🎉 ขอแสดงความยินดี! คุณได้รับรางวัล: ${info.rewardName}`,
     bgImageUrl: 'https://cmparty.vercel.app/assets/flex-giftbox.jpg',
@@ -3045,6 +3131,14 @@ function pushRewardFlexMessage(uid, info) {
       }
     ]
   });
+}
+
+/**
+ * ส่ง LINE Push Message (Flex Message) แจ้งเตือนผู้โชคดีที่ได้รับรางวัล
+ */
+function pushRewardFlexMessage(uid, info) {
+  const token = getLineBotAccessToken();
+  const flexMsg = buildRewardFlexMessagePayload(info);
 
   const url = 'https://api.line.me/v2/bot/message/push';
   const options = {

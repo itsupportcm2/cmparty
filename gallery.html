@@ -3498,6 +3498,12 @@
       return JSON.parse(match[1]);
     }
 
+    function cleanGvizEmpId(cell) {
+      if (!cell || (cell.v === null && cell.f === undefined)) return '';
+      const raw = cell.f !== undefined ? String(cell.f) : String(cell.v ?? '');
+      return raw.replace(/\.0$/, '').trim();
+    }
+
     function parseRegisterGvizAttendees(gvizObj) {
       const rows = (gvizObj.table && gvizObj.table.rows) || [];
       const list = [];
@@ -3505,7 +3511,7 @@
 
       for (let i = 0; i < rows.length; i++) {
         const c = rows[i].c || [];
-        const empId = cleanGvizCell(c[1]);
+        const empId = cleanGvizEmpId(c[1]);
         if (!empId || empId === 'รหัสพนักงาน' || seen.has(empId)) continue;
         seen.add(empId);
 

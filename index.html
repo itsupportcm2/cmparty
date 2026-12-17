@@ -1246,9 +1246,7 @@
           // 2. เปิดให้ระบบเพิ่มเพื่อน / ปลดบล็อก ทำงานตามปกติเสมอ (ไม่ว่าระบบลงทะเบียนจะเปิดหรือปิดอยู่)
           if (typeof liff !== 'undefined' && liff.isInClient() && typeof liff.requestFriendship === 'function') {
             try {
-              console.log('LINE Tips: Calling liff.requestFriendship()...');
               await liff.requestFriendship();
-              console.log('LINE Tips: liff.requestFriendship() completed.');
             } catch (autoReqErr) {
               console.warn('liff.requestFriendship() error or dismissed:', autoReqErr);
             }
@@ -1256,7 +1254,6 @@
 
           // ตรวจสอบสถานะการเป็นเพื่อน / ปลดบล็อก หลังจาก requestFriendship
           const isFriend = await checkFriendshipStatus(true);
-          console.log('Final friendship status:', isFriend);
 
           // หากยังไม่ได้เพิ่มเพื่อนหรือยังบล็อกอยู่ -> แสดงหน้าเพิ่มเพื่อน/ปลดบล็อกตามปกติ
           if (!isFriend) {
@@ -1326,7 +1323,6 @@
       try {
         if (typeof liff !== 'undefined' && typeof liff.getFriendship === 'function') {
           const friendship = await liff.getFriendship();
-          console.log('LIFF getFriendship() status:', friendship);
           if (friendship && typeof friendship.friendFlag === 'boolean' && friendship.friendFlag === true) {
             return true;
           }
@@ -1339,7 +1335,6 @@
       if (userProfile && userProfile.userId && userProfile.userId !== 'TEST_USER') {
         try {
           const isFriendOnServer = await checkFriendshipViaBackend(userProfile.userId, forceFresh);
-          console.log('Backend checkFriendship result:', isFriendOnServer);
           if (isFriendOnServer === true) {
             return true;
           }
@@ -1356,10 +1351,9 @@
     async function checkFriendshipViaBackend(uid, forceFresh = false) {
       if (!uid) return false;
       const nocacheParam = forceFresh ? '&nocache=1' : '';
-      const endpoints = [
-        `${GAS_WEB_APP_URL}?action=checkFriendship&uid=${encodeURIComponent(uid)}${nocacheParam}`,
-        `${BACKUP_GAS_WEB_APP_URL}?action=checkFriendship&uid=${encodeURIComponent(uid)}${nocacheParam}`
-      ];
+      const endpoints = [GAS_WEB_APP_URL, BACKUP_GAS_WEB_APP_URL]
+        .filter(Boolean)
+        .map(base => `${base}?action=checkFriendship&uid=${encodeURIComponent(uid)}${nocacheParam}`);
 
       for (const url of endpoints) {
         try {
@@ -2257,10 +2251,12 @@
       try {
         if (!uid || uid === 'TEST_USER') return false;
 
-        // 1. เช็คผ่าน Google Sheet (Register) โดยตรงเพื่อความรวดเร็ว
+        // 1. เช็คผ่าน Google Sheet (Register) โดยตรงเพื่อความรวดเร็ว (ลดโหลด GAS เมื่อคนสแกนพร้อมกันหลายร้อยคน)
+        let checkedDirectSuccessfully = false;
         try {
           const rows = await fetchRegisterSheetRows();
           if (rows) {
+            checkedDirectSuccessfully = true;
             for (let i = rows.length - 1; i >= 0; i--) {
               const c = rows[i].c || [];
               const rowUid = c[5] && c[5].v != null ? String(c[5].v).trim() : '';
@@ -2275,13 +2271,15 @@
                 return true;
               }
             }
+            // อ่าน Sheet สำเร็จแล้วไม่พบ UID นี้ -> ไม่ต้องยิง GAS checkUid ซ้ำ
+            return false;
           }
         } catch (directErr) {
           console.warn('Direct Register sheet check fallback to API:', directErr);
         }
 
-        // 2. เช็คผ่าน GAS Web App API (?action=checkUid&uid=...)
-        if (GAS_WEB_APP_URL) {
+        // 2. Fallback: เช็คผ่าน GAS Web App API เฉพาะกรณีที่อ่านจาก Sheet โดยตรงไม่สำเร็จเท่านั้น
+        if (!checkedDirectSuccessfully && GAS_WEB_APP_URL) {
           const res = await fetchWithTimeout(`${GAS_WEB_APP_URL}?action=checkUid&uid=${encodeURIComponent(uid)}`, {
             method: 'GET',
             redirect: 'follow'
@@ -4067,6 +4065,16 @@
           handleCheckEmployee(val);
         }, 400);
       });
+
+      // ลงทะเบียน Service Worker เพื่อให้แขกเปิดดูบัตร VIP ซ้ำได้ไวแม้สัญญาณมือถือในงานอับ
+      if (
+        'serviceWorker' in navigator &&
+        (window.location.protocol === 'https:' || window.location.hostname === 'localhost') &&
+        window.location.hostname.indexOf('googleusercontent.com') === -1 &&
+        window.location.hostname.indexOf('script.google.com') === -1
+      ) {
+        navigator.serviceWorker.register('sw.js').catch(() => {});
+      }
     });
   </script>
 </body>

@@ -1314,16 +1314,24 @@
         });
       }
 
+      const isLongWriteAction = ['saveBatchRewards', 'syncShiftWorkers'].includes(securedPayload.action);
+      const isWriteAction = ['saveReward', 'saveBatchRewards', 'deleteReward', 'resendRewardLine', 'syncShiftWorkers'].includes(securedPayload.action);
+      const timeoutMs = isLongWriteAction ? 35000 : 20000;
+
       try {
         const res = await fetchWithTimeout(GAS_WEB_APP_URL, {
           method: 'POST',
           redirect: 'follow',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify(securedPayload)
-        }, 20000);
+        }, timeoutMs);
         const text = await res.text();
         return JSON.parse(text);
       } catch (postErr) {
+        // ป้องกันการยิงคำสั่งบันทึกซ้ำผ่าน GET เมื่อเกิด Timeout (ระบบอาจบันทึกไปแล้วบนเซิร์ฟเวอร์)
+        if (isWriteAction && postErr && postErr.name === 'AbortError') {
+          throw new Error('การเชื่อมต่อใช้เวลานานกว่าปกติ กรุณากดปุ่มรีเฟรชเพื่อตรวจสอบผลบันทึกล่าสุด');
+        }
         const params = new URLSearchParams();
         Object.keys(securedPayload).forEach(k => {
           if (securedPayload[k] !== undefined && securedPayload[k] !== null) {
@@ -1334,7 +1342,7 @@
         const getRes = await fetchWithTimeout(`${GAS_WEB_APP_URL}?${params.toString()}`, {
           method: 'GET',
           redirect: 'follow'
-        }, 20000);
+        }, timeoutMs);
         return await getRes.json();
       }
     }
